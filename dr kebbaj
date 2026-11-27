@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E7C6B">
+<title>Dr Kabbaj — Votre avis</title>
+<meta name="description" content="Partagez votre expérience après votre consultation chez le Dr Ismail Kabbaj, chirurgien orthopédiste et traumatologue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@400&family=Cairo:wght@600;700;800&family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0E7C6B;--green2:#0A5A4E;--teal:#3CCFB0;--tealInk:#137A66;--ink:#13201E;--muted:#5B6B67;--line:#DCE9E5;--soft:#E8F6F2;--paper:#fff;--bg:#F6FAF9;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 'Source Sans 3',system-ui,sans-serif;background:linear-gradient(to bottom,var(--green) 0 300px,var(--bg) 300px 100%)}
+html[lang=ar] body{font-family:'Tajawal',system-ui,sans-serif}
+.shell{width:min(100% - 32px,760px);margin:26px auto 40px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.lockup{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.mark svg{width:46px;height:46px}
+.words{min-width:0;color:#fff}
+.words b{display:block;font:700 18px/1.15 'Plus Jakarta Sans',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.words small{display:block;font-size:12px;color:#BFF3E8;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[lang=ar] .words b{font-family:'Cairo',sans-serif}
+
+/* language: one button, options on click */
+.langm{position:relative;flex:none}
+.langm>button{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 13px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:700 14px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.langm>button svg{width:15px;height:15px}
+.langm ul{position:absolute;top:calc(100% + 6px);inset-inline-end:0;list-style:none;margin:0;padding:6px;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(14,124,107,.4);z-index:10}
+.langm li button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:11px 12px;border:0;background:none;border-radius:10px;font:600 15px/1.2 'Source Sans 3',sans-serif;color:var(--ink);cursor:pointer}
+.langm li button:hover,.langm li button[aria-pressed=true]{background:var(--soft);color:var(--green)}
+
+/* hero */
+.hero{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 28px;box-shadow:0 18px 40px -20px rgba(14,124,107,.35);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:170px;height:170px;border-radius:50%;border:14px solid var(--soft);z-index:0}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font:700 11.5px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tealInk);position:relative}
+h1{font:400 clamp(28px,5vw,38px)/1.1 'DM Serif Display',Georgia,serif;margin:10px 0 8px;max-width:520px;position:relative}
+.hero p{margin:0;color:var(--muted);max-width:500px;position:relative}
+html[lang=ar] .eyebrow{letter-spacing:0;font-family:'Cairo',sans-serif;font-size:13px}
+html[lang=ar] h1{font-family:'Cairo',sans-serif;font-weight:800;line-height:1.35}
+
+/* cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.num{width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--green);display:grid;place-items:center;font:800 13px/1 'Plus Jakarta Sans',sans-serif;flex:none}
+h2{font:700 16px/1.3 'Plus Jakarta Sans',sans-serif;margin:0}
+html[lang=ar] h2,html[lang=ar] h3{font-family:'Cairo',sans-serif}
+.sub{font-size:14px;color:var(--muted);margin:4px 0 14px}
+select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:12px 13px;color:var(--ink);font:inherit;font-size:15px;outline:none}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230E7C6B' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-inline-end:38px;min-height:48px}
+[dir=rtl] select{background-position:left 14px center}
+select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(60,207,176,.25)}
+.stars{display:flex;justify-content:center;gap:8px;margin:6px 0 6px;direction:ltr}
+.star{border:0;background:#F1F5F4;color:#C3CFCC;width:46px;height:46px;border-radius:14px;font-size:26px;line-height:1;cursor:pointer;transition:.15s}
+.star:hover{color:#E0A52B}
+.star.selected{background:#FFF4D9;color:#E0A52B;transform:translateY(-2px)}
+.star:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.rating-label{text-align:center;color:var(--muted);font-size:14px;min-height:22px}
+.reasons{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.reasons.show{display:block}
+h3{font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;margin:0 0 4px}
+.reasons p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);border-radius:30px;padding:8px 13px;font:600 13.5px/1.2 'Source Sans 3',sans-serif;color:var(--muted);background:#fff;cursor:pointer}
+html[lang=ar] .chip{font-family:'Tajawal',sans-serif}
+.chip.on{border-color:var(--green);background:var(--soft);color:var(--green)}
+textarea{margin-top:12px;min-height:90px;resize:vertical}
+.submit{display:block;width:100%;margin-top:12px;border:0;border-radius:13px;padding:14px 16px;background:var(--green);color:#fff;font:700 15px/1.2 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+html[lang=ar] .submit{font-family:'Cairo',sans-serif}
+.submit:hover{background:var(--green2)}
+.gsmall{display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.good{display:none;text-align:center;background:var(--soft);border:1px solid #CDEDE4;padding:18px;border-radius:16px;margin-top:14px}
+.good.show{display:block}
+.good strong{font:700 15.5px/1.3 'Plus Jakarta Sans',sans-serif;color:var(--green2)}
+html[lang=ar] .good strong{font-family:'Cairo',sans-serif}
+.good p{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.google{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 16px;font:700 14px/1.2 'Plus Jakarta Sans',sans-serif}
+.google svg{width:18px;height:18px}
+
+/* footer */
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;line-height:1.6}
+.foot strong{color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif}
+.powered{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 9px;border-radius:7px;background:#245D4B;color:#F5E9D3;font:700 9px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em}
+.ikatna-word{font-family:'Bitcount Single',ui-monospace,monospace;font-size:10px;letter-spacing:.06em;color:#FBBF24;line-height:1}
+.ikatna-word .cr{color:#F5E9D3}
+
+@media(max-width:600px){
+  .shell{margin:16px auto 28px}
+  body{background:linear-gradient(to bottom,var(--green) 0 250px,var(--bg) 250px 100%)}
+  .mark{width:44px;height:44px}.mark svg{width:40px;height:40px}
+  .words b{font-size:16px}.words small{font-size:11px}
+  .hero{padding:22px 20px;border-radius:20px}
+  .hero::after{width:120px;height:120px;border-width:10px;inset-inline-end:-55px;top:-55px}
+  .cards{grid-template-columns:1fr;gap:12px}
+  .card{padding:18px}
+  .star{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-logo" viewBox="280 50 410 410"><circle cx="482" cy="251" r="192" fill="none" stroke="#3CCFB0" stroke-width="13"/><g fill="none" stroke="#3CCFB0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M512 78C482 110 452 138 427 160c-30 26-30 84 4 108 34 22 88 14 108-16 14-24 8-54-5-70l18-100"/><path d="M392 268c28 17 78 24 156 20L515 432"/><path d="M392 268c-7 12 3 32 18 32l48 138"/></g><path d="M548 290l-28 40c-10 20-15 70-8 108h10z" fill="#3CCFB0"/><path d="M434 146c-38 12-63 54-55 98l15-2c-1-36 13-68 40-96z" fill="#2B2A8C"/><path d="M521 216c10 24-4 47-29 51 14-11 24-27 29-51z" fill="#2B2A8C"/></symbol>
+</defs></svg>
+
+<div class="shell">
+  <header class="top">
+    <div class="lockup">
+      <span class="mark"><svg viewBox="0 0 410 410" role="img" aria-label="Logo"><use href="#i-logo"/></svg></span>
+      <div class="words"><b data-i18n="brand">Dr Ismail Kabbaj</b><small data-i18n="brandSub">Chirurgien orthopédiste et traumatologue</small></div>
+    </div>
+    <div class="langm">
+      <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Langue / اللغة / Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span id="langCur">FR</span></button>
+      <ul id="langList" hidden>
+        <li><button type="button" data-lang="fr" aria-pressed="true">Français <b>FR</b></button></li>
+        <li><button type="button" data-lang="ar" aria-pressed="false">العربية <b>AR</b></button></li>
+        <li><button type="button" data-lang="en" aria-pressed="false">English <b>EN</b></button></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">Orthopédie · Traumatologie</div>
+    <h1 data-i18n="title">Votre avis nous aide à mieux vous soigner.</h1>
+    <p data-i18n="intro">Merci pour votre confiance. Quelques secondes suffisent pour partager votre expérience.</p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <div class="head"><span class="num">01</span><h2 data-i18n="sourceTitle">Comment nous avez-vous connus ?</h2></div>
+      <p class="sub" data-i18n="sourceSub">Pour mieux comprendre comment nos patients nous trouvent.</p>
+      <select id="source" aria-label="Source"></select>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="num">02</span><h2 data-i18n="rateTitle">Merci de votre visite !</h2></div>
+      <p class="sub" data-i18n="rateSub">Comment évaluez-vous votre consultation ?</p>
+      <div class="stars" role="group" aria-label="Note">
+        <button type="button" class="star" data-star="1" aria-label="1/5">★</button>
+        <button type="button" class="star" data-star="2" aria-label="2/5">★</button>
+        <button type="button" class="star" data-star="3" aria-label="3/5">★</button>
+        <button type="button" class="star" data-star="4" aria-label="4/5">★</button>
+        <button type="button" class="star" data-star="5" aria-label="5/5">★</button>
+      </div>
+      <div class="rating-label" id="ratingLabel" aria-live="polite"></div>
+
+      <div class="reasons" id="reasons">
+        <h3 data-i18n="sorry">Nous sommes désolés de l'apprendre.</h3>
+        <p data-i18n="reasonSub">Qu'est-ce qui pourrait être amélioré ? (plusieurs choix possibles)</p>
+        <div class="chips" id="chips"></div>
+        <textarea id="comment" aria-label="Commentaire"></textarea>
+        <button type="button" class="submit" id="sendFeedback" data-i18n="send">Envoyer mon retour sur WhatsApp</button>
+        <a class="gsmall" id="googleSmall" target="_blank" rel="noopener" data-i18n="googleSmall">Vous préférez Google ? Voir notre page</a>
+      </div>
+
+      <div class="good" id="good">
+        <strong data-i18n="thanks">Merci beaucoup pour votre confiance !</strong>
+        <p data-i18n="googlePrompt">Votre avis aide d'autres patients. Vous pouvez le partager sur Google.</p>
+        <a class="google" id="googleLink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 01-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0012 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 010-4.2V7.1H2.2a11 11 0 000 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 002.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg><span data-i18n="googleBtn">Écrire un avis Google</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <strong data-i18n="brand">Dr Ismail Kabbaj</strong><br><span data-i18n="footer">Merci de votre visite. Prenez soin de vous.</span><br>
+    <span class="powered">POWERED BY <span class="ikatna-word"><span class="cr">I</span>k<span class="cr">a</span>tna</span></span>
+  </footer>
+</div>
+
+<script>
+{
+/* ===== Settings — replace with the practice's real values ===== */
+const WHATSAPP_NUMBER = "212600000000";   // international format, no "+" or spaces
+const GOOGLE_REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=Dr+Ismail+Kabbaj+chirurgien+orthop%C3%A9diste"; // replace with the practice's "write a review" link
+const GOOGLE_PAGE_URL = GOOGLE_REVIEW_URL;
+
+const T = {
+fr:{brand:"Dr Ismail Kabbaj",brandSub:"Chirurgien orthopédiste et traumatologue",eyebrow:"Orthopédie · Traumatologie",title:"Votre avis nous aide à mieux vous soigner.",intro:"Merci pour votre confiance. Quelques secondes suffisent pour partager votre expérience.",
+ sourceTitle:"Comment nous avez-vous connus ?",sourceSub:"Pour mieux comprendre comment nos patients nous trouvent.",sourcePlaceholder:"Choisissez une réponse",
+ rateTitle:"Merci de votre visite !",rateSub:"Comment évaluez-vous votre consultation ?",chooseStars:"Choisissez une note de 1 à 5",
+ sorry:"Nous sommes désolés de l'apprendre.",reasonSub:"Qu'est-ce qui pourrait être amélioré ? (plusieurs choix possibles)",commentPlaceholder:"Un commentaire ? (facultatif)",
+ send:"Envoyer mon retour sur WhatsApp",thanks:"Merci beaucoup pour votre confiance !",googlePrompt:"Votre avis aide d'autres patients. Vous pouvez le partager sur Google.",googleBtn:"Écrire un avis Google",googleSmall:"Vous préférez Google ? Voir notre page",footer:"Merci de votre visite. Prenez soin de vous.",
+ rating:["","Très insatisfait","Insatisfait","Moyen","Satisfait","Très satisfait"],
+ sourceOptions:["Google","Médecin traitant ou kinésithérapeute","Recommandation d'un proche","Réseaux sociaux","Clinique ou hôpital","Autre"],
+ reasons:["Accueil","Temps d'attente","Explication du diagnostic","Suivi après traitement","Organisation / rendez-vous","Autre"],
+ msgTitle:"Retour patient — Dr Ismail Kabbaj",msgLang:"Langue",msgSource:"Connu via",msgRate:"Note",msgReasons:"À améliorer",msgComment:"Commentaire",none:"Non précisé"},
+en:{brand:"Dr Ismail Kabbaj",brandSub:"Orthopaedic and trauma surgeon",eyebrow:"Orthopaedics · Trauma",title:"Your feedback helps us care for you better.",intro:"Thank you for your trust. It only takes a few seconds to share your experience.",
+ sourceTitle:"How did you hear about us?",sourceSub:"This helps us understand how patients find us.",sourcePlaceholder:"Choose an answer",
+ rateTitle:"Thank you for your visit!",rateSub:"How would you rate your consultation?",chooseStars:"Choose a rating from 1 to 5",
+ sorry:"We're sorry to hear that.",reasonSub:"What could we improve? (choose all that apply)",commentPlaceholder:"Any comment? (optional)",
+ send:"Send feedback on WhatsApp",thanks:"Thank you for your trust!",googlePrompt:"Your review helps other patients. You can share it on Google.",googleBtn:"Write a Google review",googleSmall:"Prefer Google? View our page",footer:"Thank you for your visit. Take care.",
+ rating:["","Very dissatisfied","Dissatisfied","Average","Satisfied","Very satisfied"],
+ sourceOptions:["Google","GP or physiotherapist","Recommendation","Social media","Clinic or hospital","Other"],
+ reasons:["Reception","Waiting time","Explanation of diagnosis","Follow-up after treatment","Appointments / organisation","Other"],
+ msgTitle:"Patient feedback — Dr Ismail Kabbaj",msgLang:"Language",msgSource:"Found via",msgRate:"Rating",msgReasons:"To improve",msgComment:"Comment",none:"Not specified"},
+ar:{brand:"د. إسماعيل الكباج",brandSub:"جراح العظام والمفاصل والكسور",eyebrow:"جراحة العظام · الكسور",title:"رأيكم يساعدنا على علاجكم بشكل أفضل.",intro:"شكراً على ثقتكم. ثوانٍ قليلة تكفي لمشاركة تجربتكم.",
+ sourceTitle:"كيف تعرفتم علينا؟",sourceSub:"لنفهم كيف يجدنا المرضى.",sourcePlaceholder:"اختاروا إجابة",
+ rateTitle:"شكراً لزيارتكم!",rateSub:"كيف تقيّمون استشارتكم؟",chooseStars:"اختاروا تقييماً من 1 إلى 5",
+ sorry:"نأسف لسماع ذلك.",reasonSub:"ما الذي يمكننا تحسينه؟ (يمكن اختيار أكثر من إجابة)",commentPlaceholder:"تعليق؟ (اختياري)",
+ send:"إرسال الملاحظات عبر واتساب",thanks:"شكراً جزيلاً على ثقتكم!",googlePrompt:"رأيكم يساعد مرضى آخرين. يمكنكم مشاركته على Google.",googleBtn:"كتابة تقييم على Google",googleSmall:"تفضلون Google؟ زوروا صفحتنا",footer:"شكراً لزيارتكم. اعتنوا بأنفسكم.",
+ rating:["","غير راضٍ جداً","غير راضٍ","متوسط","راضٍ","راضٍ جداً"],
+ sourceOptions:["Google","الطبيب المعالج أو أخصائي الترويض","توصية من أحد المقربين","مواقع التواصل الاجتماعي","مصحة أو مستشفى","أخرى"],
+ reasons:["الاستقبال","مدة الانتظار","شرح التشخيص","المتابعة بعد العلاج","تنظيم المواعيد","أخرى"],
+ msgTitle:"ملاحظات مريض — د. إسماعيل الكباج",msgLang:"اللغة",msgSource:"تعرف علينا عبر",msgRate:"التقييم",msgReasons:"للتحسين",msgComment:"تعليق",none:"غير محدد"}
+};
+
+const $ = id => document.getElementById(id), $$ = s => document.querySelectorAll(s);
+let lang = "fr", rating = 0;
+
+function setLang(next){
+  if (!T[next]) return;
+  const t = T[next], src = $("source").selectedIndex, on = [...$$(".chip")].map(c => c.classList.contains("on"));
+  lang = next;
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $$("[data-i18n]").forEach(el => { const v = t[el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
+  $$("#langList [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $("langCur").textContent = lang.toUpperCase();
+  $("source").innerHTML = `<option value="">${t.sourcePlaceholder}</option>` + t.sourceOptions.map((o,i) => `<option value="${i}">${o}</option>`).join("");
+  $("source").selectedIndex = Math.max(0, src);
+  $("chips").innerHTML = t.reasons.map((r,i) => `<button type="button" class="chip${on[i] ? " on" : ""}" aria-pressed="${!!on[i]}">${r}</button>`).join("");
+  $("comment").placeholder = t.commentPlaceholder;
+  $("ratingLabel").textContent = rating ? t.rating[rating] : t.chooseStars;
+  try { localStorage.setItem("kabbaj-lang", lang); } catch(e) {}
+}
+
+/* language menu */
+const lb = $("langBtn"), ll = $("langList");
+const setMenu = o => { ll.hidden = !o; lb.setAttribute("aria-expanded", String(o)); };
+lb.addEventListener("click", e => { e.stopPropagation(); setMenu(ll.hidden); });
+ll.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) { setLang(b.dataset.lang); setMenu(false); lb.focus(); } });
+document.addEventListener("click", e => { if (!e.target.closest(".langm")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+/* rating */
+$$(".star").forEach(b => b.addEventListener("click", () => {
+  rating = +b.dataset.star;
+  $$(".star").forEach(s => { const sel = +s.dataset.star <= rating; s.classList.toggle("selected", sel); });
+  $("ratingLabel").textContent = T[lang].rating[rating];
+  $("reasons").classList.toggle("show", rating <= 3);
+  $("good").classList.toggle("show", rating >= 4);
+}));
+$("chips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) c.setAttribute("aria-pressed", String(c.classList.toggle("on"))); });
+
+$("googleLink").href = GOOGLE_REVIEW_URL;
+$("googleSmall").href = GOOGLE_PAGE_URL;
+
+$("sendFeedback").addEventListener("click", () => {
+  const t = T[lang], s = $("source");
+  const picked = [...$$(".chip.on")].map(c => c.textContent);
+  const lines = [
+    t.msgTitle,
+    t.msgLang + ": " + ({fr:"Français",en:"English",ar:"العربية"})[lang],
+    t.msgSource + ": " + (s.value ? s.selectedOptions[0].textContent : t.none),
+    t.msgRate + ": " + rating + "/5",
+    t.msgReasons + ": " + (picked.length ? picked.join(", ") : t.none),
+    t.msgComment + ": " + ($("comment").value.trim() || t.none)
+  ];
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+});
+
+let saved = null; try { saved = localStorage.getItem("kabbaj-lang"); } catch(e) {}
+setLang(saved || "fr");
+}
+</script>
+</body>
+</html>
