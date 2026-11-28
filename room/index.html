@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D1828" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="robots" content="noindex" />
+  <title>Digital Concierge</title>
+
+  <!-- Fonts: Fraunces (hotel name) · Plus Jakarta Sans (UI) · Reem Kufi + IBM Plex Sans Arabic (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) — layout utilities -->
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'] } } } };
+  </script>
+
+  <!-- QR code generator (lightweight). The page still works if this fails to load. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+  <style>
+    /* Palette is injected from CONFIG.colors at runtime; these are fallbacks. */
+    :root {
+      --steel: #4682B4; --steel-rgb: 70, 130, 180;
+      --gold: #DAA520;  --gold-rgb: 218, 165, 32;  --gold-light: #F6D170;
+      --lav: #C4C3D0;   --lav-rgb: 196, 195, 208;
+      --base: #0D1828;  --base-rgb: 13, 24, 40;
+      --ink: #F5F6FB;   --muted: #BDBCCD;
+      --whatsapp: #25B468;
+
+      --stroke: rgba(255, 255, 255, .16);
+      --radius: 26px;
+
+      /* Tile icon gradients */
+      --g-wifi: linear-gradient(140deg, #8CC4F0 0%, var(--steel) 50%, #2B4C86 100%);
+      --g-rs:   linear-gradient(140deg, #FFE08F 0%, var(--gold) 50%, #B4661A 100%);
+      --g-rec:  linear-gradient(140deg, #EEEDF8 0%, var(--lav) 45%, #7A76A8 100%);
+      --g-hk:   linear-gradient(140deg, #A6F0DE 0%, #43AFA4 50%, #2A6A8C 100%);
+      --g-info: linear-gradient(140deg, #C6D2FA 0%, #7A8FDA 50%, #4C4F9F 100%);
+      --g-rate: linear-gradient(140deg, #FFD0B5 0%, #F2906F 50%, #C45A84 100%);
+      --g-gold: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, #B57A10 100%);
+    }
+
+    * { -webkit-tap-highlight-color: transparent; }
+    html { background: var(--base); color: var(--ink); }
+    body { background: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased; min-height: 100dvh; overflow-x: hidden;
+    }
+    html[lang="ar"] body { font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif; }
+
+    /* ============ Background: blurred hotel photo + aurora + grain ============ */
+    .bg { position: fixed; inset: 0; z-index: -3; overflow: hidden; background:
+            radial-gradient(80% 60% at 20% 10%, rgba(var(--steel-rgb), .55), transparent 60%),
+            radial-gradient(70% 50% at 90% 30%, rgba(var(--lav-rgb), .25), transparent 60%),
+            radial-gradient(90% 60% at 50% 110%, rgba(var(--gold-rgb), .25), transparent 60%),
+            var(--base); }
+    .bg img {
+      position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px);
+      object-fit: cover; filter: blur(16px) saturate(1.25) brightness(.85);
+      opacity: 0; transition: opacity 1.2s ease; transform: scale(1.05);
+    }
+    .bg img.loaded { opacity: 1; animation: kenburns 30s ease-in-out infinite alternate; }
+    @keyframes kenburns { to { transform: scale(1.15) translate(-12px, -8px); } }
+    .bg::after { /* tint for readability */
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(var(--base-rgb), .42) 0%, rgba(var(--base-rgb), .55) 35%, rgba(var(--base-rgb), .82) 100%);
+    }
+    .aurora { position: fixed; z-index: -2; border-radius: 50%; filter: blur(60px); opacity: .55; pointer-events: none; mix-blend-mode: screen; }
+    .aurora.a1 { width: 300px; height: 300px; left: -90px; top: 120px; background: var(--steel); animation: drift1 18s ease-in-out infinite alternate; }
+    .aurora.a2 { width: 260px; height: 260px; right: -110px; top: 380px; background: var(--gold); opacity: .32; animation: drift2 22s ease-in-out infinite alternate; }
+    .aurora.a3 { width: 240px; height: 240px; left: 30%; bottom: -120px; background: var(--lav); opacity: .35; animation: drift1 26s ease-in-out infinite alternate-reverse; }
+    @keyframes drift1 { to { transform: translate(60px, -40px) scale(1.15); } }
+    @keyframes drift2 { to { transform: translate(-50px, 50px) scale(.9); } }
+    .grain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .08; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+    /* ============ Glass primitives ============ */
+    .glass {
+      background: linear-gradient(160deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.05) 100%);
+      backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4);
+      border: 1px solid var(--stroke);
+      box-shadow: 0 18px 40px -22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .grad-border::before { /* gradient hairline border */
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none;
+      background: linear-gradient(165deg, var(--gold-light), rgba(255,255,255,.08) 40%, rgba(var(--lav-rgb), .6) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+
+    /* ============ Top bar ============ */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .round-btn { width: 44px; height: 44px; border-radius: 16px; display: grid; place-items: center; color: var(--ink); transition: transform .15s; }
+    .round-btn:active { transform: scale(.92); }
+    .seg { position: relative; display: flex; padding: 4px; border-radius: 16px; }
+    .seg button {
+      position: relative; z-index: 1; width: 42px; height: 34px; border-radius: 12px;
+      font: 700 11.5px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .06em; color: var(--muted); transition: color .3s;
+    }
+    .seg button[data-lang="ar"] { font: 700 15px/1 'IBM Plex Sans Arabic', sans-serif; }
+    .seg button[aria-pressed="true"] { color: #241A02; }
+    .seg .pill {
+      position: absolute; z-index: 0; top: 4px; left: 0; width: 42px; height: 34px; border-radius: 12px;
+      background: var(--g-gold); box-shadow: 0 6px 16px -6px rgba(var(--gold-rgb), .8);
+      transition: transform .45s cubic-bezier(.3,1.4,.5,1);
+    }
+
+    /* ============ Hero: hotel name inside an arch ============ */
+    .arch {
+      position: relative; margin-inline: auto; width: 236px; padding: 24px 18px 30px;
+      border-radius: 140px 140px 30px 30px; text-align: center;
+    }
+    .arch .orb {
+      position: absolute; left: 50%; top: 14px; width: 120px; height: 120px; transform: translateX(-50%);
+      border-radius: 50%; background: radial-gradient(circle, rgba(var(--gold-rgb), .35), transparent 70%); filter: blur(6px); pointer-events: none;
+    }
+    .hotel-name {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 31px; line-height: 1.02; letter-spacing: -.01em;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7E7BC 55%, var(--gold-light) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hotel-name em { font-style: italic; font-weight: 400; }
+    html[lang="ar"] .hotel-name { font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif; font-size: 30px; line-height: 1.25; }
+    .tagline {
+      display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px;
+      font: 600 10px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .32em; color: var(--lav); text-transform: uppercase;
+    }
+    .tagline::before, .tagline::after { content: ""; width: 18px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .tagline::after { transform: scaleX(-1); }
+    html[lang="ar"] .tagline { letter-spacing: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 12px; }
+    .room-chip {
+      position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%);
+      display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; border-radius: 999px;
+      background: var(--g-gold); color: #241A02; font-weight: 800; font-size: 11.5px; letter-spacing: .08em; white-space: nowrap;
+      box-shadow: 0 10px 24px -8px rgba(var(--gold-rgb), .9);
+    }
+    html[lang="ar"] .room-chip { letter-spacing: 0; }
+    .room-chip[hidden] { display: none; }
+
+    /* Glanceable chips (clock · breakfast · check-out) */
+    .chips { display: flex; justify-content: safe center; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 2px 16px; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: none; }
+    @media (max-width: 370px) { .chip small { display: none; } }
+    .chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+    .chip svg { color: var(--gold-light); }
+    .chip small { font-weight: 500; color: var(--muted); font-size: 11px; }
+    .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+
+    /* ============ Bento grid ============ */
+    .bento { display: grid; gap: 11px; grid-template-columns: 1fr 1fr; grid-template-areas: "wifi wifi" "rs rec" "rs hk" "info rate"; }
+    .tile {
+      position: relative; overflow: hidden; isolation: isolate; cursor: pointer; user-select: none;
+      border-radius: var(--radius); padding: 14px; min-height: 104px;
+      display: flex; flex-direction: column; text-align: start;
+      transition: transform .3s cubic-bezier(.2,.8,.2,1);
+      animation: rise .7s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .tile::after { /* colored glow from the icon */
+      content: ""; position: absolute; z-index: -1; width: 140px; height: 140px; border-radius: 50%;
+      top: -60px; inset-inline-start: -50px; background: var(--tint); opacity: .32; filter: blur(30px); transition: opacity .3s;
+    }
+    .tile:hover::after { opacity: .5; }
+    .tile:active:not(:has(.act:active)) { transform: scale(.965); }
+    .tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+
+    .ico {
+      width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; color: #fff; flex: none;
+      background: var(--tint); box-shadow: 0 10px 22px -10px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.45);
+    }
+    .ico svg { filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+    .t-label { font-weight: 700; font-size: 15.5px; letter-spacing: -.01em; line-height: 1.2; }
+    .t-cap { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+    .t-wifi { grid-area: wifi; --tint: var(--g-wifi); flex-direction: row; align-items: center; gap: 14px; min-height: 0; padding: 12px; }
+    .t-rs   { grid-area: rs;   --tint: var(--g-rs); }
+    .t-rec  { grid-area: rec;  --tint: var(--g-rec); }
+    .t-hk   { grid-area: hk;   --tint: var(--g-hk); }
+    .t-info { grid-area: info; --tint: var(--g-info); }
+    .t-rate { grid-area: rate; --tint: var(--g-rate); }
+
+    .mini-qr { width: 74px; height: 74px; flex: none; border-radius: 18px; background: #fff; padding: 7px;
+      box-shadow: 0 10px 24px -10px rgba(0,0,0,.6); display: grid; place-items: center; color: var(--steel); }
+    .mini-qr img { width: 100% !important; height: auto !important; }
+    .mini-qr canvas { display: none !important; }
+    .ssid { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 14.5px; direction: ltr; unicode-bidi: isolate;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--lav); display: flex; align-items: center; gap: 7px; }
+    html[lang="ar"] .kicker { letter-spacing: 0; font-size: 12px; }
+    .kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 3px rgba(74,222,128,.25); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); } }
+
+    .act { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none;
+      transition: transform .15s; box-shadow: 0 8px 18px -8px rgba(0,0,0,.6); }
+    .act:active { transform: scale(.88); }
+    .act-gold { background: var(--g-gold); color: #241A02; }
+    .act-green { background: linear-gradient(140deg, #4BE08E, var(--whatsapp) 60%, #138A4C); color: #fff; }
+    .act-glass { background: rgba(255,255,255,.16); color: var(--ink); border: 1px solid var(--stroke); }
+
+    .t-rs .rings { position: absolute; z-index: -1; inset-inline-end: -40px; bottom: -40px; width: 170px; height: 170px; border-radius: 50%;
+      background: repeating-radial-gradient(circle, rgba(255,255,255,.10) 0 1px, transparent 1px 16px); opacity: .7; }
+    .t-rs .big-ico { width: 64px; height: 64px; border-radius: 22px; }
+    .price-tag { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; height: 28px; padding: 0 11px; border-radius: 999px;
+      background: rgba(255,255,255,.14); font-size: 11.5px; font-weight: 700; width: max-content; border: 1px solid var(--stroke); }
+    .price-tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-light); }
+
+    .stars { display: flex; gap: 3px; }
+    .stars svg { filter: drop-shadow(0 2px 4px rgba(var(--gold-rgb), .5)); }
+    [dir="rtl"] .chev-rtl { transform: scaleX(-1); }
+
+    /* ============ Dock ============ */
+    .dock { display: inline-flex; gap: 6px; padding: 6px; border-radius: 22px; }
+    .dock a { display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 16px 0 6px; border-radius: 16px; font-size: 12.5px; font-weight: 700; transition: background .2s; }
+    .dock a:hover { background: rgba(255,255,255,.08); }
+    .dock .dico { width: 32px; height: 32px; border-radius: 11px; display: grid; place-items: center; color: #fff; }
+    [dir="rtl"] .dock a { padding: 0 6px 0 16px; }
+
+    /* ============ Ikatna badge (SVG) ============ */
+    .ikatna-badge { display: inline-block; line-height: 0; direction: ltr; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+    .ikatna-badge svg { height: 26px; width: auto; display: block; }
+
+    /* ============ Bottom sheet ============ */
+    #backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(6,10,20,.45);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+    #sheet {
+      position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; max-height: 88vh; max-height: 88dvh;
+      display: flex; flex-direction: column; color: var(--ink);
+      background: linear-gradient(180deg, rgba(36,52,78,.94), rgba(var(--base-rgb), .97));
+      backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);
+      border-radius: 32px 32px 0 0; border-top: 1px solid rgba(255,255,255,.18);
+      transform: translateY(105%); transition: transform .45s cubic-bezier(.2,.9,.25,1);
+      padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -30px 60px -20px rgba(0,0,0,.6);
+    }
+    body.sheet-open #backdrop { opacity: 1; pointer-events: auto; }
+    body.sheet-open #sheet { transform: translateY(0); }
+    @media (min-width: 640px) {
+      #sheet { left: 50%; right: auto; bottom: auto; top: 50%; width: 440px; border-radius: 32px; border: 1px solid rgba(255,255,255,.18);
+        transform: translate(-50%, -46%) scale(.96); opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.2,.85,.25,1), opacity .25s; }
+      body.sheet-open #sheet { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; }
+    }
+    #sheetBody { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    .sheet-head-ico { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: var(--tint); }
+
+    .row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; padding: 12px 14px; border-radius: 20px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); transition: background .2s, transform .15s; }
+    a.row:hover { background: rgba(255,255,255,.1); }
+    a.row:active { transform: scale(.98); }
+    .row .ico, .list-item .ico { width: 40px; height: 40px; border-radius: 13px; }
+    .list { border-radius: 22px; overflow: hidden; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); }
+    .list > * + * { border-top: 1px solid rgba(255,255,255,.07); }
+    .list-item { display: flex; align-items: center; gap: 12px; padding: 13px 16px; transition: background .2s; }
+    a.list-item:hover { background: rgba(255,255,255,.06); }
+    .label-sm { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light); }
+    html[lang="ar"] .label-sm { letter-spacing: 0; font-size: 13px; }
+    .card-sm { border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); transition: transform .15s, background .2s; }
+    a.card-sm:active, button.card-sm:active { transform: scale(.96); }
+    .btn-gold { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; border-radius: 18px;
+      font-weight: 800; color: #241A02; background: var(--g-gold); box-shadow: 0 14px 30px -12px rgba(var(--gold-rgb), .8); transition: transform .15s; }
+    .btn-gold:active { transform: scale(.98); }
+    .btn-ghost { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 50px; border-radius: 18px;
+      font-weight: 700; color: var(--ink); background: rgba(255,255,255,.08); border: 1px solid var(--stroke); }
+
+    /* Toast & redirect */
+    #toast { position: fixed; z-index: 70; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+      opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.2,.85,.25,1), opacity .3s;
+      background: rgba(255,255,255,.96); color: #0D1828; font-weight: 700; font-size: 14px; padding: 12px 18px; border-radius: 999px;
+      display: flex; align-items: center; gap: 8px; box-shadow: 0 16px 40px -10px rgba(0,0,0,.5); white-space: nowrap; }
+    #toast.show { transform: translate(-50%, 0); opacity: 1; }
+    #redirect { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(var(--base-rgb), .92);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); opacity: 0; pointer-events: none; transition: opacity .35s; }
+    #redirect.show { opacity: 1; pointer-events: auto; }
+    .spinner { width: 42px; height: 42px; border-radius: 50%; border: 3px solid rgba(255,255,255,.15); border-top-color: var(--gold); animation: spin .9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #qrBox img { width: 100% !important; height: auto !important; }
+    #qrBox canvas { display: none !important; }
+
+    .fade { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+    @media (max-width: 350px) { .t-label { font-size: 14px; } .hotel-name { font-size: 27px; } .arch { width: 210px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+
+<body>
+  <!-- Background layers -->
+  <div class="bg" aria-hidden="true"><img id="bgImg" alt=""></div>
+  <div class="aurora a1" aria-hidden="true"></div>
+  <div class="aurora a2" aria-hidden="true"></div>
+  <div class="aurora a3" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="mx-auto flex min-h-screen w-full max-w-md flex-col px-4 pb-6" style="padding-top: calc(env(safe-area-inset-top) + 14px);">
+
+    <!-- Top bar -->
+    <div class="topbar fade">
+      <button type="button" id="menuBtn" class="round-btn glass" data-i18n-aria="menu"></button>
+      <div class="seg glass" role="group" aria-label="Language">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="fr">FR</button>
+        <button type="button" data-lang="ar">ع</button>
+      </div>
+    </div>
+
+    <!-- Hero arch -->
+    <header class="mt-2 fade" style="animation-delay:.05s">
+      <div class="arch glass grad-border">
+        <span class="orb"></span>
+        <div id="logo" class="relative mx-auto flex h-[54px] items-center justify-center"></div>
+        <h1 id="hotelName" class="hotel-name relative mt-2"></h1>
+        <p id="hotelTagline" class="tagline"></p>
+        <div id="roomChip" class="room-chip" hidden></div>
+      </div>
+      <p id="greeting" class="mt-7 text-center text-[13px] font-medium" style="color:var(--muted)"></p>
+    </header>
+
+    <!-- Glanceable chips -->
+    <div id="chips" class="chips mt-3 fade" style="animation-delay:.1s"></div>
+
+    <!-- Bento grid -->
+    <main class="bento mt-5">
+      <!-- Wi-Fi (wide, live mini QR) -->
+      <div class="tile glass t-wifi" role="button" tabindex="0" data-action="wifi" style="animation-delay:.12s">
+        <div class="mini-qr" id="miniQr"></div>
+        <div class="min-w-0 flex-1">
+          <div class="kicker"><span class="dot"></span><span data-i18n="wifi"></span></div>
+          <div id="ssid" class="ssid mt-1.5"></div>
+          <div class="t-cap" data-i18n="wifiCap"></div>
+        </div>
+        <button type="button" class="act act-gold" data-stop="copy" data-i18n-aria="copyPw"></button>
+      </div>
+
+      <!-- Room service (tall) -->
+      <div class="tile glass t-rs" role="button" tabindex="0" data-action="roomService" style="animation-delay:.18s">
+        <span class="rings"></span>
+        <span class="ico big-ico" data-icon="cloche" data-size="32"></span>
+        <div class="mt-auto">
+          <div class="t-label" data-i18n="rs"></div>
+          <div class="t-cap" data-i18n="rsCap"></div>
+          <div class="price-tag"><i></i><span data-i18n="h24"></span></div>
+        </div>
+      </div>
+
+      <!-- Reception -->
+      <div class="tile glass t-rec" role="button" tabindex="0" data-action="reception" style="animation-delay:.22s">
+        <div class="flex items-start justify-between">
+          <span class="ico" data-icon="bell" data-size="24"></span>
+          <div class="flex gap-1.5">
+            <a class="act act-gold !h-9 !w-9" data-stop="call" data-i18n-aria="call"></a>
+            <a class="act act-green !h-9 !w-9" data-stop="wa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a>
+          </div>
+        </div>
+        <div class="mt-auto pt-3">
+          <div class="t-label" data-i18n="rec"></div>
+          <div class="t-cap" data-i18n="recCap"></div>
+        </div>
+      </div>
+
+      <!-- Housekeeping -->
+      <div class="tile glass t-hk" role="button" tabindex="0" data-action="housekeeping" style="animation-delay:.26s">
+        <div class="flex items-start justify-between">
+          <span class="ico" data-icon="sparkle" data-size="24"></span>
+          <a class="act act-glass !h-9 !w-9" data-stop="hkQuick" target="_blank" rel="noopener noreferrer" data-i18n-aria="hkCleaning"></a>
+        </div>
+        <div class="mt-auto pt-3">
+          <div class="t-label" data-i18n="hk"></div>
+          <div class="t-cap" data-i18n="hkCap"></div>
+        </div>
+      </div>
+
+      <!-- Hotel guide -->
+      <div class="tile glass t-info" role="button" tabindex="0" data-action="info" style="animation-delay:.30s">
+        <span class="ico" data-icon="compass" data-size="24"></span>
+        <div class="mt-auto pt-3">
+          <div class="t-label" data-i18n="info"></div>
+          <div class="t-cap" data-i18n="infoCap"></div>
+        </div>
+      </div>
+
+      <!-- Rate -->
+      <div class="tile glass t-rate" role="button" tabindex="0" data-action="rate" style="animation-delay:.34s">
+        <div class="flex items-start justify-between">
+          <span class="ico" data-icon="heart" data-size="24"></span>
+          <span class="chev-rtl" style="color:var(--muted)" data-icon="arrowUpRight" data-size="20"></span>
+        </div>
+        <div class="mt-auto pt-3">
+          <div class="t-label" data-i18n="rate"></div>
+          <div class="stars mt-1.5" id="stars"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Dock -->
+    <div class="mt-5 flex justify-center fade" style="animation-delay:.4s">
+      <nav id="dock" class="dock glass"></nav>
+    </div>
+
+    <!-- Powered by Ikatna -->
+    <footer class="mt-auto flex justify-center pt-7 fade" style="animation-delay:.46s">
+      <a id="ikatnaBadge" class="ikatna-badge" target="_blank" rel="noopener noreferrer" aria-label="Powered by Ikatna"></a>
+    </footer>
+  </div>
+
+  <!-- Bottom sheet -->
+  <div id="backdrop" aria-hidden="true"></div>
+  <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+    <div class="flex justify-center pt-3 sm:hidden"><span class="h-1.5 w-11 rounded-full" style="background:rgba(255,255,255,.25)"></span></div>
+    <div class="flex items-center gap-3 px-6 pb-4 pt-4">
+      <span id="sheetIco" class="sheet-head-ico"></span>
+      <h2 id="sheetTitle" class="flex-1 text-[19px] font-bold tracking-tight"></h2>
+      <button id="sheetClose" type="button" class="grid h-10 w-10 place-items-center rounded-full" style="background:rgba(255,255,255,.1)" data-i18n-aria="close"></button>
+    </div>
+    <div id="sheetBody" class="px-6 pb-8"></div>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="redirect" aria-hidden="true">
+    <div class="flex flex-col items-center gap-5 px-8 text-center">
+      <div class="spinner"></div>
+      <p class="text-sm" style="color:var(--muted)" data-i18n="redirecting"></p>
+    </div>
+  </div>
+
+  <script>
+  /* ==========================================================================
+     ⚙️  HOTEL CONFIGURATION — edit this block for each new hotel client.
+     --------------------------------------------------------------------------
+     • Multilingual text fields use { en, fr, ar }. Missing languages fall back to English.
+     • Phone: international format. WhatsApp: digits only (no +, spaces or 00).
+     • Room number (optional) comes from the URL:  .../grand-plaza/?room=205
+       ?lang=ar | fr | en forces the starting language.
+     • Leave any URL empty ('') to hide that item.
+     ========================================================================== */
+  const CONFIG = {
+    hotel: {
+      name:    { en: 'Grand *Plaza*', fr: 'Grand *Plaza*', ar: 'جراند بلازا' },   // *word* = elegant italic
+      tagline: { en: 'Hotel · Paris', fr: 'Hôtel · Paris', ar: 'فندق · باريس' },
+      logoUrl: '',   // e.g. 'logo.png' (same folder) — empty = built-in gold palm emblem
+      /* Background photos (shown blurred). One is picked at random; if it fails to load the next is tried.
+         Best: the hotel's own photo in the same folder, e.g. photos: ['lobby.jpg'] */
+      photos: [
+        'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1200&q=70&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=70&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1582719478250-c89cad4f9ab2?w=1200&q=70&auto=format&fit=crop'
+      ]
+    },
+
+    /* Brand palette — steel blue · goldenrod · lavender grey */
+    colors: {
+      steel:    '#4682B4',
+      gold:     '#DAA520',
+      lavender: '#C4C3D0',
+      base:     '#0D1828',   // deep tone behind the photo
+      whatsapp: '#25B468'
+    },
+
+    defaultLanguage: 'en',   // 'en' | 'fr' | 'ar'
+
+    wifi: { ssid: 'GrandPlaza_Guest', password: 'Welcome2026', encryption: 'WPA', hidden: false },  // encryption: WPA | WEP | nopass
+
+    reception: { phone: '+33140000000', whatsapp: '33600000000' },
+
+    ratingUrl:    'https://g.page/r/your-google-review-link/review',
+    mapUrl:       'https://www.google.com/maps/search/?api=1&query=Grand+Plaza+Hotel+Paris',
+    instagramUrl: 'https://instagram.com/yourhotel',
+
+    /* Room service: tapping a dish opens WhatsApp with a pre-filled order. menuUrl = optional full menu link. */
+    roomService: {
+      menuUrl: '',
+      categories: [
+        { name: { en: 'Breakfast', fr: 'Petit-déjeuner', ar: 'الفطور' }, items: [
+          { name: { en: 'Continental breakfast', fr: 'Petit-déjeuner continental', ar: 'فطور كونتيننتال' }, price: '€28' },
+          { name: { en: 'Eggs Benedict', fr: 'Œufs Bénédicte', ar: 'بيض بنديكت' }, price: '€19' }
+        ]},
+        { name: { en: 'All day', fr: 'Toute la journée', ar: 'طوال اليوم' }, items: [
+          { name: { en: 'Club sandwich & fries', fr: 'Club sandwich & frites', ar: 'كلوب ساندويتش وبطاطس' }, price: '€24' },
+          { name: { en: 'Caesar salad', fr: 'Salade César', ar: 'سلطة سيزر' }, price: '€21' },
+          { name: { en: 'Beef burger', fr: 'Burger de bœuf', ar: 'برغر لحم' }, price: '€26' }
+        ]},
+        { name: { en: 'Drinks', fr: 'Boissons', ar: 'المشروبات' }, items: [
+          { name: { en: 'Fresh orange juice', fr: 'Jus d’orange pressé', ar: 'عصير برتقال طازج' }, price: '€9' },
+          { name: { en: 'Mint tea / Espresso', fr: 'Thé à la menthe / Espresso', ar: 'شاي بالنعناع / إسبريسو' }, price: '€6' }
+        ]}
+      ]
+    },
+
+    /* Schedules. icon: coffee | pool | spa | dining | door | clock.   chip: true = also shown on the home screen. */
+    schedules: [
+      { icon: 'coffee', chip: true, label: { en: 'Breakfast', fr: 'Petit-déj', ar: 'الفطور' }, value: '7:00 – 10:30' },
+      { icon: 'pool',   label: { en: 'Pool', fr: 'Piscine', ar: 'المسبح' }, value: '9:00 – 19:00' },
+      { icon: 'spa',    label: { en: 'Spa & Wellness', fr: 'Spa & Bien-être', ar: 'السبا والعافية' }, value: '10:00 – 21:00' },
+      { icon: 'dining', label: { en: 'Restaurant', fr: 'Restaurant', ar: 'المطعم' }, value: '12:30 – 23:00' },
+      { icon: 'door',   chip: true, label: { en: 'Check-out', fr: 'Départ', ar: 'المغادرة' }, value: '12:00' }
+    ],
+
+    attractions: [
+      { name: { en: 'Eiffel Tower', fr: 'Tour Eiffel', ar: 'برج إيفل' }, category: { en: 'Landmark', fr: 'Monument', ar: 'معلم' }, distance: '1.2 km',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Eiffel+Tower' },
+      { name: { en: 'Louvre Museum', fr: 'Musée du Louvre', ar: 'متحف اللوفر' }, category: { en: 'Museum', fr: 'Musée', ar: 'متحف' }, distance: '3.0 km',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Louvre+Museum' },
+      { name: { en: 'Café de Flore', fr: 'Café de Flore', ar: 'مقهى دو فلور' }, category: { en: 'Café', fr: 'Café', ar: 'مقهى' }, distance: '2.4 km',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cafe+de+Flore+Paris' },
+      { name: { en: 'Champs-Élysées', fr: 'Champs-Élysées', ar: 'الشانزليزيه' }, category: { en: 'Shopping', fr: 'Shopping', ar: 'تسوق' }, distance: '1.8 km',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Champs-Elysees' }
+    ],
+
+    ikatnaUrl: ''   // optional link for the "Powered by Ikatna" badge
+  };
+
+  /* ==========================================================================
+     🌐  UI TRANSLATIONS — rarely needs editing.
+     ========================================================================== */
+  const I18N = {
+    en: {
+      dir: 'ltr', locale: 'en-GB', menu: 'Menu', close: 'Close', room: 'Room',
+      morning: 'Good morning — welcome', afternoon: 'Good afternoon — welcome', evening: 'Good evening — welcome',
+      wifi: 'Wi-Fi', wifiCap: 'Tap to scan the QR', copyPw: 'Copy password', copied: 'Password copied', copyFail: 'Could not copy — please copy manually',
+      scanHint: 'Point your camera at the code to join instantly.', network: 'Network', password: 'Password', qrUnavailable: 'QR unavailable — use the details below.',
+      rs: 'Room Service', rsCap: 'Dine in your room', h24: '24/7', rsTapHint: 'Tap a dish to order it on WhatsApp.', orderWa: 'Order on WhatsApp', fullMenu: 'Full menu',
+      rec: 'Reception', recCap: 'Always here', call: 'Call reception', callFull: 'Call', waFull: 'WhatsApp',
+      receptionIntro: 'Our team is here for you, day and night.',
+      hk: 'Housekeeping', hkCap: 'Fresh & clean', hkIntro: 'Choose a request — we’ll be notified on WhatsApp.',
+      hkCleaning: 'Room cleaning', hkTowels: 'Fresh towels', hkToiletries: 'Toiletries', hkPillows: 'Pillows & blanket', hkMaint: 'Report an issue',
+      info: 'Hotel Guide', infoCap: 'Hours & places', schedules: 'Opening hours', nearby: 'Around you',
+      rate: 'Rate us', map: 'Map', instagram: 'Instagram',
+      msgHello: 'Hello, I am a guest at {hotel}{room}. ',
+      msgCleaning: 'Could you please clean my room? Thank you.', msgTowels: 'Could I please have fresh towels? Thank you.',
+      msgToiletries: 'Could I please have extra toiletries? Thank you.', msgPillows: 'Could I please have extra pillows / a blanket? Thank you.',
+      msgMaint: 'I would like to report a maintenance issue: ', msgOrder: 'I would like to order: ', msgOrderAny: 'I would like to place a room service order: ',
+      roomPart: ', room {room}', redirecting: 'Opening our feedback page…'
+    },
+    fr: {
+      dir: 'ltr', locale: 'fr-FR', menu: 'Menu', close: 'Fermer', room: 'Chambre',
+      morning: 'Bonjour — bienvenue', afternoon: 'Bon après-midi — bienvenue', evening: 'Bonsoir — bienvenue',
+      wifi: 'Wi-Fi', wifiCap: 'Touchez pour scanner', copyPw: 'Copier le mot de passe', copied: 'Mot de passe copié', copyFail: 'Copie impossible — copiez-le manuellement',
+      scanHint: 'Visez le code avec l’appareil photo pour vous connecter.', network: 'Réseau', password: 'Mot de passe', qrUnavailable: 'QR indisponible — utilisez les infos ci-dessous.',
+      rs: 'Room Service', rsCap: 'Dînez en chambre', h24: '24h/24', rsTapHint: 'Touchez un plat pour le commander sur WhatsApp.', orderWa: 'Commander sur WhatsApp', fullMenu: 'Carte complète',
+      rec: 'Réception', recCap: 'Toujours là', call: 'Appeler la réception', callFull: 'Appeler', waFull: 'WhatsApp',
+      receptionIntro: 'Notre équipe est à votre écoute, jour et nuit.',
+      hk: 'Ménage', hkCap: 'Frais & propre', hkIntro: 'Choisissez une demande — nous serons prévenus sur WhatsApp.',
+      hkCleaning: 'Ménage', hkTowels: 'Serviettes', hkToiletries: 'Produits d’accueil', hkPillows: 'Oreillers & couverture', hkMaint: 'Signaler un problème',
+      info: 'Guide', infoCap: 'Horaires & lieux', schedules: 'Horaires', nearby: 'Autour de vous',
+      rate: 'Votre avis', map: 'Plan', instagram: 'Instagram',
+      msgHello: 'Bonjour, je suis client(e) au {hotel}{room}. ',
+      msgCleaning: 'Pourriez-vous faire le ménage de ma chambre ? Merci.', msgTowels: 'Pourrais-je avoir des serviettes propres ? Merci.',
+      msgToiletries: 'Pourrais-je avoir des produits d’accueil supplémentaires ? Merci.', msgPillows: 'Pourrais-je avoir des oreillers / une couverture supplémentaires ? Merci.',
+      msgMaint: 'Je souhaite signaler un problème technique : ', msgOrder: 'Je souhaite commander : ', msgOrderAny: 'Je souhaite passer une commande room service : ',
+      roomPart: ', chambre {room}', redirecting: 'Ouverture de notre page d’avis…'
+    },
+    ar: {
+      dir: 'rtl', locale: 'ar-u-nu-latn', menu: 'القائمة', close: 'إغلاق', room: 'الغرفة',
+      morning: 'صباح الخير — أهلاً بك', afternoon: 'طاب يومك — أهلاً بك', evening: 'مساء الخير — أهلاً بك',
+      wifi: 'واي فاي', wifiCap: 'اضغط لمسح الرمز', copyPw: 'نسخ كلمة المرور', copied: 'تم نسخ كلمة المرور', copyFail: 'تعذّر النسخ — انسخها يدوياً',
+      scanHint: 'وجّه الكاميرا نحو الرمز للاتصال فوراً.', network: 'الشبكة', password: 'كلمة المرور', qrUnavailable: 'رمز QR غير متاح — استخدم المعلومات أدناه.',
+      rs: 'خدمة الغرف', rsCap: 'وجبتك في غرفتك', h24: '24/7', rsTapHint: 'اضغط على أي طبق لطلبه عبر واتساب.', orderWa: 'اطلب عبر واتساب', fullMenu: 'القائمة الكاملة',
+      rec: 'الاستقبال', recCap: 'دائماً في خدمتك', call: 'اتصل بالاستقبال', callFull: 'اتصال', waFull: 'واتساب',
+      receptionIntro: 'فريقنا في خدمتك ليلاً ونهاراً.',
+      hk: 'التنظيف', hkCap: 'نظافة وانتعاش', hkIntro: 'اختر طلبك — سيصلنا عبر واتساب.',
+      hkCleaning: 'تنظيف الغرفة', hkTowels: 'مناشف نظيفة', hkToiletries: 'مستلزمات الحمام', hkPillows: 'وسائد وبطانية', hkMaint: 'الإبلاغ عن عطل',
+      info: 'دليل الفندق', infoCap: 'المواعيد والأماكن', schedules: 'المواعيد', nearby: 'من حولك',
+      rate: 'قيّمنا', map: 'الموقع', instagram: 'إنستغرام',
+      msgHello: 'مرحباً، أنا نزيل في {hotel}{room}. ',
+      msgCleaning: 'أرجو تنظيف غرفتي. شكراً.', msgTowels: 'أرجو إرسال مناشف نظيفة. شكراً.',
+      msgToiletries: 'أرجو إرسال مستلزمات استحمام إضافية. شكراً.', msgPillows: 'أرجو إرسال وسائد / بطانية إضافية. شكراً.',
+      msgMaint: 'أود الإبلاغ عن عطل: ', msgOrder: 'أود طلب: ', msgOrderAny: 'أود تقديم طلب من خدمة الغرف: ',
+      roomPart: '، الغرفة {room}', redirecting: 'جارٍ فتح صفحة التقييم…'
+    }
+  };
+
+  /* ==========================================================================
+     🎨  ICONS (inline SVG)
+     ========================================================================== */
+  const svg = (p, s = 24, w = 1.8) =>
+    `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const ICONS = {
+    wifi: (s) => svg('<path d="M2.5 8.8a13.5 13.5 0 0 1 19 0"/><path d="M5.6 12.1a9 9 0 0 1 12.8 0"/><path d="M8.7 15.3a4.6 4.6 0 0 1 6.6 0"/><circle cx="12" cy="18.6" r="1.2" fill="currentColor"/>', s, 2),
+    cloche: (s) => svg('<path d="M3 17.5h18"/><path d="M4.5 17.5a7.5 7.5 0 0 1 15 0"/><path d="M12 10V8.2M10.6 8.2h2.8"/><path d="M8.3 14.2a4.3 4.3 0 0 1 2.4-2"/><path d="M5 20.5h14"/>', s, 1.9),
+    bell: (s) => svg('<path d="M6 9.5a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15.5 6 9.5Z"/><path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0"/>', s, 1.9),
+    sparkle: (s) => svg('<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5Z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/>', s, 1.8),
+    compass: (s) => svg('<circle cx="12" cy="12" r="8.8"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5 5-2.2Z"/>', s, 1.9),
+    heart: (s) => svg('<path d="M12 20s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.6 12 20 12 20Z"/>', s, 1.9),
+    arrowUpRight: (s) => svg('<path d="M7 17 17 7M8.5 7H17v8.5"/>', s, 2),
+    arrowRight: (s) => svg('<path d="M5 12h14M13 6l6 6-6 6"/>', s, 2.2),
+    star: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F2C447" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17l-5.7 3.1 1.2-6.3-4.6-4.4 6.3-.8L12 2.8Z"/></svg>`,
+    menu: (s) => svg('<path d="M4 8h16M4 16h10"/>', s, 2),
+    close: (s) => svg('<path d="M6 6l12 12M18 6 6 18"/>', s, 2.2),
+    copy: (s) => svg('<rect x="8.5" y="8.5" width="12" height="12" rx="3"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/>', s, 2),
+    check: (s) => svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>', s, 2.6),
+    phone: (s) => svg('<path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>', s, 2),
+    whatsapp: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>`,
+    towel: (s) => svg('<path d="M6 3.5h12a2 2 0 0 1 2 2V14H8V5.5a2 2 0 0 0-2-2Zm0 0a2 2 0 0 0-2 2V18a2.5 2.5 0 0 0 2.5 2.5H18a2 2 0 0 0 2-2V14"/><path d="M8 17.5h8"/>', s),
+    soap: (s) => svg('<rect x="6" y="10" width="12" height="10.5" rx="3"/><path d="M10 10V7.5h4V10M12 7.5V4.5h3"/>', s),
+    pillow: (s) => svg('<path d="M4 8c0-2 1-3 3-3h10c2 0 3 1 3 3-1 1.3-1 6.7 0 8 0 2-1 3-3 3H7c-2 0-3-1-3-3 1-1.3 1-6.7 0-8Z"/>', s),
+    wrench: (s) => svg('<path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4"/><path d="M14.7 6.3 17 4l3 3-2.3 2.3"/>', s),
+    pin: (s) => svg('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>', s, 2),
+    instagram: (s) => svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/>', s, 2),
+    plus: (s) => svg('<path d="M12 5v14M5 12h14"/>', s, 2.4),
+    doc: (s) => svg('<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12.5h6M9.5 16h6"/>', s),
+    lock: (s) => svg('<rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>', s, 2),
+    clock: (s) => svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', s, 2),
+    coffee: (s) => svg('<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2M12 3.5v2"/>', s, 2),
+    pool: (s) => svg('<path d="M3 17c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1"/><path d="M8 15V5.5a2 2 0 0 1 4 0M16 15V5.5a2 2 0 0 0-4 0M8 9h8M8 12.5h8"/>', s),
+    spa: (s) => svg('<path d="M12 20c-4.5 0-8-3-8-7 3 0 6 1.5 8 4.5 2-3 5-4.5 8-4.5 0 4-3.5 7-8 7Z"/><path d="M12 17.5c-2-2.2-2.5-6 0-10.5 2.5 4.5 2 8.3 0 10.5Z"/>', s),
+    dining: (s) => svg('<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3"/>', s),
+    door: (s) => svg('<path d="M5 20.5h14M7 20.5V4.5A1 1 0 0 1 8 3.5h8a1 1 0 0 1 1 1v16"/><circle cx="14.2" cy="12" r=".8" fill="currentColor"/>', s, 2),
+    palm: () => `
+      <svg viewBox="0 0 64 56" width="60" height="53" aria-hidden="true">
+        <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFF1C4"/><stop offset=".55" stop-color="#E9BE4C"/><stop offset="1" stop-color="#B27C12"/>
+        </linearGradient></defs>
+        <g fill="url(#pg)">
+          <path d="M31 20c.6 8 .3 17-1.6 30h4.2c-1.4-12-1.4-21-.6-30z"/>
+          <path d="M32 19c-6-6-15-7-22-3 7-1 13 0 18 4-7-2-14 0-18 5 6-3 13-3 19-1z"/>
+          <path d="M32 19c6-6 15-7 22-3-7-1-13 0-18 4 7-2 14 0 18 5-6-3-13-3-19-1z"/>
+          <path d="M32 19c-2-7-7-12-14-14 5 3 8 7 10 13z"/>
+          <path d="M32 19c2-7 7-12 14-14-5 3-8 7-10 13z"/>
+          <path d="M31 19c0-6 1-11 4-15-1 5-1 10 0 15z"/>
+          <circle cx="29.5" cy="21" r="1.6"/><circle cx="33" cy="21.5" r="1.6"/><circle cx="31.3" cy="23.6" r="1.6"/>
+          <rect x="22" y="50" width="20" height="2" rx="1"/>
+        </g>
+      </svg>`
+  };
+
+  /* "Powered by Ikatna" badge — one SVG so phone text-size settings can't distort it. */
+  function ikatnaBadgeHTML() {
+    const G = '#E6C35C', C = '#F2EBD8', L = '#EED79A', H = 52, mid = H / 2;
+    const glyphs = [
+      { c: G, rows: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '#####'] },
+      { c: C, rows: ['#...', '#...', '#..#', '#.#.', '##..', '#.#.', '#..#'] },
+      { c: G, rows: ['....', '....', '###.', '...#', '.###', '#..#', '.###'] },
+      { c: G, rows: ['.#..', '.#..', '####', '.#..', '.#..', '.#..', '..##'] },
+      { c: C, rows: ['....', '....', '###.', '#..#', '#..#', '#..#', '#..#'] },
+      { c: C, rows: ['....', '....', '###.', '...#', '.###', '#..#', '.###'] }
+    ];
+    const px = 3.7, wx = 196, wy = mid - (7 * px) / 2;
+    let col = 0, word = '';
+    glyphs.forEach(g => {
+      g.rows.forEach((r, y) => [...r].forEach((ch, i) => {
+        if (ch === '#') word += `<rect x="${(wx + (col + i) * px).toFixed(2)}" y="${(wy + y * px).toFixed(2)}" width="${px + .05}" height="${px + .05}" fill="${g.c}"/>`;
+      }));
+      col += g.rows[0].length + 1;
+    });
+    const W = Math.round(wx + (col - 1) * px + 18);
+    const cell = 5.6, mx = 16, my = mid - cell * 1.5;
+    const mark = [[0, 0, G], [2, 0, L], [1, 1, G], [0, 2, L], [2, 2, C]]
+      .map(([x, y, f]) => `<rect x="${mx + x * cell}" y="${my + y * cell}" width="${cell}" height="${cell}" fill="${f}"/>`).join('');
+    return `
+      <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+        <defs><linearGradient id="ikg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#374B3F"/><stop offset="1" stop-color="#2A3A30"/></linearGradient></defs>
+        <rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="13" fill="url(#ikg)" stroke="#E8D5A0" stroke-opacity=".3" stroke-width="1.5"/>
+        <g shape-rendering="crispEdges">${mark}</g>
+        <text x="44" y="${mid + 6.2}" font-family="Inter, Arial, Helvetica, sans-serif" font-size="17" fill="#EDE6D3" textLength="128" lengthAdjust="spacingAndGlyphs">POWERED BY</text>
+        <line x1="184" y1="13" x2="184" y2="39" stroke="#EDE6D3" stroke-opacity=".4" stroke-width="1.2"/>
+        <g shape-rendering="crispEdges">${word}</g>
+      </svg>`;
+  }
+
+  /* ==========================================================================
+     🧠  APP LOGIC
+     ========================================================================== */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (str) => String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+  };
+
+  const params = new URLSearchParams(location.search);
+  const ROOM = (params.get('room') || '').replace(/[^\w\- ]/g, '').slice(0, 10);
+  const STORE_KEY = 'ikatna-lang-' + location.pathname;
+  let lang = [params.get('lang'), store.get(STORE_KEY), CONFIG.defaultLanguage, 'en'].find(l => l && I18N[l]);
+  let currentSheet = null;
+
+  const T = (k) => I18N[lang][k] ?? I18N.en[k] ?? k;
+  const L = (o) => (o && typeof o === 'object') ? (o[lang] ?? o.en ?? '') : (o ?? '');
+  const plainName = () => L(CONFIG.hotel.name).replace(/\*/g, '');
+  const hello = () => T('msgHello').replace('{hotel}', plainName()).replace('{room}', ROOM ? T('roomPart').replace('{room}', ROOM) : '');
+  const waLink = (text) => `https://wa.me/${CONFIG.reception.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(hello() + text)}`;
+  const telLink = () => `tel:${CONFIG.reception.phone.replace(/[^\d+]/g, '')}`;
+  const isArabic = (v) => /[؀-ۿ]/.test(v);
+
+  /* ---- Palette & background photo ---- */
+  function applyTheme() {
+    const c = CONFIG.colors, r = document.documentElement.style;
+    const rgb = (hex) => { const h = hex.replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map(x => x + x).join('') : h, 16); return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`; };
+    if (c.steel)    { r.setProperty('--steel', c.steel); r.setProperty('--steel-rgb', rgb(c.steel)); }
+    if (c.gold)     { r.setProperty('--gold', c.gold); r.setProperty('--gold-rgb', rgb(c.gold)); }
+    if (c.lavender) { r.setProperty('--lav', c.lavender); r.setProperty('--lav-rgb', rgb(c.lavender)); }
+    if (c.base)     { r.setProperty('--base', c.base); r.setProperty('--base-rgb', rgb(c.base)); $('meta[name="theme-color"]').content = c.base; }
+    if (c.whatsapp) r.setProperty('--whatsapp', c.whatsapp);
+
+    // Random photo with fallback chain; if all fail, the gradient background stays.
+    const photos = (CONFIG.hotel.photos || []).filter(Boolean);
+    if (!photos.length) return;
+    const img = $('#bgImg');
+    let i = Math.floor(Math.random() * photos.length), tries = 0;
+    img.onload = () => img.classList.add('loaded');
+    img.onerror = () => { if (++tries < photos.length) { i = (i + 1) % photos.length; img.src = photos[i]; } else img.remove(); };
+    img.src = photos[i];
+  }
+
+  /* ---- Static pieces ---- */
+  function renderStatic() {
+    $('#logo').innerHTML = CONFIG.hotel.logoUrl
+      ? `<img src="${esc(CONFIG.hotel.logoUrl)}" alt="" class="max-h-[54px] max-w-[140px] object-contain">`
+      : ICONS.palm();
+    $$('[data-icon]').forEach(el => el.innerHTML = ICONS[el.dataset.icon](+el.dataset.size || 24));
+    $('#menuBtn').innerHTML = ICONS.menu(22);
+    $('#sheetClose').innerHTML = ICONS.close(18);
+    $('[data-stop="copy"]').innerHTML = ICONS.copy(19);
+    $('[data-stop="call"]').innerHTML = ICONS.phone(16);
+    $('[data-stop="wa"]').innerHTML = ICONS.whatsapp(18);
+    $('[data-stop="hkQuick"]').innerHTML = `<span class="chev-rtl">${ICONS.arrowRight(16)}</span>`;
+    $('#ssid').textContent = CONFIG.wifi.ssid;
+    if (CONFIG.wifi.encryption === 'nopass') $('[data-stop="copy"]').remove();
+    $('#stars').innerHTML = Array.from({ length: 5 }, () => ICONS.star(17)).join('');
+    const badge = $('#ikatnaBadge');
+    badge.innerHTML = ikatnaBadgeHTML();
+    if (CONFIG.ikatnaUrl) badge.href = CONFIG.ikatnaUrl; else badge.removeAttribute('target');
+    drawQR($('#miniQr'), 160, true);
+  }
+
+  /* ---- Live clock chip + schedule chips ---- */
+  function renderChips() {
+    const now = new Date();
+    const time = new Intl.DateTimeFormat(T('locale'), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
+    const date = new Intl.DateTimeFormat(T('locale'), { day: 'numeric', month: 'short' }).format(now);
+    const chips = [`<span class="chip glass">${ICONS.clock(15)}<span class="num">${esc(time)}</span><small>${esc(date)}</small></span>`];
+    CONFIG.schedules.filter(s => s.chip).forEach(s => chips.push(
+      `<span class="chip glass" title="${esc(L(s.label))}" aria-label="${esc(L(s.label))} ${esc(L(s.value))}">${(ICONS[s.icon] || ICONS.clock)(15)}<span class="num">${esc(L(s.value))}</span></span>`));
+    $('#chips').innerHTML = chips.join('');
+  }
+
+  /* ---- Language ---- */
+  function movePill() {
+    const active = $(`.seg button[data-lang="${lang}"]`);
+    if (active) $('.seg .pill').style.transform = `translateX(${active.offsetLeft}px)`;
+  }
+  function setLang(next) {
+    lang = I18N[next] ? next : 'en';
+    store.set(STORE_KEY, lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = T('dir');
+
+    $$('[data-i18n]').forEach(el => el.textContent = T(el.dataset.i18n));
+    $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', T(el.dataset.i18nAria)));
+    $$('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    requestAnimationFrame(movePill);
+
+    // Hotel name: *word* becomes elegant italic
+    $('#hotelName').innerHTML = esc(L(CONFIG.hotel.name)).replace(/\*(.+?)\*/g, '<em>$1</em>');
+    $('#hotelTagline').textContent = L(CONFIG.hotel.tagline);
+    document.title = `${plainName()} · Concierge`;
+    if (ROOM) { const rc = $('#roomChip'); rc.hidden = false; rc.innerHTML = `${esc(T('room'))} <span class="num">${esc(ROOM)}</span>`; }
+
+    const h = new Date().getHours();
+    $('#greeting').textContent = T(h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening');
+    renderChips();
+
+    $('[data-stop="call"]').href = telLink();
+    $('[data-stop="wa"]').href = waLink('');
+    $('[data-stop="hkQuick"]').href = waLink(T('msgCleaning'));
+
+    const dock = [];
+    if (CONFIG.mapUrl) dock.push(`<a href="${esc(CONFIG.mapUrl)}" target="_blank" rel="noopener noreferrer"><span class="dico" style="background:var(--g-wifi)">${ICONS.pin(17)}</span>${esc(T('map'))}</a>`);
+    if (CONFIG.instagramUrl) dock.push(`<a href="${esc(CONFIG.instagramUrl)}" target="_blank" rel="noopener noreferrer"><span class="dico" style="background:linear-gradient(140deg,#FFC46B,#F0596E 50%,#9B4DCA)">${ICONS.instagram(17)}</span>${esc(T('instagram'))}</a>`);
+    $('#dock').innerHTML = dock.join('');
+    $('#dock').parentElement.style.display = dock.length ? '' : 'none';
+
+    if (currentSheet) renderSheet(currentSheet);
+  }
+
+  /* ---- Bottom sheet ---- */
+  let lastFocus = null;
+  function openSheet(type) {
+    lastFocus = document.activeElement;
+    currentSheet = type;
+    renderSheet(type);
+    $('#sheetBody').scrollTop = 0;
+    document.body.classList.add('sheet-open');
+    document.body.style.overflow = 'hidden';
+    $('#sheet').setAttribute('aria-hidden', 'false');
+    setTimeout(() => $('#sheetClose').focus({ preventScroll: true }), 60);
+  }
+  function closeSheet() {
+    document.body.classList.remove('sheet-open');
+    document.body.style.overflow = '';
+    $('#sheet').setAttribute('aria-hidden', 'true');
+    currentSheet = null;
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+
+  const row = ({ icon, tint, title, sub, href }) => `
+    <a class="row" href="${esc(href)}" target="_blank" rel="noopener noreferrer">
+      <span class="ico" style="--tint:${tint}">${ICONS[icon](19)}</span>
+      <span class="min-w-0 flex-1">
+        <span class="block text-[15px] font-semibold">${esc(title)}</span>
+        ${sub ? `<span class="mt-0.5 block text-xs" style="color:var(--muted)">${sub}</span>` : ''}
+      </span>
+      <span class="chev-rtl" style="color:var(--muted)">${ICONS.arrowRight(17)}</span>
+    </a>`;
+
+  const HEAD = {
+    wifi: ['wifi', 'var(--g-wifi)', 'wifi'], roomService: ['cloche', 'var(--g-rs)', 'rs'], reception: ['bell', 'var(--g-rec)', 'rec'],
+    housekeeping: ['sparkle', 'var(--g-hk)', 'hk'], info: ['compass', 'var(--g-info)', 'info'], menu: ['menu', 'var(--g-gold)', 'menu']
+  };
+
+  function renderSheet(type) {
+    const [hIcon, hTint, hTitle] = HEAD[type];
+    $('#sheetIco').style.setProperty('--tint', hTint);
+    $('#sheetIco').innerHTML = ICONS[hIcon](20);
+    $('#sheetTitle').textContent = T(hTitle);
+    const body = $('#sheetBody');
+
+    if (type === 'wifi') {
+      const pw = CONFIG.wifi.encryption !== 'nopass';
+      body.innerHTML = `
+        <div class="mx-auto w-full max-w-[230px] rounded-[30px] bg-white p-4" style="box-shadow:0 24px 50px -20px rgba(0,0,0,.7)">
+          <div id="qrBox" class="aspect-square w-full"></div>
+        </div>
+        <p class="mx-auto mt-4 max-w-[270px] text-center text-xs leading-relaxed" style="color:var(--muted)">${esc(T('scanHint'))}</p>
+        <div class="list mt-6">
+          <div class="list-item"><span class="ico" style="--tint:var(--g-wifi)">${ICONS.wifi(18)}</span>
+            <div class="min-w-0 flex-1"><p class="text-[11px]" style="color:var(--muted)">${esc(T('network'))}</p><p class="ssid">${esc(CONFIG.wifi.ssid)}</p></div></div>
+          ${pw ? `<div class="list-item"><span class="ico" style="--tint:var(--g-rec)">${ICONS.lock(18)}</span>
+            <div class="min-w-0 flex-1"><p class="text-[11px]" style="color:var(--muted)">${esc(T('password'))}</p><p class="ssid" style="white-space:normal;word-break:break-all">${esc(CONFIG.wifi.password)}</p></div></div>` : ''}
+        </div>
+        ${pw ? `<button type="button" id="copyBtn" class="btn-gold mt-5">${ICONS.copy(18)}<span>${esc(T('copyPw'))}</span></button>` : ''}`;
+      drawQR($('#qrBox'), 512);
+      $('#copyBtn')?.addEventListener('click', copyPassword);
+    }
+
+    if (type === 'roomService') {
+      const rs = CONFIG.roomService;
+      body.innerHTML = `
+        <p class="-mt-1 mb-5 text-sm" style="color:var(--muted)">${esc(T('rsTapHint'))}</p>
+        ${rs.categories.map((cat, ci) => `
+          <p class="label-sm mb-2.5 ${ci ? 'mt-6' : ''}">${esc(L(cat.name))}</p>
+          <div class="list">
+            ${cat.items.map(it => `
+              <a class="list-item" href="${esc(waLink(T('msgOrder') + L(it.name)))}" target="_blank" rel="noopener noreferrer">
+                <span class="flex-1 text-[14.5px] font-medium">${esc(L(it.name))}</span>
+                <span class="num text-[14px] font-bold" style="color:var(--gold-light)">${esc(it.price || '')}</span>
+                <span class="act act-gold !h-8 !w-8">${ICONS.plus(14)}</span>
+              </a>`).join('')}
+          </div>`).join('')}
+        <div class="mt-6 space-y-3">
+          <a class="btn-gold" href="${esc(waLink(T('msgOrderAny')))}" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp(19)}<span>${esc(T('orderWa'))}</span></a>
+          ${rs.menuUrl ? `<a class="btn-ghost" href="${esc(rs.menuUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.doc(18)}<span>${esc(T('fullMenu'))}</span></a>` : ''}
+        </div>`;
+    }
+
+    if (type === 'info') {
+      body.innerHTML = `
+        <p class="label-sm mb-2.5">${esc(T('schedules'))}</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          ${CONFIG.schedules.map(s => `
+            <div class="card-sm p-3.5">
+              <span style="color:var(--gold-light)">${(ICONS[s.icon] || ICONS.clock)(20)}</span>
+              <p class="mt-2 text-[12px]" style="color:var(--muted)">${esc(L(s.label))}</p>
+              <p class="text-[15px] font-bold" dir="${isArabic(L(s.value)) ? 'rtl' : 'ltr'}" style="text-align:start">${esc(L(s.value))}</p>
+            </div>`).join('')}
+        </div>
+        <p class="label-sm mb-2.5 mt-7">${esc(T('nearby'))}</p>
+        <div class="space-y-2.5">
+          ${CONFIG.attractions.map(a => row({ icon: 'pin', tint: 'var(--g-info)', title: L(a.name), href: a.mapsUrl,
+            sub: `${esc(L(a.category))}${a.distance ? ` · <span class="num">${esc(a.distance)}</span>` : ''}` })).join('')}
+        </div>`;
+    }
+
+    if (type === 'housekeeping') {
+      body.innerHTML = `
+        <p class="-mt-1 mb-5 text-sm" style="color:var(--muted)">${esc(T('hkIntro'))}</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          ${[['sparkle', 'hkCleaning', 'msgCleaning', 'var(--g-hk)'], ['towel', 'hkTowels', 'msgTowels', 'var(--g-wifi)'],
+             ['soap', 'hkToiletries', 'msgToiletries', 'var(--g-rec)'], ['pillow', 'hkPillows', 'msgPillows', 'var(--g-info)']]
+            .map(([ic, t, m, g]) => `
+            <a class="card-sm flex flex-col gap-3 p-4" href="${esc(waLink(T(m)))}" target="_blank" rel="noopener noreferrer">
+              <span class="ico" style="--tint:${g}">${ICONS[ic](20)}</span>
+              <span class="text-[14px] font-semibold">${esc(T(t))}</span>
+            </a>`).join('')}
+        </div>
+        <div class="mt-3">${row({ icon: 'wrench', tint: 'var(--g-rate)', title: T('hkMaint'), href: waLink(T('msgMaint')) })}</div>`;
+    }
+
+    if (type === 'reception') {
+      body.innerHTML = `
+        <p class="-mt-1 mb-5 text-sm" style="color:var(--muted)">${esc(T('receptionIntro'))}</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a class="card-sm flex flex-col items-center gap-2 py-5" style="background:var(--g-gold);color:#241A02;border:0" href="${esc(telLink())}">
+            ${ICONS.phone(26)}<span class="text-[14px] font-bold">${esc(T('callFull'))}</span></a>
+          <a class="card-sm flex flex-col items-center gap-2 py-5 text-white" style="background:linear-gradient(140deg,#4BE08E,var(--whatsapp) 60%,#138A4C);border:0" href="${esc(waLink(''))}" target="_blank" rel="noopener noreferrer">
+            ${ICONS.whatsapp(28)}<span class="text-[14px] font-bold">${esc(T('waFull'))}</span></a>
+        </div>
+        <div class="mt-3 space-y-2.5">
+          ${row({ icon: 'sparkle', tint: 'var(--g-hk)', title: T('hkCleaning'), href: waLink(T('msgCleaning')) })}
+          ${row({ icon: 'wrench', tint: 'var(--g-rate)', title: T('hkMaint'), href: waLink(T('msgMaint')) })}
+        </div>`;
+    }
+
+    if (type === 'menu') {
+      const items = [['wifi', 'wifi', 'var(--g-wifi)', 'wifi'], ['roomService', 'cloche', 'var(--g-rs)', 'rs'], ['reception', 'bell', 'var(--g-rec)', 'rec'],
+                     ['housekeeping', 'sparkle', 'var(--g-hk)', 'hk'], ['info', 'compass', 'var(--g-info)', 'info'], ['rate', 'heart', 'var(--g-rate)', 'rate']];
+      body.innerHTML = `
+        <div class="grid grid-cols-3 gap-2.5">
+          ${items.map(([a, ic, g, t]) => `
+            <button type="button" data-goto="${a}" class="card-sm flex flex-col items-center gap-2.5 px-1 py-4">
+              <span class="ico" style="--tint:${g}">${ICONS[ic](20)}</span><span class="text-[12px] font-semibold leading-tight">${esc(T(t))}</span>
+            </button>`).join('')}
+        </div>
+        <div class="mt-3 space-y-2.5">
+          ${CONFIG.mapUrl ? row({ icon: 'pin', tint: 'var(--g-wifi)', title: T('map'), href: CONFIG.mapUrl }) : ''}
+          ${CONFIG.instagramUrl ? row({ icon: 'instagram', tint: 'linear-gradient(140deg,#FFC46B,#F0596E 50%,#9B4DCA)', title: T('instagram'), href: CONFIG.instagramUrl }) : ''}
+        </div>`;
+      $$('[data-goto]', body).forEach(b => b.addEventListener('click', () => {
+        const a = b.dataset.goto;
+        if (a === 'rate') { closeSheet(); goRate(); } else { currentSheet = a; renderSheet(a); $('#sheetBody').scrollTop = 0; }
+      }));
+    }
+  }
+
+  /* ---- Wi-Fi QR ---- */
+  function wifiPayload() {
+    const e = (v) => String(v).replace(/([\\;,:"])/g, '\\$1');   // escape \ ; , : "
+    const w = CONFIG.wifi, t = w.encryption === 'nopass' ? 'nopass' : w.encryption;
+    return `WIFI:T:${t};S:${e(w.ssid)};${t !== 'nopass' ? `P:${e(w.password)};` : ''}${w.hidden ? 'H:true;' : ''};`;
+  }
+  function drawQR(box, size, mini = false, attempt = 0) {
+    if (!box || !box.isConnected) return;
+    if (typeof QRCode === 'undefined') {
+      if (attempt < 25) return setTimeout(() => drawQR(box, size, mini, attempt + 1), 150);
+      box.innerHTML = mini ? ICONS.wifi(30) : `<div class="grid h-full place-items-center p-3 text-center text-xs text-neutral-500">${esc(T('qrUnavailable'))}</div>`;
+      return;
+    }
+    box.innerHTML = '';
+    new QRCode(box, { text: wifiPayload(), width: size, height: size, colorDark: '#0D1828', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M });
+    box.removeAttribute('title');
+  }
+
+  /* ---- Clipboard ---- */
+  async function copyPassword() {
+    const text = CONFIG.wifi.password;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; }
+    catch {
+      const ta = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+      ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      try { ok = document.execCommand('copy'); } catch {}
+      ta.remove();
+    }
+    toast(ok ? T('copied') : T('copyFail'), ok);
+    const btn = $('#copyBtn');
+    if (ok && btn) {
+      btn.innerHTML = `${ICONS.check(18)}<span>${esc(T('copied'))}</span>`;
+      setTimeout(() => { if ($('#copyBtn')) btn.innerHTML = `${ICONS.copy(18)}<span>${esc(T('copyPw'))}</span>`; }, 1800);
+    }
+  }
+
+  let toastTimer;
+  function toast(msg, ok = true) {
+    const el = $('#toast');
+    el.innerHTML = `<span style="color:${ok ? '#16A34A' : '#DC2626'}">${ok ? ICONS.check(16) : ICONS.close(16)}</span><span>${esc(msg)}</span>`;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function goRate() {
+    $('#redirect').classList.add('show');
+    setTimeout(() => { location.href = CONFIG.ratingUrl; }, 650);
+  }
+  window.addEventListener('pageshow', () => $('#redirect').classList.remove('show'));
+
+  /* ---- Events ---- */
+  function activate(tile) {
+    if (navigator.vibrate) navigator.vibrate(8);
+    tile.dataset.action === 'rate' ? goRate() : openSheet(tile.dataset.action);
+  }
+  $$('.tile[data-action]').forEach(tile => {
+    tile.addEventListener('click', (e) => {
+      const inline = e.target.closest('[data-stop]');
+      if (inline) { if (inline.dataset.stop === 'copy') copyPassword(); return; }
+      activate(tile);
+    });
+    tile.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === tile) { e.preventDefault(); activate(tile); }
+    });
+  });
+  $('#menuBtn').addEventListener('click', () => openSheet('menu'));
+  $$('.seg button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  $('#sheetClose').addEventListener('click', closeSheet);
+  $('#backdrop').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && currentSheet) closeSheet(); });
+  addEventListener('resize', movePill);
+  setInterval(renderChips, 30000);   // keep the clock fresh
+
+  // Swipe down to dismiss the sheet on phones
+  (() => {
+    const sheet = $('#sheet'); let y0 = null, dy = 0;
+    sheet.addEventListener('touchstart', e => {
+      if ($('#sheetBody').scrollTop > 0 && $('#sheetBody').contains(e.target)) return;
+      y0 = e.touches[0].clientY; dy = 0; sheet.style.transition = 'none';
+    }, { passive: true });
+    sheet.addEventListener('touchmove', e => {
+      if (y0 === null) return;
+      dy = Math.max(0, e.touches[0].clientY - y0);
+      if (innerWidth < 640) sheet.style.transform = `translateY(${dy}px)`;
+    }, { passive: true });
+    sheet.addEventListener('touchend', () => {
+      if (y0 === null) return;
+      sheet.style.transition = ''; sheet.style.transform = '';
+      if (dy > 110 && innerWidth < 640) closeSheet();
+      y0 = null;
+    });
+  })();
+
+  /* ---- Boot ---- */
+  applyTheme();
+  renderStatic();
+  setLang(lang);
+  </script>
+</body>
+</html>
