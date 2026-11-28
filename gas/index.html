@@ -114,6 +114,15 @@
     background:linear-gradient(135deg,#FCD34D 0%,var(--accent) 45%,#D97706 100%);box-shadow:0 18px 40px -16px color-mix(in srgb,var(--accent) 80%,transparent);}
   .voucher::before,.voucher::after{content:"";position:absolute;top:58%;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--card);transform:translateY(-50%);}
   .voucher::before{left:-.8rem}.voucher::after{right:-.8rem}
+  .code-area{transition:filter .5s ease, opacity .5s ease;}
+  .code-area.locked{filter:blur(7px);opacity:.75;user-select:none;pointer-events:none;}
+  .code-area:not(.locked){animation:unblur .6s ease;}
+  @keyframes unblur{from{filter:blur(7px);opacity:.6}to{filter:none;opacity:1}}
+  .reveal-btn{position:relative;width:100%;margin-top:.8rem;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.6rem .9rem;
+    border-radius:1rem;background:rgba(11,17,32,.88);color:#fff;font-weight:800;font-size:.9rem;line-height:1.3;text-align:center;
+    border:2px solid rgba(255,255,255,.25);box-shadow:0 10px 25px -10px rgba(0,0,0,.7);animation:nudge 2.2s ease-in-out infinite;transition:transform .15s;}
+  .reveal-btn:active{transform:scale(.97);}
+  @keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
   .voucher .cut{border-top:2px dashed rgba(26,18,5,.35);margin:1rem -.25rem;}
   .voucher .live{width:.55rem;height:.55rem;border-radius:50%;background:#166534;box-shadow:0 0 0 0 rgba(22,101,52,.6);animation:live 1.6s infinite;}
   @keyframes live{0%{box-shadow:0 0 0 0 rgba(22,101,52,.6)}70%{box-shadow:0 0 0 9px rgba(22,101,52,0)}100%{box-shadow:0 0 0 0 rgba(22,101,52,0)}}
@@ -424,7 +433,7 @@ const I18N = {
     happy_title: "Thank you! 🎉", happy_sub: "One last step: share it on Google.",
     btn_google: "Write my Google review", google_hint: "Opens Google Maps — paste or write a few words, then come back.",
     voucher_label: "Show this screen to the cashier", voucher_valid: "Valid for", voucher_code: "Code",
-    voucher_note: "One discount per visit · Live screen — no screenshots",
+    reveal_btn: "Yes, I left my Google review — I'm ready for my -{pct}%. Tap here", voucher_note: "One discount per visit · Live screen — no screenshots",
     sad_title: "We're sorry 😔", sad_sub: "Tell the manager directly — we'll fix it fast.",
     fb_placeholder: "What went wrong? (pump, service, cleanliness…)",
     btn_wa_manager: "Send to manager on WhatsApp", btn_call_manager: "Call the station",
@@ -454,7 +463,7 @@ const I18N = {
     happy_title: "Merci ! 🎉", happy_sub: "Dernière étape : partagez-le sur Google.",
     btn_google: "Écrire mon avis Google", google_hint: "Ouvre Google Maps — écrivez quelques mots puis revenez ici.",
     voucher_label: "Montrez cet écran à la caisse", voucher_valid: "Valable", voucher_code: "Code",
-    voucher_note: "Une remise par visite · Écran en direct — pas de capture",
+    reveal_btn: "Oui, j'ai laissé mon avis Google — je veux ma remise de -{pct}%. Cliquez ici", voucher_note: "Une remise par visite · Écran en direct — pas de capture",
     sad_title: "Nous sommes désolés 😔", sad_sub: "Écrivez directement au gérant — on règle ça vite.",
     fb_placeholder: "Qu’est-ce qui n’allait pas ? (pompe, service, propreté…)",
     btn_wa_manager: "Envoyer au gérant sur WhatsApp", btn_call_manager: "Appeler la station",
@@ -484,7 +493,7 @@ const I18N = {
     happy_title: "¡Gracias! 🎉", happy_sub: "Último paso: compártelo en Google.",
     btn_google: "Escribir mi reseña en Google", google_hint: "Se abre Google Maps — escribe unas palabras y vuelve aquí.",
     voucher_label: "Muestra esta pantalla en caja", voucher_valid: "Válido", voucher_code: "Código",
-    voucher_note: "Un descuento por visita · Pantalla en vivo — sin capturas",
+    reveal_btn: "Sí, dejé mi reseña en Google — quiero mi -{pct}%. Toca aquí", voucher_note: "Un descuento por visita · Pantalla en vivo — sin capturas",
     sad_title: "Lo sentimos 😔", sad_sub: "Escribe directamente al encargado — lo solucionamos rápido.",
     fb_placeholder: "¿Qué salió mal? (surtidor, servicio, limpieza…)",
     btn_wa_manager: "Enviar al encargado por WhatsApp", btn_call_manager: "Llamar a la estación",
@@ -514,7 +523,7 @@ const I18N = {
     happy_title: "شكراً لك! 🎉", happy_sub: "خطوة أخيرة: شارك رأيك على Google.",
     btn_google: "اكتب تقييمي على Google", google_hint: "سيفتح خرائط Google — اكتب بضع كلمات ثم عد إلى هنا.",
     voucher_label: "أظهر هذه الشاشة للصندوق", voucher_valid: "صالحة لمدة", voucher_code: "الرمز",
-    voucher_note: "خصم واحد لكل زيارة · شاشة مباشرة — بدون لقطة شاشة",
+    reveal_btn: "نعم، قيّمت على Google وأنا جاهز لخصم {pct}%. اضغط هنا", voucher_note: "خصم واحد لكل زيارة · شاشة مباشرة — بدون لقطة شاشة",
     sad_title: "نعتذر منك 😔", sad_sub: "راسل المدير مباشرة — سنحل المشكلة بسرعة.",
     fb_placeholder: "ما الذي لم يعجبك؟ (المضخة، الخدمة، النظافة…)",
     btn_wa_manager: "أرسل للمدير عبر واتساب", btn_call_manager: "اتصل بالمحطة",
@@ -684,11 +693,20 @@ const VIEWS = {
             <p class="mt-1 text-[15px] font-bold leading-snug">${esc(perkText())}</p>
             <p class="text-sm font-semibold opacity-80">${esc(L(CONFIG.stationName))} · ${"★".repeat(r)}</p>
             <div class="cut"></div>
-            <div class="flex items-end justify-between gap-3">
-              <div><p class="text-[10px] font-bold uppercase tracking-wider opacity-70">${t("voucher_code")}</p><p class="font-mono text-xl font-extrabold tracking-widest" dir="ltr">${voucherCode()}</p></div>
-              <div class="text-end"><p class="text-[10px] font-bold uppercase tracking-wider opacity-70">${t("voucher_valid")}</p><p id="countdown" class="font-mono text-xl font-extrabold" dir="ltr">--:--</p></div>
+            <div class="relative">
+              <div class="code-area ${state.revealed ? "" : "locked"}">
+                <div class="flex items-end justify-between gap-3">
+                  <div><p class="text-[10px] font-bold uppercase tracking-wider opacity-70">${t("voucher_code")}</p><p class="font-mono text-xl font-extrabold tracking-widest" dir="ltr">${state.revealed ? voucherCode() : "IK-••••"}</p></div>
+                  <div class="text-end"><p class="text-[10px] font-bold uppercase tracking-wider opacity-70">${t("voucher_valid")}</p><p id="countdown" class="font-mono text-xl font-extrabold" dir="ltr">${String(CONFIG.voucherValidityMinutes).padStart(2, "0")}:00</p></div>
+                </div>
+                <p id="liveClock" class="mt-3 text-center font-mono text-[11px] font-bold opacity-70" dir="ltr">--</p>
+              </div>
+              ${state.revealed ? "" : `
+              <button id="revealBtn" class="reveal-btn">
+                <span class="text-lg">✅</span>
+                <span>${esc(fill(t("reveal_btn"), { pct: CONFIG.discountPercent }))}</span>
+              </button>`}
             </div>
-            <p id="liveClock" class="mt-3 text-center font-mono text-[11px] font-bold opacity-70" dir="ltr"></p>
           </div>
         </div>
         <p class="text-center text-[11px] text-slate-500">${t("voucher_note")}</p>
@@ -794,7 +812,14 @@ function bindModal(name) {
     }));
     const fb = $("#fb");
     if (fb) fb.addEventListener("input", () => { state.comment = fb.value; $("#fbWa").href = waLink(feedbackText(), CONFIG.managerWhatsApp); });
-    if ($("#countdown")) startVoucherTimer();
+    const rv = $("#revealBtn");
+    if (rv) rv.addEventListener("click", () => {
+      state.revealed = true;
+      if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+      renderModal("rate", false);
+      const v = body.querySelector(".voucher"); v && v.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    if ($("#countdown") && state.revealed) startVoucherTimer();
   }
   if (name === "invite") {
     const c = body.querySelector('[data-action="copy"]'); c && c.addEventListener("click", () => copy(shareText()));
