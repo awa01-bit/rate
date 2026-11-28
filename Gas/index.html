@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0B1120" />
+<title>Station · powered by IKATNA</title>
+<meta name="description" content="Rate us, claim your perk, invite friends, and find our services, hours and location." />
+
+<!-- Fonts: Cairo (Arabic) + Inter (Latin) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- Tailwind CSS (CDN, zero build step) -->
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+
+<style>
+  :root{
+    --bg:#0B1120; --card:#131C2E; --card-2:#18233A; --line:rgba(255,255,255,.08);
+    --text:#F1F5F9; --muted:#94A3B8; --accent:#F59E0B; --accent-ink:#1A1205;
+    --ok:#22C55E; --wa:#25D366;
+  }
+  html,body{background:var(--bg);color:var(--text);}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent;min-height:100dvh;overflow-x:hidden;}
+  html[lang="ar"] body{font-family:'Cairo','Inter',system-ui,sans-serif;}
+
+  /* ---------- Blurred gas-station background ---------- */
+  .bg-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+  .bg-scene svg,.bg-scene .bg-photo{position:absolute;inset:-6%;width:112%;height:112%;filter:blur(5px) saturate(1.25);transform:scale(1.04);animation:drift 26s ease-in-out infinite alternate;}
+  .bg-scene .bg-photo{background-size:cover;background-position:center;}
+  .bg-scene::after{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(120% 60% at 50% 18%, rgba(11,17,32,0) 0%, rgba(11,17,32,.45) 60%, rgba(11,17,32,.9) 100%),
+      linear-gradient(180deg, rgba(11,17,32,.25) 0%, rgba(11,17,32,.45) 40%, rgba(11,17,32,.85) 75%, #0B1120 100%);}
+  .bg-scene .glow{position:absolute;border-radius:9999px;filter:blur(60px);opacity:.35;animation:pulse 7s ease-in-out infinite;}
+  @keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.10) translate3d(-1.5%,-1%,0)}}
+  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:.45}}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+
+  /* ---------- Surfaces ---------- */
+  .glass{background:linear-gradient(180deg,rgba(19,28,46,.82),rgba(19,28,46,.70));border:1px solid var(--line);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);}
+  .accent-text{color:var(--accent);}
+  .accent-bg{background:var(--accent);color:var(--accent-ink);}
+  .accent-soft{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);}
+
+  /* Language pills */
+  .lang-pill{padding:.38rem .7rem;font-size:.75rem;font-weight:700;letter-spacing:.04em;border-radius:9999px;color:var(--muted);transition:all .2s;}
+  .lang-pill[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 4px 18px -4px color-mix(in srgb,var(--accent) 70%,transparent);}
+
+  /* Action cards */
+  .action{position:relative;overflow:hidden;border-radius:1.5rem;padding:1.1rem;min-height:9.5rem;text-align:start;
+    display:flex;flex-direction:column;justify-content:space-between;gap:.75rem;
+    transition:transform .18s ease, border-color .2s, box-shadow .25s;box-shadow:0 10px 30px -18px rgba(0,0,0,.8);}
+  .action::before{content:"";position:absolute;inset:auto -30% -55% auto;width:9rem;height:9rem;border-radius:50%;
+    background:radial-gradient(circle,var(--c,var(--accent)) 0%,transparent 70%);opacity:.22;transition:opacity .25s;}
+  html[dir="rtl"] .action::before{inset:auto auto -55% -30%;}
+  .action:hover{border-color:color-mix(in srgb,var(--c,var(--accent)) 45%,transparent);}
+  .action:hover::before{opacity:.38;}
+  .action:active{transform:scale(.965);}
+  .action .ico{width:2.9rem;height:2.9rem;border-radius:1rem;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--c,var(--accent)) 16%,transparent);color:var(--c,var(--accent));
+    border:1px solid color-mix(in srgb,var(--c,var(--accent)) 30%,transparent);}
+  .action.hero{background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 26%,#131C2E) 0%,rgba(19,28,46,.85) 70%);border-color:color-mix(in srgb,var(--accent) 35%,transparent);}
+  .arrow{transition:transform .2s;}
+  html[dir="rtl"] .arrow{transform:scaleX(-1);}
+
+  /* Perk strip shimmer */
+  .shimmer{position:relative;overflow:hidden;}
+  .shimmer::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);animation:sh 3.6s ease-in-out infinite;}
+  @keyframes sh{0%{left:-60%}55%,100%{left:130%}}
+
+  /* Buttons */
+  .btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;border-radius:1rem;padding:.95rem 1rem;font-weight:700;font-size:.98rem;transition:transform .15s, filter .2s, background .2s;}
+  .btn:active{transform:scale(.97);}
+  .btn:hover{filter:brightness(1.07);}
+  .btn-accent{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 26px -10px color-mix(in srgb,var(--accent) 80%,transparent);}
+  .btn-wa{background:var(--wa);color:#05230F;box-shadow:0 10px 26px -12px rgba(37,211,102,.75);}
+  .btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);}
+
+  /* Stars */
+  .star{width:3rem;height:3rem;display:grid;place-items:center;border-radius:.9rem;transition:transform .15s;color:#334155;}
+  .star svg{width:2.25rem;height:2.25rem;transition:color .15s, filter .2s;}
+  .star.on{color:var(--accent);}
+  .star.on svg{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 60%,transparent));}
+  .star:active{transform:scale(.88);}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+  .star.pop{animation:pop .3s ease;}
+
+  /* Modal / bottom sheet */
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(3,6,14,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease;}
+  .overlay.open{opacity:1;}
+  .sheet{position:fixed;z-index:51;left:0;right:0;bottom:0;max-height:92dvh;overflow:auto;overscroll-behavior:contain;
+    background:linear-gradient(180deg,#16203A 0%,var(--card) 30%);border:1px solid var(--line);border-bottom:0;
+    border-radius:1.75rem 1.75rem 0 0;padding:.6rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom));
+    transform:translateY(105%);transition:transform .34s cubic-bezier(.2,.9,.25,1);box-shadow:0 -20px 60px -20px rgba(0,0,0,.8);}
+  .sheet.open{transform:translateY(0);}
+  @media (min-width:640px){
+    .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(30rem,92vw);border-radius:1.75rem;border-bottom:1px solid var(--line);
+      transform:translate(-50%,-46%) scale(.96);opacity:0;transition:transform .3s cubic-bezier(.2,.9,.25,1),opacity .25s;}
+    .sheet.open{transform:translate(-50%,-50%) scale(1);opacity:1;}
+    .grabber{display:none;}
+  }
+  .grabber{width:2.6rem;height:.3rem;border-radius:9999px;background:rgba(255,255,255,.18);margin:0 auto .8rem;}
+
+  /* Voucher */
+  .voucher{position:relative;border-radius:1.4rem;padding:1.25rem;overflow:hidden;color:var(--accent-ink);
+    background:linear-gradient(135deg,#FCD34D 0%,var(--accent) 45%,#D97706 100%);box-shadow:0 18px 40px -16px color-mix(in srgb,var(--accent) 80%,transparent);}
+  .voucher::before,.voucher::after{content:"";position:absolute;top:58%;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--card);transform:translateY(-50%);}
+  .voucher::before{left:-.8rem}.voucher::after{right:-.8rem}
+  .voucher .cut{border-top:2px dashed rgba(26,18,5,.35);margin:1rem -.25rem;}
+  .voucher .live{width:.55rem;height:.55rem;border-radius:50%;background:#166534;box-shadow:0 0 0 0 rgba(22,101,52,.6);animation:live 1.6s infinite;}
+  @keyframes live{0%{box-shadow:0 0 0 0 rgba(22,101,52,.6)}70%{box-shadow:0 0 0 9px rgba(22,101,52,0)}100%{box-shadow:0 0 0 0 rgba(22,101,52,0)}}
+  .voucher .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:vshine 2.8s ease-in-out infinite;}
+  @keyframes vshine{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+
+  .row{display:flex;align-items:center;gap:.8rem;padding:.8rem .9rem;border-radius:1rem;background:rgba(255,255,255,.035);border:1px solid var(--line);}
+  .chip-dot{width:.55rem;height:.55rem;border-radius:50%;flex:none;}
+  textarea{resize:none;}
+  .fade-in{animation:fi .35s ease both;}
+  @keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .stagger>*{animation:fi .45s ease both;}
+  .stagger>*:nth-child(2){animation-delay:.05s}.stagger>*:nth-child(3){animation-delay:.1s}.stagger>*:nth-child(4){animation-delay:.15s}
+
+  .toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,150%);opacity:0;transition:transform .3s cubic-bezier(.2,.9,.25,1),opacity .2s;}
+  .toast.show{transform:translate(-50%,0);opacity:1;}
+
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+
+<!-- ================= BACKGROUND: blurred night gas-station scene (inline SVG, no external image) ================= -->
+<div class="bg-scene" aria-hidden="true">
+  <div id="bgPhoto" class="bg-photo" style="display:none"></div>
+  <svg id="bgSvg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#070B17"/><stop offset=".45" stop-color="#16163A"/><stop offset=".7" stop-color="#3A2440"/><stop offset="1" stop-color="#5B3420"/>
+      </linearGradient>
+      <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1A1D2B"/><stop offset="1" stop-color="#05070D"/>
+      </linearGradient>
+      <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFF7E0" stop-opacity=".55"/><stop offset="1" stop-color="#FFF7E0" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="lamp"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#FFE7A8" stop-opacity=".8"/><stop offset="1" stop-color="#FFB020" stop-opacity="0"/></radialGradient>
+      <radialGradient id="amberGlow"><stop offset="0" stop-color="#F59E0B" stop-opacity=".9"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+      <radialGradient id="redGlow"><stop offset="0" stop-color="#FF3B3B" stop-opacity=".9"/><stop offset="1" stop-color="#FF3B3B" stop-opacity="0"/></radialGradient>
+      <radialGradient id="whiteGlow"><stop offset="0" stop-color="#E8F1FF" stop-opacity=".95"/><stop offset="1" stop-color="#E8F1FF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="900" fill="url(#sky)"/>
+    <!-- stars -->
+    <g fill="#fff" opacity=".7">
+      <circle cx="90" cy="70" r="1.6"/><circle cx="260" cy="130" r="1.2"/><circle cx="420" cy="60" r="1.5"/><circle cx="700" cy="100" r="1.3"/>
+      <circle cx="880" cy="50" r="1.7"/><circle cx="1050" cy="120" r="1.2"/><circle cx="1150" cy="40" r="1.4"/><circle cx="560" cy="150" r="1"/>
+    </g>
+    <!-- distant skyline -->
+    <g fill="#0F1222" opacity=".95">
+      <rect x="0" y="430" width="70" height="120"/><rect x="60" y="400" width="50" height="150"/><rect x="120" y="450" width="90" height="100"/>
+      <rect x="930" y="410" width="60" height="140"/><rect x="990" y="440" width="80" height="110"/><rect x="1070" y="395" width="55" height="155"/><rect x="1125" y="455" width="75" height="95"/>
+    </g>
+    <g fill="#FFD27A" opacity=".55">
+      <rect x="72" y="420" width="6" height="8"/><rect x="88" y="445" width="6" height="8"/><rect x="140" y="470" width="6" height="8"/>
+      <rect x="945" y="430" width="6" height="8"/><rect x="1085" y="420" width="6" height="8"/><rect x="1010" y="465" width="6" height="8"/><rect x="1150" y="480" width="6" height="8"/>
+    </g>
+    <!-- ground -->
+    <rect y="550" width="1200" height="350" fill="url(#ground)"/>
+    <!-- road lines -->
+    <g fill="#F5D38A" opacity=".35"><rect x="0" y="820" width="140" height="8"/><rect x="230" y="820" width="140" height="8"/><rect x="460" y="820" width="140" height="8"/><rect x="690" y="820" width="140" height="8"/><rect x="920" y="820" width="140" height="8"/></g>
+
+    <!-- light cones from canopy -->
+    <polygon points="300,342 360,342 420,700 180,700" fill="url(#cone)"/>
+    <polygon points="570,342 630,342 720,700 480,700" fill="url(#cone)"/>
+    <polygon points="840,342 900,342 1020,700 760,700" fill="url(#cone)"/>
+    <!-- light pool on ground -->
+    <ellipse cx="600" cy="660" rx="520" ry="80" fill="#FFE7B0" opacity=".14"/>
+
+    <!-- pillars -->
+    <g fill="#2A3245"><rect x="300" y="340" width="22" height="300"/><rect x="590" y="340" width="22" height="300"/><rect x="880" y="340" width="22" height="300"/></g>
+    <!-- canopy -->
+    <rect x="200" y="270" width="800" height="72" rx="6" fill="#1C2333"/>
+    <rect x="200" y="270" width="800" height="16" fill="#F59E0B"/>
+    <rect x="200" y="330" width="800" height="12" fill="#0E1320"/>
+    <rect x="520" y="292" width="160" height="30" rx="6" fill="#0B1120"/>
+    <rect x="534" y="300" width="132" height="14" rx="4" fill="#F59E0B" opacity=".9"/>
+    <!-- canopy lamps -->
+    <g><circle cx="330" cy="344" r="46" fill="url(#lamp)"/><circle cx="600" cy="344" r="46" fill="url(#lamp)"/><circle cx="870" cy="344" r="46" fill="url(#lamp)"/>
+       <circle cx="465" cy="344" r="34" fill="url(#lamp)"/><circle cx="735" cy="344" r="34" fill="url(#lamp)"/></g>
+
+    <!-- pumps -->
+    <g>
+      <rect x="400" y="520" width="70" height="125" rx="10" fill="#E5E7EB"/><rect x="400" y="520" width="70" height="26" rx="8" fill="#F59E0B"/><rect x="412" y="556" width="46" height="26" rx="4" fill="#0B1120"/><rect x="416" y="561" width="38" height="8" fill="#4ADE80" opacity=".8"/>
+      <rect x="730" y="520" width="70" height="125" rx="10" fill="#E5E7EB"/><rect x="730" y="520" width="70" height="26" rx="8" fill="#F59E0B"/><rect x="742" y="556" width="46" height="26" rx="4" fill="#0B1120"/><rect x="746" y="561" width="38" height="8" fill="#4ADE80" opacity=".8"/>
+      <rect x="390" y="640" width="90" height="14" rx="4" fill="#3B4459"/><rect x="720" y="640" width="90" height="14" rx="4" fill="#3B4459"/>
+    </g>
+
+    <!-- price sign pylon -->
+    <rect x="80" y="300" width="18" height="350" fill="#1F2637"/>
+    <rect x="30" y="200" width="118" height="200" rx="12" fill="#121827" stroke="#F59E0B" stroke-width="5"/>
+    <circle cx="89" cy="240" r="22" fill="#F59E0B"/>
+    <g fill="#FF5A36"><rect x="48" y="282" width="82" height="20" rx="3"/><rect x="48" y="314" width="82" height="20" rx="3"/><rect x="48" y="346" width="82" height="20" rx="3"/></g>
+    <circle cx="89" cy="300" r="120" fill="url(#amberGlow)" opacity=".35"/>
+
+    <!-- shop on the right -->
+    <rect x="1010" y="440" width="190" height="210" fill="#141A29"/>
+    <rect x="1030" y="480" width="150" height="120" rx="6" fill="#FFE3A3" opacity=".75"/>
+    <rect x="1010" y="430" width="190" height="20" fill="#F59E0B"/>
+
+    <!-- car -->
+    <g>
+      <path d="M520 640 q10-48 60-56 l60-30 q30-12 70-12 h70 q36 0 62 22 l40 22 q40 6 52 30 v26 q0 14-14 14 H534 q-14 0-14-16z" fill="#0A0E18"/>
+      <path d="M640 558 h140 l34 30 H604z" fill="#2B3A55" opacity=".8"/>
+      <circle cx="590" cy="668" r="26" fill="#05070C"/><circle cx="820" cy="668" r="26" fill="#05070C"/>
+      <circle cx="905" cy="628" r="40" fill="url(#whiteGlow)"/><circle cx="530" cy="626" r="32" fill="url(#redGlow)"/>
+    </g>
+    <!-- ground reflections -->
+    <ellipse cx="905" cy="720" rx="90" ry="14" fill="#E8F1FF" opacity=".12"/>
+    <ellipse cx="530" cy="715" rx="60" ry="10" fill="#FF3B3B" opacity=".15"/>
+    <ellipse cx="89" cy="690" rx="80" ry="12" fill="#F59E0B" opacity=".15"/>
+  </svg>
+  <div class="glow" style="width:22rem;height:22rem;background:var(--accent);top:-6rem;inset-inline-start:-6rem"></div>
+  <div class="glow" style="width:18rem;height:18rem;background:#3B82F6;bottom:6rem;inset-inline-end:-7rem;animation-delay:2s;opacity:.18"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= APP ================= -->
+<div class="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-md flex-col px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-6">
+
+  <!-- Header -->
+  <header class="flex items-center justify-between gap-3 py-2">
+    <div class="flex min-w-0 items-center gap-3">
+      <div id="logo" class="grid h-12 w-12 flex-none place-items-center overflow-hidden rounded-2xl text-2xl accent-soft"></div>
+      <div class="min-w-0">
+        <h1 id="stationName" class="truncate text-lg font-extrabold leading-tight tracking-tight"></h1>
+        <p id="stationSubtitle" class="truncate text-xs text-slate-400"></p>
+      </div>
+    </div>
+    <nav class="glass flex flex-none items-center gap-0.5 rounded-full p-1" aria-label="Language">
+      <button class="lang-pill" data-lang="ar" aria-pressed="false">AR</button>
+      <button class="lang-pill" data-lang="fr" aria-pressed="false">FR</button>
+      <button class="lang-pill" data-lang="en" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="mt-6 mb-5 fade-in">
+    <div class="mb-3 inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-[11px] font-semibold text-slate-300">
+      <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+      <span id="openBadge"></span>
+    </div>
+    <h2 id="heroTitle" class="text-[1.9rem] font-extrabold leading-[1.15] tracking-tight"></h2>
+    <p id="heroText" class="mt-2 text-sm leading-relaxed text-slate-300/90"></p>
+  </section>
+
+  <!-- Cashier perk strip -->
+  <section class="glass shimmer mb-5 rounded-2xl p-3.5" aria-labelledby="perkTitle">
+    <div class="flex items-center gap-3">
+      <div id="perkBadge" class="grid h-11 min-w-11 flex-none place-items-center rounded-xl accent-bg px-1.5 text-[15px] font-extrabold" dir="ltr"></div>
+      <div class="min-w-0 flex-1">
+        <p id="perkTitle" class="text-[11px] font-bold uppercase tracking-wider accent-text"></p>
+        <p id="perkName" class="truncate text-[15px] font-bold"></p>
+      </div>
+    </div>
+    <ol id="perkSteps" class="mt-3 grid grid-cols-3 gap-2 text-center text-[11px] leading-tight text-slate-300"></ol>
+  </section>
+
+  <!-- 2x2 Action grid -->
+  <main class="grid grid-cols-2 gap-3 stagger" id="grid">
+    <button class="action glass hero" data-open="rate" style="--c:var(--accent)">
+      <span class="ico" data-icon="star"></span>
+      <span><span class="block text-[15px] font-extrabold leading-tight" data-t="card_rate"></span><span class="mt-1 block text-[11.5px] leading-snug text-slate-300/80" data-t="card_rate_sub"></span></span>
+    </button>
+    <button class="action glass" data-open="invite" style="--c:#25D366">
+      <span class="ico" data-icon="share"></span>
+      <span><span class="block text-[15px] font-extrabold leading-tight" data-t="card_invite"></span><span class="mt-1 block text-[11.5px] leading-snug text-slate-400" data-t="card_invite_sub"></span></span>
+    </button>
+    <button class="action glass" data-open="services" style="--c:#38BDF8">
+      <span class="ico" data-icon="fuel"></span>
+      <span><span class="block text-[15px] font-extrabold leading-tight" data-t="card_services"></span><span class="mt-1 block text-[11.5px] leading-snug text-slate-400" data-t="card_services_sub"></span></span>
+    </button>
+    <button class="action glass" data-open="contact" style="--c:#A78BFA">
+      <span class="ico" data-icon="pin"></span>
+      <span><span class="block text-[15px] font-extrabold leading-tight" data-t="card_contact"></span><span class="mt-1 block text-[11.5px] leading-snug text-slate-400" data-t="card_contact_sub"></span></span>
+    </button>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto pt-10 text-center">
+    <p class="text-[11px] text-slate-500" data-t="footer_thanks"></p>
+    <a href="#" class="mt-2 inline-flex items-center gap-1.5 rounded-full glass px-3 py-1.5 text-[11px] font-semibold tracking-wide text-slate-400" dir="ltr">
+      <span>powered by</span><span class="font-extrabold accent-text tracking-[.14em]">IKATNA</span>
+    </a>
+  </footer>
+</div>
+
+<!-- Modal shell -->
+<div id="overlay" class="overlay" hidden></div>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="grabber"></div>
+  <div class="mb-4 flex items-start justify-between gap-3">
+    <div>
+      <h3 id="sheetTitle" class="text-xl font-extrabold tracking-tight"></h3>
+      <p id="sheetSub" class="mt-0.5 text-sm text-slate-400"></p>
+    </div>
+    <button id="sheetClose" class="grid h-9 w-9 flex-none place-items-center rounded-full bg-white/5 text-slate-300 hover:bg-white/10" aria-label="Close" data-icon="x"></button>
+  </div>
+  <div id="sheetBody"></div>
+</div>
+
+<div id="toast" class="toast rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-2xl"></div>
+
+<script>
+/* =====================================================================
+   CONFIG — Edit everything about the station here. Nothing else needs
+   to change. Text fields that need translation use { ar, fr, en }.
+   ===================================================================== */
+const CONFIG = {
+  // --- Branding ---------------------------------------------------------
+  stationName: { ar: "محطة الأطلس", fr: "Station Atlas", en: "Atlas Station" },
+  subtitle:    { ar: "وقود · غسيل · قهوة", fr: "Carburant · Lavage · Café", en: "Fuel · Wash · Coffee" },
+  logo: {
+    emoji: "⛽",          // shown when imageUrl is empty
+    imageUrl: ""          // e.g. "./logo.png" (relative paths work in /station-demo/)
+  },
+  accentColor: "#F59E0B", // main brand accent (amber by default)
+
+  // Optional real photo for the blurred background. Leave "" to use the
+  // built-in illustrated night gas-station scene (zero external requests).
+  backgroundImage: "",    // e.g. "./station.jpg"
+
+  // --- Language ---------------------------------------------------------
+  defaultLanguage: "fr",  // "ar" | "fr" | "en"  (visitor's choice is remembered)
+
+  // --- Cashier perk -----------------------------------------------------
+  // Discount perk: shown as "-10%" badge + text below.
+  // Placeholders in perk text: {pct} {min} {cur}
+  discountPercent: 10,     // e.g. 10 → "-10%"
+  minPurchase: 20,         // minimum basket to unlock the discount
+  currency: { ar: "درهم", fr: "DH", en: "DH" },
+  perk: {
+    ar: "خصم {pct}% على مجموع المشتريات (من {min} {cur})",
+    fr: "-{pct}% sur le total de vos achats (dès {min} {cur})",
+    en: "-{pct}% off your total purchase (from {min} {cur})"
+  },
+  perkMinStars: 4,               // stars needed to unlock the voucher
+  voucherValidityMinutes: 30,    // voucher countdown shown on screen
+
+  // --- Links & contact --------------------------------------------------
+  googleReviewUrl: "https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID",
+  googleMapsUrl:   "https://maps.app.goo.gl/YOUR_MAPS_LINK",
+  managerWhatsApp: "212600000000",   // international format, digits only (no +, no spaces)
+  phone:           "+212522000000",  // used for tel: link
+  address: {
+    ar: "طريق الرباط، الكلم 12، الدار البيضاء",
+    fr: "Route de Rabat, Km 12, Casablanca",
+    en: "Rabat Road, Km 12, Casablanca"
+  },
+
+  // --- WhatsApp templates -----------------------------------------------
+  // Placeholders: {station} {maps} {perk} {stars} {comment}
+  shareMessage: {
+    ar: "⛽ جرّب {station}! خدمة ممتازة ووقود نظيف.\n🎁 قيّمها بـ 5 نجوم واحصل على {perk} عند الصندوق.\n📍 الموقع: {maps}",
+    fr: "⛽ Essaie {station} ! Service top et carburant de qualité.\n🎁 Laisse 5 étoiles et reçois {perk} à la caisse.\n📍 Itinéraire : {maps}",
+    en: "⛽ Try {station}! Great service and quality fuel.\n🎁 Leave a 5-star review and get {perk} at the cashier.\n📍 Directions: {maps}"
+  },
+  feedbackMessage: {
+    ar: "مرحباً، أنا زبون في {station}. تقييمي: {stars}/5.\nملاحظتي: {comment}",
+    fr: "Bonjour, je suis client chez {station}. Ma note : {stars}/5.\nMon retour : {comment}",
+    en: "Hello, I'm a customer at {station}. My rating: {stars}/5.\nMy feedback: {comment}"
+  },
+
+  // --- Services & hours -------------------------------------------------
+  fuels: [
+    { name: { ar: "بنزين ممتاز", fr: "Super sans plomb", en: "Unleaded Premium" }, color: "#22C55E" },
+    { name: { ar: "ديزل", fr: "Gasoil", en: "Diesel" },                              color: "#F59E0B" },
+    { name: { ar: "ديزل ممتاز", fr: "Gasoil Premium", en: "Premium Diesel" },       color: "#38BDF8" }
+  ],
+  services: [
+    { icon: "🚿", name: { ar: "غسيل السيارات", fr: "Lavage auto", en: "Car wash" },           available: true },
+    { icon: "🛢️", name: { ar: "تغيير الزيت", fr: "Vidange", en: "Oil change" },               available: true },
+    { icon: "🛞", name: { ar: "هواء الإطارات", fr: "Gonflage pneus", en: "Tyre air" },        available: true },
+    { icon: "☕", name: { ar: "مقهى", fr: "Café", en: "Coffee" },                             available: true },
+    { icon: "🛒", name: { ar: "متجر", fr: "Boutique", en: "Shop" },                          available: true },
+    { icon: "🚻", name: { ar: "مراحيض", fr: "Toilettes", en: "Restrooms" },                  available: true },
+    { icon: "💳", name: { ar: "الدفع بالبطاقة", fr: "Paiement carte", en: "Card payment" },  available: true },
+    { icon: "🔌", name: { ar: "شحن كهربائي", fr: "Recharge EV", en: "EV charging" },         available: false }
+  ],
+  hours: [
+    { label: { ar: "المحطة والوقود", fr: "Station & carburant", en: "Station & fuel" }, value: { ar: "24/24 · 7/7", fr: "24h/24 · 7j/7", en: "24/7" } },
+    { label: { ar: "المتجر والمقهى", fr: "Boutique & café", en: "Shop & coffee" },     value: { ar: "06:00 – 00:00", fr: "06:00 – 00:00", en: "06:00 – 00:00" } },
+    { label: { ar: "الغسيل وتغيير الزيت", fr: "Lavage & vidange", en: "Wash & oil" },  value: { ar: "08:00 – 20:00", fr: "08:00 – 20:00", en: "08:00 – 20:00" } }
+  ]
+};
+
+/* =====================================================================
+   TRANSLATIONS — UI labels
+   ===================================================================== */
+const I18N = {
+  en: {
+    open_badge: "Open now · Fast service",
+    hero_title: "Fuel up. Rate us. <span class='accent-text'>Save instantly.</span>",
+    hero_text: "Takes 30 seconds. Your review helps other drivers find us — and we say thanks right away.",
+    perk_title: "Instant cashier discount",
+    perk_steps: ["Rate us 5★", "Show the voucher", "Get your discount"],
+    card_rate: "Rate & Claim Perk", card_rate_sub: "Review us, get a discount",
+    card_invite: "Invite a Friend", card_invite_sub: "Share on WhatsApp",
+    card_services: "Services & Hours", card_services_sub: "Fuel, wash, coffee",
+    card_contact: "Maps & Contact", card_contact_sub: "Directions & call",
+    footer_thanks: "Thank you for choosing us. Drive safe!",
+    rate_title: "How was your visit?", rate_sub: "Tap a star — be honest, we read everything.",
+    rate_labels: ["", "Very bad", "Not good", "Okay", "Good", "Excellent!"],
+    happy_title: "Thank you! 🎉", happy_sub: "One last step: share it on Google.",
+    btn_google: "Write my Google review", google_hint: "Opens Google Maps — paste or write a few words, then come back.",
+    voucher_label: "Show this screen to the cashier", voucher_valid: "Valid for", voucher_code: "Code",
+    voucher_note: "One discount per visit · Live screen — no screenshots",
+    sad_title: "We're sorry 😔", sad_sub: "Tell the manager directly — we'll fix it fast.",
+    fb_placeholder: "What went wrong? (pump, service, cleanliness…)",
+    btn_wa_manager: "Send to manager on WhatsApp", btn_call_manager: "Call the station",
+    sad_private: "Your message goes privately to management, not public.",
+    change_rating: "Change rating",
+    invite_title: "Invite a friend", invite_sub: "Share with friends & WhatsApp groups.",
+    preview: "Message preview", btn_wa_share: "Share on WhatsApp", btn_copy: "Copy message", btn_more: "More apps…", copied: "Copied ✓",
+    services_title: "Services & hours", services_sub: "Everything available at our station.",
+    fuels: "Fuels", services: "Services", hours: "Opening hours", unavailable: "Soon",
+    contact_title: "Maps & contact", contact_sub: "One tap to reach us.",
+    btn_maps: "Open in Google Maps", btn_call: "Call station", btn_wa: "WhatsApp manager",
+    min: "min", close: "Close"
+  },
+  fr: {
+    open_badge: "Ouvert · Service rapide",
+    hero_title: "Faites le plein. Notez-nous. <span class='accent-text'>Économisez.</span>",
+    hero_text: "30 secondes suffisent. Votre avis aide d’autres conducteurs à nous trouver — et on vous remercie tout de suite.",
+    perk_title: "Remise immédiate en caisse",
+    perk_steps: ["Notez-nous 5★", "Montrez le bon", "Profitez de la remise"],
+    card_rate: "Noter & Gagner", card_rate_sub: "Votre avis, votre remise",
+    card_invite: "Inviter un ami", card_invite_sub: "Partager sur WhatsApp",
+    card_services: "Services & Horaires", card_services_sub: "Carburant, lavage, café",
+    card_contact: "Plan & Contact", card_contact_sub: "Itinéraire & appel",
+    footer_thanks: "Merci de votre confiance. Bonne route !",
+    rate_title: "Comment s’est passée votre visite ?", rate_sub: "Touchez une étoile — soyez honnête, on lit tout.",
+    rate_labels: ["", "Très mauvais", "Pas bien", "Correct", "Bien", "Excellent !"],
+    happy_title: "Merci ! 🎉", happy_sub: "Dernière étape : partagez-le sur Google.",
+    btn_google: "Écrire mon avis Google", google_hint: "Ouvre Google Maps — écrivez quelques mots puis revenez ici.",
+    voucher_label: "Montrez cet écran à la caisse", voucher_valid: "Valable", voucher_code: "Code",
+    voucher_note: "Une remise par visite · Écran en direct — pas de capture",
+    sad_title: "Nous sommes désolés 😔", sad_sub: "Écrivez directement au gérant — on règle ça vite.",
+    fb_placeholder: "Qu’est-ce qui n’allait pas ? (pompe, service, propreté…)",
+    btn_wa_manager: "Envoyer au gérant sur WhatsApp", btn_call_manager: "Appeler la station",
+    sad_private: "Votre message va en privé à la direction, pas en public.",
+    change_rating: "Changer la note",
+    invite_title: "Inviter un ami", invite_sub: "Partagez avec vos amis et groupes WhatsApp.",
+    preview: "Aperçu du message", btn_wa_share: "Partager sur WhatsApp", btn_copy: "Copier le message", btn_more: "Autres apps…", copied: "Copié ✓",
+    services_title: "Services & horaires", services_sub: "Tout ce que propose notre station.",
+    fuels: "Carburants", services: "Services", hours: "Horaires d’ouverture", unavailable: "Bientôt",
+    contact_title: "Plan & contact", contact_sub: "Un geste pour nous joindre.",
+    btn_maps: "Ouvrir dans Google Maps", btn_call: "Appeler la station", btn_wa: "WhatsApp du gérant",
+    min: "min", close: "Fermer"
+  },
+  ar: {
+    open_badge: "مفتوح الآن · خدمة سريعة",
+    hero_title: "املأ خزانك. قيّمنا. <span class='accent-text'>ووفّر فوراً.</span>",
+    hero_text: "يستغرق 30 ثانية فقط. تقييمك يساعد سائقين آخرين على إيجادنا — ونشكرك فوراً.",
+    perk_title: "خصم فوري عند الصندوق",
+    perk_steps: ["قيّمنا 5★", "أظهر القسيمة", "احصل على الخصم"],
+    card_rate: "قيّم واربح", card_rate_sub: "رأيك مقابل خصم",
+    card_invite: "ادعُ صديقاً", card_invite_sub: "شارك عبر واتساب",
+    card_services: "الخدمات والأوقات", card_services_sub: "وقود، غسيل، قهوة",
+    card_contact: "الخريطة والاتصال", card_contact_sub: "الاتجاهات والاتصال",
+    footer_thanks: "شكراً لاختياركم لنا. قيادة آمنة!",
+    rate_title: "كيف كانت زيارتك؟", rate_sub: "اضغط على نجمة — كن صريحاً، نقرأ كل شيء.",
+    rate_labels: ["", "سيئ جداً", "غير جيد", "مقبول", "جيد", "ممتاز!"],
+    happy_title: "شكراً لك! 🎉", happy_sub: "خطوة أخيرة: شارك رأيك على Google.",
+    btn_google: "اكتب تقييمي على Google", google_hint: "سيفتح خرائط Google — اكتب بضع كلمات ثم عد إلى هنا.",
+    voucher_label: "أظهر هذه الشاشة للصندوق", voucher_valid: "صالحة لمدة", voucher_code: "الرمز",
+    voucher_note: "خصم واحد لكل زيارة · شاشة مباشرة — بدون لقطة شاشة",
+    sad_title: "نعتذر منك 😔", sad_sub: "راسل المدير مباشرة — سنحل المشكلة بسرعة.",
+    fb_placeholder: "ما الذي لم يعجبك؟ (المضخة، الخدمة، النظافة…)",
+    btn_wa_manager: "أرسل للمدير عبر واتساب", btn_call_manager: "اتصل بالمحطة",
+    sad_private: "رسالتك تصل للإدارة بشكل خاص، وليست علنية.",
+    change_rating: "تغيير التقييم",
+    invite_title: "ادعُ صديقاً", invite_sub: "شارك مع أصدقائك ومجموعات واتساب.",
+    preview: "معاينة الرسالة", btn_wa_share: "شارك عبر واتساب", btn_copy: "انسخ الرسالة", btn_more: "تطبيقات أخرى…", copied: "تم النسخ ✓",
+    services_title: "الخدمات والأوقات", services_sub: "كل ما توفره محطتنا.",
+    fuels: "أنواع الوقود", services: "الخدمات", hours: "أوقات العمل", unavailable: "قريباً",
+    contact_title: "الخريطة والاتصال", contact_sub: "بلمسة واحدة تصل إلينا.",
+    btn_maps: "افتح في خرائط Google", btn_call: "اتصل بالمحطة", btn_wa: "واتساب المدير",
+    min: "د", close: "إغلاق"
+  }
+};
+
+/* =====================================================================
+   ICONS (inline SVG, stroke-based)
+   ===================================================================== */
+const ICONS = {
+  star:  '<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+  fuel:  '<path d="M3 22V5a2 2 0 012-2h8a2 2 0 012 2v17M2 22h14M7 8h4"/><path d="M15 10h2a2 2 0 012 2v5a1.5 1.5 0 003 0V8.5L19 5"/>',
+  pin:   '<path d="M12 22s7-6.1 7-12a7 7 0 10-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',
+  x:     '<path d="M18 6L6 18M6 6l12 12"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/>',
+  copy:  '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>',
+  google:'<path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4" stroke="none"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0012 22z" fill="#34A853" stroke="none"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 000 9.2z" fill="#FBBC05" stroke="none"/><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 003.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1z" fill="#EA4335" stroke="none"/>',
+  ext:   '<path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  drop:  '<path d="M12 2.7s6 6.6 6 11.3a6 6 0 01-12 0c0-4.7 6-11.3 6-11.3z"/>',
+  back:  '<path d="M15 18l-6-6 6-6"/>',
+  more:  '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
+};
+const WA_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zm8.4-18.2A11.8 11.8 0 001.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0024 12c0-3.2-1.2-6.1-3.6-8.4z"/></svg>';
+
+function icon(name, size = 22, extra = "") {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${ICONS[name] || ""}</svg>`;
+}
+
+/* =====================================================================
+   STATE & HELPERS
+   ===================================================================== */
+const SUPPORTED = ["ar", "fr", "en"];
+const state = { lang: CONFIG.defaultLanguage, rating: 0, comment: "", modal: null, timer: null };
+const $ = (s, r = document) => r.querySelector(s);
+const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) ?? I18N.en[k] ?? k;
+const L = (obj) => (obj && typeof obj === "object") ? (obj[state.lang] ?? obj.en ?? Object.values(obj)[0]) : (obj ?? "");
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const digits = (s) => String(s).replace(/\D/g, "");
+const waLink = (text, number = "") => `https://wa.me/${digits(number)}?text=${encodeURIComponent(text)}`;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+
+function perkText() {
+  return fill(L(CONFIG.perk), { pct: CONFIG.discountPercent, min: CONFIG.minPurchase, cur: L(CONFIG.currency) });
+}
+function shareText() {
+  return fill(L(CONFIG.shareMessage), { station: L(CONFIG.stationName), maps: CONFIG.googleMapsUrl, perk: perkText() });
+}
+function feedbackText() {
+  return fill(L(CONFIG.feedbackMessage), {
+    station: L(CONFIG.stationName), stars: state.rating, comment: state.comment.trim() || "—"
+  });
+}
+function toast(msg) {
+  const el = $("#toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 1800);
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch {} ta.remove();
+  }
+  toast(t("copied"));
+}
+// Daily-rotating voucher code (changes every day so old screenshots don't work)
+function voucherCode() {
+  const d = new Date(); const seed = `${d.getFullYear()}${d.getMonth()}${d.getDate()}${L(CONFIG.stationName)}`;
+  let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let out = "";
+  for (let i = 0; i < 4; i++) { out += abc[h % abc.length]; h = Math.floor(h / abc.length) + 7919 * (i + 1); }
+  return "IK-" + out;
+}
+
+/* =====================================================================
+   STATIC RENDER (branding + labels)
+   ===================================================================== */
+function applyBranding() {
+  document.documentElement.style.setProperty("--accent", CONFIG.accentColor);
+  const logo = $("#logo");
+  logo.innerHTML = CONFIG.logo.imageUrl
+    ? `<img src="${esc(CONFIG.logo.imageUrl)}" alt="" class="h-full w-full object-cover">`
+    : esc(CONFIG.logo.emoji || "⛽");
+  if (CONFIG.backgroundImage) {
+    const p = $("#bgPhoto"); p.style.backgroundImage = `url("${CONFIG.backgroundImage}")`; p.style.display = "block";
+    $("#bgSvg").style.display = "none";
+  }
+  document.querySelectorAll("[data-icon]").forEach(el => {
+    const n = el.dataset.icon; el.innerHTML = icon(n, n === "x" ? 18 : 24, n === "star" ? 'fill="currentColor"' : "");
+  });
+}
+
+function setLang(lang) {
+  if (!SUPPORTED.includes(lang)) lang = "en";
+  state.lang = lang; store.set("ikatna_lang", lang);
+  const html = document.documentElement;
+  html.lang = lang; html.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = `${L(CONFIG.stationName)} · powered by IKATNA`;
+
+  document.querySelectorAll(".lang-pill").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+
+  $("#stationName").textContent = L(CONFIG.stationName);
+  $("#stationSubtitle").textContent = L(CONFIG.subtitle);
+  $("#openBadge").textContent = t("open_badge");
+  $("#heroTitle").innerHTML = t("hero_title");
+  $("#heroText").textContent = t("hero_text");
+  $("#perkTitle").textContent = t("perk_title");
+  $("#perkName").textContent = perkText();
+  $("#perkName").classList.remove("truncate");
+  $("#perkBadge").textContent = `-${CONFIG.discountPercent}%`;
+  $("#perkSteps").innerHTML = t("perk_steps").map((s, i) => `
+    <li class="rounded-xl bg-white/[.04] px-1.5 py-2 border border-white/5">
+      <span class="mx-auto mb-1 grid h-5 w-5 place-items-center rounded-full accent-soft text-[10px] font-extrabold">${i + 1}</span>${esc(s)}
+    </li>`).join("");
+  $("#sheetClose").setAttribute("aria-label", t("close"));
+
+  if (state.modal) renderModal(state.modal, false); // re-render open modal in new language
+}
+
+/* =====================================================================
+   MODALS
+   ===================================================================== */
+const VIEWS = {
+  /* ---------- 1. Rate & claim ---------- */
+  rate() {
+    const r = state.rating;
+    const stars = [1, 2, 3, 4, 5].map(n => `
+      <button class="star ${n <= r ? "on" : ""}" data-star="${n}" aria-label="${n}/5">${icon("star", 36, 'fill="currentColor" stroke="none"')}</button>`).join("");
+    let html = `
+      <div class="rounded-2xl border border-white/5 bg-white/[.03] p-4 text-center">
+        <div class="flex justify-center gap-1" dir="ltr" role="radiogroup">${stars}</div>
+        <p class="mt-2 h-5 text-sm font-semibold ${r >= CONFIG.perkMinStars ? "accent-text" : "text-slate-300"}">${r ? esc(t("rate_labels")[r]) : ""}</p>
+      </div>`;
+
+    if (r >= CONFIG.perkMinStars) {
+      html += `
+      <div class="fade-in mt-5 space-y-4">
+        <div><p class="text-lg font-extrabold">${t("happy_title")}</p><p class="text-sm text-slate-400">${t("happy_sub")}</p></div>
+        <a href="${esc(CONFIG.googleReviewUrl)}" target="_blank" rel="noopener" class="btn btn-accent text-[1.02rem] py-4">
+          <span class="grid h-7 w-7 place-items-center rounded-full bg-white">${icon("google", 18)}</span>${t("btn_google")}
+        </a>
+        <p class="-mt-2 text-center text-[11.5px] text-slate-500">${t("google_hint")}</p>
+
+        <div class="voucher">
+          <div class="shine"></div>
+          <div class="relative">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-[.14em] opacity-80">${t("voucher_label")}</span>
+              <span class="live"></span>
+            </div>
+            <p class="mt-1 text-[3.2rem] font-extrabold leading-none tracking-tight" dir="ltr">-${CONFIG.discountPercent}%</p>
+            <p class="mt-1 text-[15px] font-bold leading-snug">${esc(perkText())}</p>
+            <p class="text-sm font-semibold opacity-80">${esc(L(CONFIG.stationName))} · ${"★".repeat(r)}</p>
+            <div class="cut"></div>
+            <div class="flex items-end justify-between gap-3">
+              <div><p class="text-[10px] font-bold uppercase tracking-wider opacity-70">${t("voucher_code")}</p><p class="font-mono text-xl font-extrabold tracking-widest" dir="ltr">${voucherCode()}</p></div>
+              <div class="text-end"><p class="text-[10px] font-bold uppercase tracking-wider opacity-70">${t("voucher_valid")}</p><p id="countdown" class="font-mono text-xl font-extrabold" dir="ltr">--:--</p></div>
+            </div>
+            <p id="liveClock" class="mt-3 text-center font-mono text-[11px] font-bold opacity-70" dir="ltr"></p>
+          </div>
+        </div>
+        <p class="text-center text-[11px] text-slate-500">${t("voucher_note")}</p>
+      </div>`;
+    } else if (r > 0) {
+      html += `
+      <div class="fade-in mt-5 space-y-3">
+        <div><p class="text-lg font-extrabold">${t("sad_title")}</p><p class="text-sm text-slate-400">${t("sad_sub")}</p></div>
+        <textarea id="fb" rows="3" maxlength="500" placeholder="${esc(t("fb_placeholder"))}"
+          class="w-full rounded-2xl border border-white/10 bg-[#0E1626] p-3.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-[color:var(--accent)]">${esc(state.comment)}</textarea>
+        <a id="fbWa" href="${waLink(feedbackText(), CONFIG.managerWhatsApp)}" target="_blank" rel="noopener" class="btn btn-wa">${WA_ICON}${t("btn_wa_manager")}</a>
+        <a href="tel:${esc(CONFIG.phone)}" class="btn btn-ghost">${icon("phone", 18)}${t("btn_call_manager")}</a>
+        <p class="flex items-center justify-center gap-1.5 text-center text-[11.5px] text-slate-500">🔒 ${t("sad_private")}</p>
+      </div>`;
+    }
+    return { title: t("rate_title"), sub: t("rate_sub"), html };
+  },
+
+  /* ---------- 2. Invite a friend ---------- */
+  invite() {
+    const msg = shareText();
+    const canShare = !!navigator.share;
+    return {
+      title: t("invite_title"), sub: t("invite_sub"),
+      html: `
+      <div class="space-y-3 stagger">
+        <div class="rounded-2xl border border-white/5 bg-[#0E1626] p-3">
+          <p class="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">${t("preview")}</p>
+          <div class="ms-auto max-w-[92%] whitespace-pre-line rounded-2xl rounded-se-sm bg-[#005C4B] p-3 text-[13.5px] leading-relaxed text-emerald-50 shadow-lg break-words">${esc(msg)}</div>
+        </div>
+        <a href="${waLink(msg)}" target="_blank" rel="noopener" class="btn btn-wa py-4">${WA_ICON}${t("btn_wa_share")}</a>
+        <div class="grid ${canShare ? "grid-cols-2" : "grid-cols-1"} gap-2">
+          <button class="btn btn-ghost" data-action="copy">${icon("copy", 18)}${t("btn_copy")}</button>
+          ${canShare ? `<button class="btn btn-ghost" data-action="native-share">${icon("more", 18)}${t("btn_more")}</button>` : ""}
+        </div>
+      </div>`
+    };
+  },
+
+  /* ---------- 3. Services & hours ---------- */
+  services() {
+    const fuels = CONFIG.fuels.map(f => `
+      <div class="row"><span class="grid h-9 w-9 place-items-center rounded-xl" style="background:${f.color}22;color:${f.color}">${icon("drop", 18, `fill="${f.color}" stroke="none"`)}</span>
+      <span class="flex-1 font-semibold">${esc(L(f.name))}</span><span class="chip-dot" style="background:${f.color};box-shadow:0 0 10px ${f.color}"></span></div>`).join("");
+    const services = CONFIG.services.map(s => `
+      <div class="flex items-center gap-2 rounded-xl border border-white/5 bg-white/[.035] px-3 py-2.5 ${s.available ? "" : "opacity-45"}">
+        <span class="text-lg">${s.icon}</span><span class="min-w-0 flex-1 truncate text-[13px] font-semibold">${esc(L(s.name))}</span>
+        ${s.available ? "" : `<span class="rounded-full bg-white/10 px-1.5 text-[10px]">${t("unavailable")}</span>`}
+      </div>`).join("");
+    const hours = CONFIG.hours.map(h => `
+      <div class="flex items-center justify-between gap-3 border-b border-white/5 py-2.5 last:border-0">
+        <span class="text-sm text-slate-300">${esc(L(h.label))}</span><span class="font-bold accent-text" dir="ltr">${esc(L(h.value))}</span>
+      </div>`).join("");
+    const h = (txt) => `<h4 class="mb-2 mt-5 text-[11px] font-bold uppercase tracking-wider text-slate-500 first:mt-0">${txt}</h4>`;
+    return {
+      title: t("services_title"), sub: t("services_sub"),
+      html: `${h(t("fuels"))}<div class="space-y-2">${fuels}</div>
+             ${h(t("services"))}<div class="grid grid-cols-2 gap-2">${services}</div>
+             ${h(t("hours"))}<div class="rounded-2xl border border-white/5 bg-white/[.03] px-4">${hours}</div>`
+    };
+  },
+
+  /* ---------- 4. Maps & contact ---------- */
+  contact() {
+    return {
+      title: t("contact_title"), sub: t("contact_sub"),
+      html: `
+      <div class="space-y-3 stagger">
+        <div class="row">${'<span class="grid h-10 w-10 flex-none place-items-center rounded-xl accent-soft">' + icon("pin", 20) + "</span>"}
+          <div class="min-w-0"><p class="font-bold">${esc(L(CONFIG.stationName))}</p><p class="text-[13px] text-slate-400">${esc(L(CONFIG.address))}</p></div></div>
+        <a href="${esc(CONFIG.googleMapsUrl)}" target="_blank" rel="noopener" class="btn btn-accent py-4">${icon("pin", 20)}${t("btn_maps")}</a>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="tel:${esc(CONFIG.phone)}" class="btn btn-ghost flex-col gap-1 py-4 text-sm">${icon("phone", 22)}<span>${t("btn_call")}</span></a>
+          <a href="${waLink("", CONFIG.managerWhatsApp)}" target="_blank" rel="noopener" class="btn btn-ghost flex-col gap-1 py-4 text-sm" style="color:#4ADE80">${WA_ICON}<span class="text-slate-100">${t("btn_wa")}</span></a>
+        </div>
+        <p class="pt-1 text-center font-mono text-xs text-slate-500" dir="ltr">${esc(CONFIG.phone)}</p>
+      </div>`
+    };
+  }
+};
+
+function renderModal(name, animateBody = true) {
+  const v = VIEWS[name]();
+  $("#sheetTitle").textContent = v.title;
+  $("#sheetSub").textContent = v.sub;
+  const body = $("#sheetBody");
+  body.innerHTML = v.html;
+  if (animateBody) body.classList.add("fade-in");
+  bindModal(name);
+}
+
+function bindModal(name) {
+  clearInterval(state.timer);
+  const body = $("#sheetBody");
+
+  if (name === "rate") {
+    body.querySelectorAll("[data-star]").forEach(b => b.addEventListener("click", () => {
+      state.rating = +b.dataset.star;
+      if (navigator.vibrate) navigator.vibrate(12);
+      renderModal("rate", false);
+      const s = body.querySelector(`[data-star="${state.rating}"]`); s && s.classList.add("pop");
+      const target = body.querySelector(".fade-in"); target && setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "nearest" }), 80);
+    }));
+    const fb = $("#fb");
+    if (fb) fb.addEventListener("input", () => { state.comment = fb.value; $("#fbWa").href = waLink(feedbackText(), CONFIG.managerWhatsApp); });
+    if ($("#countdown")) startVoucherTimer();
+  }
+  if (name === "invite") {
+    const c = body.querySelector('[data-action="copy"]'); c && c.addEventListener("click", () => copy(shareText()));
+    const n = body.querySelector('[data-action="native-share"]');
+    n && n.addEventListener("click", () => navigator.share({ title: L(CONFIG.stationName), text: shareText() }).catch(() => {}));
+  }
+}
+
+function startVoucherTimer() {
+  if (!state.voucherStart) state.voucherStart = Date.now();
+  const end = state.voucherStart + CONFIG.voucherValidityMinutes * 60000;
+  const tick = () => {
+    const left = Math.max(0, end - Date.now());
+    const m = String(Math.floor(left / 60000)).padStart(2, "0"), s = String(Math.floor(left / 1000) % 60).padStart(2, "0");
+    const cd = $("#countdown"), lc = $("#liveClock");
+    if (cd) cd.textContent = `${m}:${s}`;
+    if (lc) lc.textContent = new Date().toLocaleString(state.lang === "ar" ? "fr-FR" : state.lang, { dateStyle: "medium", timeStyle: "medium" });
+  };
+  tick(); state.timer = setInterval(tick, 1000);
+}
+
+let lastFocus = null;
+function openModal(name) {
+  lastFocus = document.activeElement;
+  state.modal = name;
+  renderModal(name);
+  const ov = $("#overlay"), sh = $("#sheet");
+  ov.hidden = false; sh.hidden = false; sh.scrollTop = 0;
+  requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add("open"); sh.classList.add("open"); }));
+  document.body.style.overflow = "hidden";
+  setTimeout(() => $("#sheetClose").focus({ preventScroll: true }), 300);
+}
+function closeModal() {
+  if (!state.modal) return;
+  state.modal = null; clearInterval(state.timer);
+  const ov = $("#overlay"), sh = $("#sheet");
+  ov.classList.remove("open"); sh.classList.remove("open");
+  document.body.style.overflow = "";
+  setTimeout(() => { if (!state.modal) { ov.hidden = true; sh.hidden = true; } }, 340);
+  lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
+}
+
+/* Swipe-down to close (mobile bottom sheet) */
+(function swipe() {
+  const sh = $("#sheet"); let y0 = null, dy = 0;
+  sh.addEventListener("touchstart", e => { if (sh.scrollTop <= 0 && innerWidth < 640) { y0 = e.touches[0].clientY; dy = 0; sh.style.transition = "none"; } }, { passive: true });
+  sh.addEventListener("touchmove", e => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sh.style.transform = `translateY(${dy}px)`; }, { passive: true });
+  sh.addEventListener("touchend", () => { if (y0 === null) return; sh.style.transition = ""; sh.style.transform = ""; if (dy > 110) closeModal(); y0 = null; });
+})();
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  applyBranding();
+  const urlLang = new URLSearchParams(location.search).get("lang");
+  setLang(SUPPORTED.includes(urlLang) ? urlLang : (store.get("ikatna_lang") || CONFIG.defaultLanguage));
+
+  document.querySelectorAll(".lang-pill").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openModal(b.dataset.open)));
+  $("#overlay").addEventListener("click", closeModal);
+  $("#sheetClose").addEventListener("click", closeModal);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+});
+</script>
+</body>
+</html>
