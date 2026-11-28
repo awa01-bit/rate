@@ -142,7 +142,13 @@
       box-shadow: 0 10px 24px -8px rgba(var(--gold-rgb), .9);
     }
     html[lang="ar"] .room-chip { letter-spacing: 0; }
-    .room-chip[hidden] { display: none; }
+    .room-chip { cursor: pointer; transition: transform .15s; }
+    .room-chip:active { transform: translateX(-50%) scale(.94); }
+    .room-chip svg { opacity: .75; }
+    .room-input { width: 100%; height: 72px; border-radius: 22px; text-align: center; font: 800 32px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .08em;
+      color: var(--ink); background: rgba(255,255,255,.08); border: 1.5px solid var(--stroke); outline: none; direction: ltr; transition: border-color .2s, box-shadow .2s; }
+    .room-input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(var(--gold-rgb), .2); }
+    .room-input::placeholder { color: rgba(255,255,255,.3); font-weight: 600; font-size: 22px; letter-spacing: 0; }
 
     /* Glanceable chips (clock · breakfast · check-out) */
     .chips { display: flex; justify-content: safe center; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 2px 16px; }
@@ -316,7 +322,7 @@
         <div id="logo" class="relative mx-auto flex h-[54px] items-center justify-center"></div>
         <h1 id="hotelName" class="hotel-name relative mt-2"></h1>
         <p id="hotelTagline" class="tagline"></p>
-        <div id="roomChip" class="room-chip" hidden></div>
+        <button type="button" id="roomChip" class="room-chip"></button>
       </div>
       <p id="greeting" class="mt-7 text-center text-[13px] font-medium" style="color:var(--muted)"></p>
     </header>
@@ -440,8 +446,8 @@
      ========================================================================== */
   const CONFIG = {
     hotel: {
-      name:    { en: 'Grand *Plaza*', fr: 'Grand *Plaza*', ar: 'جراند بلازا' },   // *word* = elegant italic
-      tagline: { en: 'Hotel · Paris', fr: 'Hôtel · Paris', ar: 'فندق · باريس' },
+      name:    { en: 'Antaki', fr: 'Antaki', ar: 'أنطاكي' },   // wrap a word in *stars* to make it elegant italic
+      tagline: { en: 'Hotel · Rabat', fr: 'Hôtel · Rabat', ar: 'فندق · الرباط' },
       logoUrl: '',   // e.g. 'logo.png' (same folder) — empty = built-in gold palm emblem
       /* Background photos (shown blurred). One is picked at random; if it fails to load the next is tried.
          Best: the hotel's own photo in the same folder, e.g. photos: ['lobby.jpg'] */
@@ -463,30 +469,45 @@
 
     defaultLanguage: 'en',   // 'en' | 'fr' | 'ar'
 
-    wifi: { ssid: 'GrandPlaza_Guest', password: 'Welcome2026', encryption: 'WPA', hidden: false },  // encryption: WPA | WEP | nopass
+    /* ⚠️ Replace with the hotel's real Wi-Fi name and password */
+    wifi: { ssid: 'Antaki_Guest', password: 'Welcome2026', encryption: 'WPA', hidden: false },  // encryption: WPA | WEP | nopass
 
-    reception: { phone: '+33140000000', whatsapp: '33600000000' },
+    reception: {
+      phone:    '+212693469827',   // "Call" button
+      whatsapp: '212693469827'     // WhatsApp (digits only)
+    },
 
-    ratingUrl:    'https://g.page/r/your-google-review-link/review',
-    mapUrl:       'https://www.google.com/maps/search/?api=1&query=Grand+Plaza+Hotel+Paris',
-    instagramUrl: 'https://instagram.com/yourhotel',
+    /* Room number: guests can type it in the app (saved on their phone), or you can put it in each
+       room's QR link: .../antaki/?room=205. It is added to every WhatsApp order and request. */
+    askRoomBeforeWhatsApp: true,   // ask for the room number before sending a WhatsApp message if it's missing
 
-    /* Room service: tapping a dish opens WhatsApp with a pre-filled order. menuUrl = optional full menu link. */
+    ratingUrl:    'https://g.page/r/your-google-review-link/review',   // ⚠️ replace with the hotel's Google review link
+    mapUrl:       'https://www.google.com/maps/search/?api=1&query=Hotel+Antaki+Rabat',
+    instagramUrl: '',   // e.g. 'https://instagram.com/hotelantaki' — empty hides the button
+
+    /* Room service: tapping a dish opens WhatsApp with a pre-filled order (room number included). */
     roomService: {
-      menuUrl: '',
+      menuUrl: '',   // optional link to a full PDF / online menu
       categories: [
         { name: { en: 'Breakfast', fr: 'Petit-déjeuner', ar: 'الفطور' }, items: [
-          { name: { en: 'Continental breakfast', fr: 'Petit-déjeuner continental', ar: 'فطور كونتيننتال' }, price: '€28' },
-          { name: { en: 'Eggs Benedict', fr: 'Œufs Bénédicte', ar: 'بيض بنديكت' }, price: '€19' }
+          { name: { en: 'Moroccan breakfast (msemen, baghrir, amlou)', fr: 'Petit-déjeuner marocain (msemen, baghrir, amlou)', ar: 'فطور مغربي (مسمن، بغرير، أملو)' }, price: '90 DH' },
+          { name: { en: 'Continental breakfast', fr: 'Petit-déjeuner continental', ar: 'فطور كونتيننتال' }, price: '110 DH' },
+          { name: { en: 'Berber omelette', fr: 'Omelette berbère', ar: 'أومليت أمازيغي' }, price: '60 DH' }
+        ]},
+        { name: { en: 'Moroccan specialities', fr: 'Spécialités marocaines', ar: 'أطباق مغربية' }, items: [
+          { name: { en: 'Chicken tagine with preserved lemon', fr: 'Tajine de poulet au citron confit', ar: 'طاجين دجاج بالحامض المرقد' }, price: '140 DH' },
+          { name: { en: 'Lamb tagine with prunes', fr: 'Tajine d’agneau aux pruneaux', ar: 'طاجين لحم بالبرقوق' }, price: '170 DH' },
+          { name: { en: 'Harira soup', fr: 'Soupe harira', ar: 'حريرة' }, price: '45 DH' },
+          { name: { en: 'Moroccan salad', fr: 'Salade marocaine', ar: 'سلطة مغربية' }, price: '50 DH' }
         ]},
         { name: { en: 'All day', fr: 'Toute la journée', ar: 'طوال اليوم' }, items: [
-          { name: { en: 'Club sandwich & fries', fr: 'Club sandwich & frites', ar: 'كلوب ساندويتش وبطاطس' }, price: '€24' },
-          { name: { en: 'Caesar salad', fr: 'Salade César', ar: 'سلطة سيزر' }, price: '€21' },
-          { name: { en: 'Beef burger', fr: 'Burger de bœuf', ar: 'برغر لحم' }, price: '€26' }
+          { name: { en: 'Club sandwich & fries', fr: 'Club sandwich & frites', ar: 'كلوب ساندويتش وبطاطس' }, price: '95 DH' },
+          { name: { en: 'Pasta bolognese', fr: 'Pâtes bolognaise', ar: 'معكرونة بولونيز' }, price: '90 DH' }
         ]},
         { name: { en: 'Drinks', fr: 'Boissons', ar: 'المشروبات' }, items: [
-          { name: { en: 'Fresh orange juice', fr: 'Jus d’orange pressé', ar: 'عصير برتقال طازج' }, price: '€9' },
-          { name: { en: 'Mint tea / Espresso', fr: 'Thé à la menthe / Espresso', ar: 'شاي بالنعناع / إسبريسو' }, price: '€6' }
+          { name: { en: 'Moroccan mint tea (pot)', fr: 'Thé à la menthe (théière)', ar: 'أتاي بالنعناع (براد)' }, price: '30 DH' },
+          { name: { en: 'Fresh orange juice', fr: 'Jus d’orange frais', ar: 'عصير برتقال طازج' }, price: '35 DH' },
+          { name: { en: 'Avocado smoothie', fr: 'Jus d’avocat', ar: 'عصير الأفوكا' }, price: '40 DH' }
         ]}
       ]
     },
@@ -495,20 +516,25 @@
     schedules: [
       { icon: 'coffee', chip: true, label: { en: 'Breakfast', fr: 'Petit-déj', ar: 'الفطور' }, value: '7:00 – 10:30' },
       { icon: 'pool',   label: { en: 'Pool', fr: 'Piscine', ar: 'المسبح' }, value: '9:00 – 19:00' },
-      { icon: 'spa',    label: { en: 'Spa & Wellness', fr: 'Spa & Bien-être', ar: 'السبا والعافية' }, value: '10:00 – 21:00' },
+      { icon: 'spa',    label: { en: 'Spa & Hammam', fr: 'Spa & Hammam', ar: 'السبا والحمام' }, value: '10:00 – 21:00' },
       { icon: 'dining', label: { en: 'Restaurant', fr: 'Restaurant', ar: 'المطعم' }, value: '12:30 – 23:00' },
       { icon: 'door',   chip: true, label: { en: 'Check-out', fr: 'Départ', ar: 'المغادرة' }, value: '12:00' }
     ],
 
+    /* Nearby places in Rabat (distance is optional — add it once you know the hotel's exact location, e.g. '1.2 km'). */
     attractions: [
-      { name: { en: 'Eiffel Tower', fr: 'Tour Eiffel', ar: 'برج إيفل' }, category: { en: 'Landmark', fr: 'Monument', ar: 'معلم' }, distance: '1.2 km',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Eiffel+Tower' },
-      { name: { en: 'Louvre Museum', fr: 'Musée du Louvre', ar: 'متحف اللوفر' }, category: { en: 'Museum', fr: 'Musée', ar: 'متحف' }, distance: '3.0 km',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Louvre+Museum' },
-      { name: { en: 'Café de Flore', fr: 'Café de Flore', ar: 'مقهى دو فلور' }, category: { en: 'Café', fr: 'Café', ar: 'مقهى' }, distance: '2.4 km',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cafe+de+Flore+Paris' },
-      { name: { en: 'Champs-Élysées', fr: 'Champs-Élysées', ar: 'الشانزليزيه' }, category: { en: 'Shopping', fr: 'Shopping', ar: 'تسوق' }, distance: '1.8 km',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Champs-Elysees' }
+      { name: { en: 'Kasbah of the Udayas', fr: 'Kasbah des Oudayas', ar: 'قصبة الأوداية' }, category: { en: 'Historic kasbah', fr: 'Kasbah historique', ar: 'قصبة تاريخية' }, distance: '',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kasbah+des+Oudayas+Rabat' },
+      { name: { en: 'Hassan Tower', fr: 'Tour Hassan', ar: 'صومعة حسان' }, category: { en: 'Landmark', fr: 'Monument', ar: 'معلم' }, distance: '',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tour+Hassan+Rabat' },
+      { name: { en: 'Mausoleum of Mohammed V', fr: 'Mausolée Mohammed V', ar: 'ضريح محمد الخامس' }, category: { en: 'Landmark', fr: 'Monument', ar: 'معلم' }, distance: '',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Mausolee+Mohammed+V+Rabat' },
+      { name: { en: 'Chellah', fr: 'Chellah', ar: 'شالة' }, category: { en: 'Ancient ruins & gardens', fr: 'Site antique & jardins', ar: 'موقع أثري وحدائق' }, distance: '',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chellah+Rabat' },
+      { name: { en: 'Rabat Medina', fr: 'Médina de Rabat', ar: 'المدينة القديمة' }, category: { en: 'Souks & shopping', fr: 'Souks & shopping', ar: 'أسواق وتسوق' }, distance: '',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Medina+Rabat' },
+      { name: { en: 'Bou Regreg Marina', fr: 'Marina Bouregreg', ar: 'مارينا أبي رقراق' }, category: { en: 'Restaurants & river walk', fr: 'Restaurants & promenade', ar: 'مطاعم وممشى' }, distance: '',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Marina+Bouregreg+Sale' }
     ],
 
     ikatnaUrl: ''   // optional link for the "Powered by Ikatna" badge
@@ -530,11 +556,12 @@
       hkCleaning: 'Room cleaning', hkTowels: 'Fresh towels', hkToiletries: 'Toiletries', hkPillows: 'Pillows & blanket', hkMaint: 'Report an issue',
       info: 'Hotel Guide', infoCap: 'Hours & places', schedules: 'Opening hours', nearby: 'Around you',
       rate: 'Rate us', map: 'Map', instagram: 'Instagram',
-      msgHello: 'Hello, I am a guest at {hotel}{room}. ',
+      msgHello: 'Hello, I am staying at {hotel}{room}. ',
       msgCleaning: 'Could you please clean my room? Thank you.', msgTowels: 'Could I please have fresh towels? Thank you.',
       msgToiletries: 'Could I please have extra toiletries? Thank you.', msgPillows: 'Could I please have extra pillows / a blanket? Thank you.',
       msgMaint: 'I would like to report a maintenance issue: ', msgOrder: 'I would like to order: ', msgOrderAny: 'I would like to place a room service order: ',
-      roomPart: ', room {room}', redirecting: 'Opening our feedback page…'
+      roomPart: ', room {room}', redirecting: 'Opening our feedback page…',
+      roomTitle: 'Your room', roomAsk: 'Enter your room number so our team knows where to come.', roomPh: 'e.g. 205', save: 'Save', skip: 'Send without room number', roomSet: 'Add your room', roomSaved: 'Room number saved'
     },
     fr: {
       dir: 'ltr', locale: 'fr-FR', menu: 'Menu', close: 'Fermer', room: 'Chambre',
@@ -548,11 +575,12 @@
       hkCleaning: 'Ménage', hkTowels: 'Serviettes', hkToiletries: 'Produits d’accueil', hkPillows: 'Oreillers & couverture', hkMaint: 'Signaler un problème',
       info: 'Guide', infoCap: 'Horaires & lieux', schedules: 'Horaires', nearby: 'Autour de vous',
       rate: 'Votre avis', map: 'Plan', instagram: 'Instagram',
-      msgHello: 'Bonjour, je suis client(e) au {hotel}{room}. ',
+      msgHello: 'Bonjour, je suis client(e) de l’hôtel {hotel}{room}. ',
       msgCleaning: 'Pourriez-vous faire le ménage de ma chambre ? Merci.', msgTowels: 'Pourrais-je avoir des serviettes propres ? Merci.',
       msgToiletries: 'Pourrais-je avoir des produits d’accueil supplémentaires ? Merci.', msgPillows: 'Pourrais-je avoir des oreillers / une couverture supplémentaires ? Merci.',
       msgMaint: 'Je souhaite signaler un problème technique : ', msgOrder: 'Je souhaite commander : ', msgOrderAny: 'Je souhaite passer une commande room service : ',
-      roomPart: ', chambre {room}', redirecting: 'Ouverture de notre page d’avis…'
+      roomPart: ', chambre {room}', redirecting: 'Ouverture de notre page d’avis…',
+      roomTitle: 'Votre chambre', roomAsk: 'Indiquez votre numéro de chambre pour que notre équipe sache où venir.', roomPh: 'ex. 205', save: 'Enregistrer', skip: 'Envoyer sans numéro', roomSet: 'Votre chambre', roomSaved: 'Numéro de chambre enregistré'
     },
     ar: {
       dir: 'rtl', locale: 'ar-u-nu-latn', menu: 'القائمة', close: 'إغلاق', room: 'الغرفة',
@@ -566,11 +594,12 @@
       hkCleaning: 'تنظيف الغرفة', hkTowels: 'مناشف نظيفة', hkToiletries: 'مستلزمات الحمام', hkPillows: 'وسائد وبطانية', hkMaint: 'الإبلاغ عن عطل',
       info: 'دليل الفندق', infoCap: 'المواعيد والأماكن', schedules: 'المواعيد', nearby: 'من حولك',
       rate: 'قيّمنا', map: 'الموقع', instagram: 'إنستغرام',
-      msgHello: 'مرحباً، أنا نزيل في {hotel}{room}. ',
+      msgHello: 'مرحباً، أنا نزيل في فندق {hotel}{room}. ',
       msgCleaning: 'أرجو تنظيف غرفتي. شكراً.', msgTowels: 'أرجو إرسال مناشف نظيفة. شكراً.',
       msgToiletries: 'أرجو إرسال مستلزمات استحمام إضافية. شكراً.', msgPillows: 'أرجو إرسال وسائد / بطانية إضافية. شكراً.',
       msgMaint: 'أود الإبلاغ عن عطل: ', msgOrder: 'أود طلب: ', msgOrderAny: 'أود تقديم طلب من خدمة الغرف: ',
-      roomPart: '، الغرفة {room}', redirecting: 'جارٍ فتح صفحة التقييم…'
+      roomPart: '، الغرفة {room}', redirecting: 'جارٍ فتح صفحة التقييم…',
+      roomTitle: 'غرفتك', roomAsk: 'أدخل رقم غرفتك ليعرف فريقنا أين يأتي إليك.', roomPh: 'مثال 205', save: 'حفظ', skip: 'إرسال بدون رقم الغرفة', roomSet: 'أضف رقم غرفتك', roomSaved: 'تم حفظ رقم الغرفة'
     }
   };
 
@@ -602,6 +631,8 @@
     pin: (s) => svg('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>', s, 2),
     instagram: (s) => svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/>', s, 2),
     plus: (s) => svg('<path d="M12 5v14M5 12h14"/>', s, 2.4),
+    pencil: (s) => svg('<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>', s, 2.2),
+    key: (s) => svg('<circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16.5 6.5l2.5 2.5M14 9l2 2"/>', s, 2),
     doc: (s) => svg('<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12.5h6M9.5 16h6"/>', s),
     lock: (s) => svg('<rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>', s, 2),
     clock: (s) => svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', s, 2),
@@ -674,15 +705,20 @@
   };
 
   const params = new URLSearchParams(location.search);
-  const ROOM = (params.get('room') || '').replace(/[^\w\- ]/g, '').slice(0, 10);
+  const cleanRoom = (v) => String(v || '').replace(/[^\w\- ]/g, '').trim().slice(0, 10);
   const STORE_KEY = 'ikatna-lang-' + location.pathname;
+  const ROOM_KEY = 'ikatna-room-' + location.pathname;
+  let room = cleanRoom(params.get('room')) || cleanRoom(store.get(ROOM_KEY));   // URL wins, else what the guest typed
+  if (params.get('room')) store.set(ROOM_KEY, room);
+  let pendingWa = null;   // WhatsApp message waiting for the room number
   let lang = [params.get('lang'), store.get(STORE_KEY), CONFIG.defaultLanguage, 'en'].find(l => l && I18N[l]);
   let currentSheet = null;
 
   const T = (k) => I18N[lang][k] ?? I18N.en[k] ?? k;
   const L = (o) => (o && typeof o === 'object') ? (o[lang] ?? o.en ?? '') : (o ?? '');
   const plainName = () => L(CONFIG.hotel.name).replace(/\*/g, '');
-  const hello = () => T('msgHello').replace('{hotel}', plainName()).replace('{room}', ROOM ? T('roomPart').replace('{room}', ROOM) : '');
+  const hello = () => T('msgHello').replace('{hotel}', plainName()).replace('{room}', room ? T('roomPart').replace('{room}', room) : '');
+  const waAttrs = (text) => `href="${esc(waLink(text))}" data-wa="${esc(text)}" target="_blank" rel="noopener noreferrer"`;
   const waLink = (text) => `https://wa.me/${CONFIG.reception.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(hello() + text)}`;
   const telLink = () => `tel:${CONFIG.reception.phone.replace(/[^\d+]/g, '')}`;
   const isArabic = (v) => /[؀-ۿ]/.test(v);
@@ -739,6 +775,16 @@
     $('#chips').innerHTML = chips.join('');
   }
 
+  /* ---- Room number ---- */
+  function renderRoomChip() {
+    $('#roomChip').innerHTML = room
+      ? `${esc(T('room'))} <span class="num">${esc(room)}</span>${ICONS.pencil(12)}`
+      : `${ICONS.plus(13)}${esc(T('roomSet'))}`;
+  }
+  function refreshWaLinks() {   // keep plain hrefs in sync (fallback if JS click handling is skipped)
+    $$('[data-wa]').forEach(a => a.href = waLink(a.dataset.wa));
+  }
+
   /* ---- Language ---- */
   function movePill() {
     const active = $(`.seg button[data-lang="${lang}"]`);
@@ -759,15 +805,16 @@
     $('#hotelName').innerHTML = esc(L(CONFIG.hotel.name)).replace(/\*(.+?)\*/g, '<em>$1</em>');
     $('#hotelTagline').textContent = L(CONFIG.hotel.tagline);
     document.title = `${plainName()} · Concierge`;
-    if (ROOM) { const rc = $('#roomChip'); rc.hidden = false; rc.innerHTML = `${esc(T('room'))} <span class="num">${esc(ROOM)}</span>`; }
+    renderRoomChip();
 
     const h = new Date().getHours();
     $('#greeting').textContent = T(h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening');
     renderChips();
 
     $('[data-stop="call"]').href = telLink();
-    $('[data-stop="wa"]').href = waLink('');
-    $('[data-stop="hkQuick"]').href = waLink(T('msgCleaning'));
+    $('[data-stop="wa"]').dataset.wa = '';
+    $('[data-stop="hkQuick"]').dataset.wa = T('msgCleaning');
+    refreshWaLinks();
 
     const dock = [];
     if (CONFIG.mapUrl) dock.push(`<a href="${esc(CONFIG.mapUrl)}" target="_blank" rel="noopener noreferrer"><span class="dico" style="background:var(--g-wifi)">${ICONS.pin(17)}</span>${esc(T('map'))}</a>`);
@@ -788,18 +835,19 @@
     document.body.classList.add('sheet-open');
     document.body.style.overflow = 'hidden';
     $('#sheet').setAttribute('aria-hidden', 'false');
-    setTimeout(() => $('#sheetClose').focus({ preventScroll: true }), 60);
+    setTimeout(() => ($('#roomInput') || $('#sheetClose')).focus({ preventScroll: true }), type === 'room' ? 380 : 60);
   }
   function closeSheet() {
     document.body.classList.remove('sheet-open');
     document.body.style.overflow = '';
     $('#sheet').setAttribute('aria-hidden', 'true');
     currentSheet = null;
+    pendingWa = null;
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
 
-  const row = ({ icon, tint, title, sub, href }) => `
-    <a class="row" href="${esc(href)}" target="_blank" rel="noopener noreferrer">
+  const row = ({ icon, tint, title, sub, href, wa }) => `
+    <a class="row" ${wa != null ? waAttrs(wa) : `href="${esc(href)}" target="_blank" rel="noopener noreferrer"`}>
       <span class="ico" style="--tint:${tint}">${ICONS[icon](19)}</span>
       <span class="min-w-0 flex-1">
         <span class="block text-[15px] font-semibold">${esc(title)}</span>
@@ -810,7 +858,8 @@
 
   const HEAD = {
     wifi: ['wifi', 'var(--g-wifi)', 'wifi'], roomService: ['cloche', 'var(--g-rs)', 'rs'], reception: ['bell', 'var(--g-rec)', 'rec'],
-    housekeeping: ['sparkle', 'var(--g-hk)', 'hk'], info: ['compass', 'var(--g-info)', 'info'], menu: ['menu', 'var(--g-gold)', 'menu']
+    housekeeping: ['sparkle', 'var(--g-hk)', 'hk'], info: ['compass', 'var(--g-info)', 'info'], menu: ['menu', 'var(--g-gold)', 'menu'],
+    room: ['key', 'var(--g-gold)', 'roomTitle']
   };
 
   function renderSheet(type) {
@@ -846,14 +895,14 @@
           <p class="label-sm mb-2.5 ${ci ? 'mt-6' : ''}">${esc(L(cat.name))}</p>
           <div class="list">
             ${cat.items.map(it => `
-              <a class="list-item" href="${esc(waLink(T('msgOrder') + L(it.name)))}" target="_blank" rel="noopener noreferrer">
+              <a class="list-item" ${waAttrs(T('msgOrder') + L(it.name))}>
                 <span class="flex-1 text-[14.5px] font-medium">${esc(L(it.name))}</span>
                 <span class="num text-[14px] font-bold" style="color:var(--gold-light)">${esc(it.price || '')}</span>
                 <span class="act act-gold !h-8 !w-8">${ICONS.plus(14)}</span>
               </a>`).join('')}
           </div>`).join('')}
         <div class="mt-6 space-y-3">
-          <a class="btn-gold" href="${esc(waLink(T('msgOrderAny')))}" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp(19)}<span>${esc(T('orderWa'))}</span></a>
+          <a class="btn-gold" ${waAttrs(T('msgOrderAny'))}>${ICONS.whatsapp(19)}<span>${esc(T('orderWa'))}</span></a>
           ${rs.menuUrl ? `<a class="btn-ghost" href="${esc(rs.menuUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.doc(18)}<span>${esc(T('fullMenu'))}</span></a>` : ''}
         </div>`;
     }
@@ -883,12 +932,12 @@
           ${[['sparkle', 'hkCleaning', 'msgCleaning', 'var(--g-hk)'], ['towel', 'hkTowels', 'msgTowels', 'var(--g-wifi)'],
              ['soap', 'hkToiletries', 'msgToiletries', 'var(--g-rec)'], ['pillow', 'hkPillows', 'msgPillows', 'var(--g-info)']]
             .map(([ic, t, m, g]) => `
-            <a class="card-sm flex flex-col gap-3 p-4" href="${esc(waLink(T(m)))}" target="_blank" rel="noopener noreferrer">
+            <a class="card-sm flex flex-col gap-3 p-4" ${waAttrs(T(m))}>
               <span class="ico" style="--tint:${g}">${ICONS[ic](20)}</span>
               <span class="text-[14px] font-semibold">${esc(T(t))}</span>
             </a>`).join('')}
         </div>
-        <div class="mt-3">${row({ icon: 'wrench', tint: 'var(--g-rate)', title: T('hkMaint'), href: waLink(T('msgMaint')) })}</div>`;
+        <div class="mt-3">${row({ icon: 'wrench', tint: 'var(--g-rate)', title: T('hkMaint'), wa: T('msgMaint') })}</div>`;
     }
 
     if (type === 'reception') {
@@ -897,13 +946,38 @@
         <div class="grid grid-cols-2 gap-2.5">
           <a class="card-sm flex flex-col items-center gap-2 py-5" style="background:var(--g-gold);color:#241A02;border:0" href="${esc(telLink())}">
             ${ICONS.phone(26)}<span class="text-[14px] font-bold">${esc(T('callFull'))}</span></a>
-          <a class="card-sm flex flex-col items-center gap-2 py-5 text-white" style="background:linear-gradient(140deg,#4BE08E,var(--whatsapp) 60%,#138A4C);border:0" href="${esc(waLink(''))}" target="_blank" rel="noopener noreferrer">
+          <a class="card-sm flex flex-col items-center gap-2 py-5 text-white" style="background:linear-gradient(140deg,#4BE08E,var(--whatsapp) 60%,#138A4C);border:0" ${waAttrs('')}>
             ${ICONS.whatsapp(28)}<span class="text-[14px] font-bold">${esc(T('waFull'))}</span></a>
         </div>
         <div class="mt-3 space-y-2.5">
-          ${row({ icon: 'sparkle', tint: 'var(--g-hk)', title: T('hkCleaning'), href: waLink(T('msgCleaning')) })}
-          ${row({ icon: 'wrench', tint: 'var(--g-rate)', title: T('hkMaint'), href: waLink(T('msgMaint')) })}
+          ${row({ icon: 'sparkle', tint: 'var(--g-hk)', title: T('hkCleaning'), wa: T('msgCleaning') })}
+          ${row({ icon: 'wrench', tint: 'var(--g-rate)', title: T('hkMaint'), wa: T('msgMaint') })}
         </div>`;
+    }
+
+    if (type === 'room') {
+      body.innerHTML = `
+        <p class="-mt-1 mb-5 text-sm" style="color:var(--muted)">${esc(T('roomAsk'))}</p>
+        <form id="roomForm" class="space-y-3" autocomplete="off">
+          <input id="roomInput" class="room-input" type="text" inputmode="numeric" maxlength="10" enterkeyhint="done"
+                 value="${esc(room)}" placeholder="${esc(T('roomPh'))}" aria-label="${esc(T('roomTitle'))}">
+          <button type="submit" class="btn-gold">${ICONS.check(18)}<span>${esc(T('save'))}</span></button>
+          ${pendingWa != null ? `<button type="button" id="roomSkip" class="btn-ghost">${esc(T('skip'))}</button>` : ''}
+        </form>`;
+      $('#roomForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = cleanRoom($('#roomInput').value);
+        if (!v) { $('#roomInput').focus(); return; }
+        room = v; store.set(ROOM_KEY, room);
+        renderRoomChip(); refreshWaLinks();
+        const msg = pendingWa; pendingWa = null;
+        closeSheet(); toast(T('roomSaved'));
+        if (msg != null) window.open(waLink(msg), '_blank', 'noopener');
+      });
+      $('#roomSkip')?.addEventListener('click', () => {
+        const msg = pendingWa; pendingWa = null; closeSheet();
+        window.open(waLink(msg), '_blank', 'noopener');
+      });
     }
 
     if (type === 'menu') {
@@ -996,6 +1070,16 @@
     });
   });
   $('#menuBtn').addEventListener('click', () => openSheet('menu'));
+  $('#roomChip').addEventListener('click', () => openSheet('room'));
+  // Every WhatsApp link: build the message at tap time (with the latest room number);
+  // if the room number is missing, ask for it first.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-wa]');
+    if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!room && CONFIG.askRoomBeforeWhatsApp) { pendingWa = a.dataset.wa; openSheet('room'); return; }
+    window.open(waLink(a.dataset.wa), '_blank', 'noopener');
+  }, true);
   $$('.seg button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   $('#sheetClose').addEventListener('click', closeSheet);
   $('#backdrop').addEventListener('click', closeSheet);
