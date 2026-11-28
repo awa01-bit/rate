@@ -27,12 +27,12 @@
 
   /* ---------- Blurred gas-station background ---------- */
   .bg-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
-  .bg-scene svg,.bg-scene .bg-photo{position:absolute;inset:-6%;width:112%;height:112%;filter:blur(5px) saturate(1.25);transform:scale(1.04);animation:drift 26s ease-in-out infinite alternate;}
+  .bg-scene svg,.bg-scene .bg-photo{position:absolute;inset:-6%;width:112%;height:112%;filter:blur(5px) saturate(1.3) brightness(1.35);transform:scale(1.04);animation:drift 26s ease-in-out infinite alternate;}
   .bg-scene .bg-photo{background-size:cover;background-position:center;}
   .bg-scene::after{content:"";position:absolute;inset:0;
     background:
-      radial-gradient(120% 60% at 50% 18%, rgba(11,17,32,0) 0%, rgba(11,17,32,.45) 60%, rgba(11,17,32,.9) 100%),
-      linear-gradient(180deg, rgba(11,17,32,.25) 0%, rgba(11,17,32,.45) 40%, rgba(11,17,32,.85) 75%, #0B1120 100%);}
+      radial-gradient(130% 65% at 50% 22%, rgba(11,17,32,0) 0%, rgba(11,17,32,.25) 60%, rgba(11,17,32,.75) 100%),
+      linear-gradient(180deg, rgba(11,17,32,.10) 0%, rgba(11,17,32,.25) 40%, rgba(11,17,32,.70) 78%, #0B1120 100%);}
   .bg-scene .glow{position:absolute;border-radius:9999px;filter:blur(60px);opacity:.35;animation:pulse 7s ease-in-out infinite;}
   @keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.10) translate3d(-1.5%,-1%,0)}}
   @keyframes pulse{0%,100%{opacity:.25}50%{opacity:.45}}
@@ -46,7 +46,7 @@
   .accent-soft{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);}
 
   /* Language pills */
-  .lang-pill{padding:.38rem .7rem;font-size:.75rem;font-weight:700;letter-spacing:.04em;border-radius:9999px;color:var(--muted);transition:all .2s;}
+  .lang-pill{padding:.38rem .55rem;font-size:.75rem;font-weight:700;letter-spacing:.04em;border-radius:9999px;color:var(--muted);transition:all .2s;}
   .lang-pill[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 4px 18px -4px color-mix(in srgb,var(--accent) 70%,transparent);}
 
   /* Action cards */
@@ -242,6 +242,7 @@
       <button class="lang-pill" data-lang="ar" aria-pressed="false">AR</button>
       <button class="lang-pill" data-lang="fr" aria-pressed="false">FR</button>
       <button class="lang-pill" data-lang="en" aria-pressed="false">EN</button>
+      <button class="lang-pill" data-lang="es" aria-pressed="false">ES</button>
     </nav>
   </header>
 
@@ -319,8 +320,8 @@
    ===================================================================== */
 const CONFIG = {
   // --- Branding ---------------------------------------------------------
-  stationName: { ar: "محطة الأطلس", fr: "Station Atlas", en: "Atlas Station" },
-  subtitle:    { ar: "وقود · غسيل · قهوة", fr: "Carburant · Lavage · Café", en: "Fuel · Wash · Coffee" },
+  stationName: { ar: "محطة الأطلس", fr: "Station Atlas", en: "Atlas Station", es: "Estación Atlas" },
+  subtitle:    { ar: "وقود · غسيل · قهوة", fr: "Carburant · Lavage · Café", en: "Fuel · Wash · Coffee", es: "Combustible · Lavado · Café" },
   logo: {
     emoji: "⛽",          // shown when imageUrl is empty
     imageUrl: ""          // e.g. "./logo.png" (relative paths work in /station-demo/)
@@ -332,18 +333,19 @@ const CONFIG = {
   backgroundImage: "",    // e.g. "./station.jpg"
 
   // --- Language ---------------------------------------------------------
-  defaultLanguage: "fr",  // "ar" | "fr" | "en"  (visitor's choice is remembered)
+  defaultLanguage: "fr",  // "ar" | "fr" | "en" | "es"  (visitor's choice is remembered)
 
   // --- Cashier perk -----------------------------------------------------
   // Discount perk: shown as "-10%" badge + text below.
   // Placeholders in perk text: {pct} {min} {cur}
   discountPercent: 10,     // e.g. 10 → "-10%"
   minPurchase: 20,         // minimum basket to unlock the discount
-  currency: { ar: "درهم", fr: "DH", en: "DH" },
+  currency: { ar: "درهم", fr: "DH", en: "DH", es: "DH" },
   perk: {
     ar: "خصم {pct}% على مجموع المشتريات (من {min} {cur})",
     fr: "-{pct}% sur le total de vos achats (dès {min} {cur})",
-    en: "-{pct}% off your total purchase (from {min} {cur})"
+    en: "-{pct}% off your total purchase (from {min} {cur})",
+    es: "-{pct}% en el total de tu compra (desde {min} {cur})"
   },
   perkMinStars: 4,               // stars needed to unlock the voucher
   voucherValidityMinutes: 30,    // voucher countdown shown on screen
@@ -356,7 +358,8 @@ const CONFIG = {
   address: {
     ar: "طريق الرباط، الكلم 12، الدار البيضاء",
     fr: "Route de Rabat, Km 12, Casablanca",
-    en: "Rabat Road, Km 12, Casablanca"
+    en: "Rabat Road, Km 12, Casablanca",
+    es: "Carretera de Rabat, Km 12, Casablanca"
   },
 
   // --- WhatsApp templates -----------------------------------------------
@@ -364,34 +367,36 @@ const CONFIG = {
   shareMessage: {
     ar: "⛽ جرّب {station}! خدمة ممتازة ووقود نظيف.\n🎁 قيّمها بـ 5 نجوم واحصل على {perk} عند الصندوق.\n📍 الموقع: {maps}",
     fr: "⛽ Essaie {station} ! Service top et carburant de qualité.\n🎁 Laisse 5 étoiles et reçois {perk} à la caisse.\n📍 Itinéraire : {maps}",
-    en: "⛽ Try {station}! Great service and quality fuel.\n🎁 Leave a 5-star review and get {perk} at the cashier.\n📍 Directions: {maps}"
+    en: "⛽ Try {station}! Great service and quality fuel.\n🎁 Leave a 5-star review and get {perk} at the cashier.\n📍 Directions: {maps}",
+    es: "⛽ ¡Prueba {station}! Gran servicio y combustible de calidad.\n🎁 Deja una reseña de 5 estrellas y obtén {perk} en caja.\n📍 Cómo llegar: {maps}"
   },
   feedbackMessage: {
     ar: "مرحباً، أنا زبون في {station}. تقييمي: {stars}/5.\nملاحظتي: {comment}",
     fr: "Bonjour, je suis client chez {station}. Ma note : {stars}/5.\nMon retour : {comment}",
-    en: "Hello, I'm a customer at {station}. My rating: {stars}/5.\nMy feedback: {comment}"
+    en: "Hello, I'm a customer at {station}. My rating: {stars}/5.\nMy feedback: {comment}",
+    es: "Hola, soy cliente de {station}. Mi valoración: {stars}/5.\nMi comentario: {comment}"
   },
 
   // --- Services & hours -------------------------------------------------
   fuels: [
-    { name: { ar: "بنزين ممتاز", fr: "Super sans plomb", en: "Unleaded Premium" }, color: "#22C55E" },
-    { name: { ar: "ديزل", fr: "Gasoil", en: "Diesel" },                              color: "#F59E0B" },
-    { name: { ar: "ديزل ممتاز", fr: "Gasoil Premium", en: "Premium Diesel" },       color: "#38BDF8" }
+    { name: { ar: "بنزين ممتاز", fr: "Super sans plomb", en: "Unleaded Premium", es: "Sin plomo Premium" }, color: "#22C55E" },
+    { name: { ar: "ديزل", fr: "Gasoil", en: "Diesel", es: "Diésel" },                              color: "#F59E0B" },
+    { name: { ar: "ديزل ممتاز", fr: "Gasoil Premium", en: "Premium Diesel", es: "Diésel Premium" },       color: "#38BDF8" }
   ],
   services: [
-    { icon: "🚿", name: { ar: "غسيل السيارات", fr: "Lavage auto", en: "Car wash" },           available: true },
-    { icon: "🛢️", name: { ar: "تغيير الزيت", fr: "Vidange", en: "Oil change" },               available: true },
-    { icon: "🛞", name: { ar: "هواء الإطارات", fr: "Gonflage pneus", en: "Tyre air" },        available: true },
-    { icon: "☕", name: { ar: "مقهى", fr: "Café", en: "Coffee" },                             available: true },
-    { icon: "🛒", name: { ar: "متجر", fr: "Boutique", en: "Shop" },                          available: true },
-    { icon: "🚻", name: { ar: "مراحيض", fr: "Toilettes", en: "Restrooms" },                  available: true },
-    { icon: "💳", name: { ar: "الدفع بالبطاقة", fr: "Paiement carte", en: "Card payment" },  available: true },
-    { icon: "🔌", name: { ar: "شحن كهربائي", fr: "Recharge EV", en: "EV charging" },         available: false }
+    { icon: "🚿", name: { ar: "غسيل السيارات", fr: "Lavage auto", en: "Car wash", es: "Lavado de coches" },           available: true },
+    { icon: "🛢️", name: { ar: "تغيير الزيت", fr: "Vidange", en: "Oil change", es: "Cambio de aceite" },               available: true },
+    { icon: "🛞", name: { ar: "هواء الإطارات", fr: "Gonflage pneus", en: "Tyre air", es: "Aire de neumáticos" },        available: true },
+    { icon: "☕", name: { ar: "مقهى", fr: "Café", en: "Coffee", es: "Café" },                             available: true },
+    { icon: "🛒", name: { ar: "متجر", fr: "Boutique", en: "Shop", es: "Tienda" },                          available: true },
+    { icon: "🚻", name: { ar: "مراحيض", fr: "Toilettes", en: "Restrooms", es: "Aseos" },                  available: true },
+    { icon: "💳", name: { ar: "الدفع بالبطاقة", fr: "Paiement carte", en: "Card payment", es: "Pago con tarjeta" },  available: true },
+    { icon: "🔌", name: { ar: "شحن كهربائي", fr: "Recharge EV", en: "EV charging", es: "Carga eléctrica" },         available: false }
   ],
   hours: [
-    { label: { ar: "المحطة والوقود", fr: "Station & carburant", en: "Station & fuel" }, value: { ar: "24/24 · 7/7", fr: "24h/24 · 7j/7", en: "24/7" } },
-    { label: { ar: "المتجر والمقهى", fr: "Boutique & café", en: "Shop & coffee" },     value: { ar: "06:00 – 00:00", fr: "06:00 – 00:00", en: "06:00 – 00:00" } },
-    { label: { ar: "الغسيل وتغيير الزيت", fr: "Lavage & vidange", en: "Wash & oil" },  value: { ar: "08:00 – 20:00", fr: "08:00 – 20:00", en: "08:00 – 20:00" } }
+    { label: { ar: "المحطة والوقود", fr: "Station & carburant", en: "Station & fuel", es: "Estación y combustible" }, value: { ar: "24/24 · 7/7", fr: "24h/24 · 7j/7", en: "24/7", es: "24 h · 7 días" } },
+    { label: { ar: "المتجر والمقهى", fr: "Boutique & café", en: "Shop & coffee", es: "Tienda y café" },     value: { ar: "06:00 – 00:00", fr: "06:00 – 00:00", en: "06:00 – 00:00", es: "06:00 – 00:00" } },
+    { label: { ar: "الغسيل وتغيير الزيت", fr: "Lavage & vidange", en: "Wash & oil", es: "Lavado y aceite" },  value: { ar: "08:00 – 20:00", fr: "08:00 – 20:00", en: "08:00 – 20:00", es: "08:00 – 20:00" } }
   ]
 };
 
@@ -459,6 +464,36 @@ const I18N = {
     btn_maps: "Ouvrir dans Google Maps", btn_call: "Appeler la station", btn_wa: "WhatsApp du gérant",
     min: "min", close: "Fermer"
   },
+  es: {
+    open_badge: "Abierto · Servicio rápido",
+    hero_title: "Llena el tanque. Valóranos. <span class='accent-text'>Ahorra al instante.</span>",
+    hero_text: "Solo 30 segundos. Tu reseña ayuda a otros conductores a encontrarnos — y te lo agradecemos al momento.",
+    perk_title: "Descuento inmediato en caja",
+    perk_steps: ["Valóranos 5★", "Muestra el cupón", "Obtén tu descuento"],
+    card_rate: "Valorar y Ganar", card_rate_sub: "Tu reseña, tu descuento",
+    card_invite: "Invitar a un amigo", card_invite_sub: "Compartir por WhatsApp",
+    card_services: "Servicios y Horario", card_services_sub: "Combustible, lavado, café",
+    card_contact: "Mapa y Contacto", card_contact_sub: "Cómo llegar y llamar",
+    footer_thanks: "Gracias por elegirnos. ¡Buen viaje!",
+    rate_title: "¿Qué tal tu visita?", rate_sub: "Toca una estrella — sé sincero, lo leemos todo.",
+    rate_labels: ["", "Muy mal", "No muy bien", "Correcto", "Bien", "¡Excelente!"],
+    happy_title: "¡Gracias! 🎉", happy_sub: "Último paso: compártelo en Google.",
+    btn_google: "Escribir mi reseña en Google", google_hint: "Se abre Google Maps — escribe unas palabras y vuelve aquí.",
+    voucher_label: "Muestra esta pantalla en caja", voucher_valid: "Válido", voucher_code: "Código",
+    voucher_note: "Un descuento por visita · Pantalla en vivo — sin capturas",
+    sad_title: "Lo sentimos 😔", sad_sub: "Escribe directamente al encargado — lo solucionamos rápido.",
+    fb_placeholder: "¿Qué salió mal? (surtidor, servicio, limpieza…)",
+    btn_wa_manager: "Enviar al encargado por WhatsApp", btn_call_manager: "Llamar a la estación",
+    sad_private: "Tu mensaje llega en privado a la dirección, no es público.",
+    change_rating: "Cambiar valoración",
+    invite_title: "Invitar a un amigo", invite_sub: "Comparte con amigos y grupos de WhatsApp.",
+    preview: "Vista previa del mensaje", btn_wa_share: "Compartir en WhatsApp", btn_copy: "Copiar mensaje", btn_more: "Más apps…", copied: "Copiado ✓",
+    services_title: "Servicios y horario", services_sub: "Todo lo que ofrece nuestra estación.",
+    fuels: "Combustibles", services: "Servicios", hours: "Horario de apertura", unavailable: "Pronto",
+    contact_title: "Mapa y contacto", contact_sub: "Contáctanos con un toque.",
+    btn_maps: "Abrir en Google Maps", btn_call: "Llamar", btn_wa: "WhatsApp del encargado",
+    min: "min", close: "Cerrar"
+  },
   ar: {
     open_badge: "مفتوح الآن · خدمة سريعة",
     hero_title: "املأ خزانك. قيّمنا. <span class='accent-text'>ووفّر فوراً.</span>",
@@ -518,7 +553,7 @@ function icon(name, size = 22, extra = "") {
 /* =====================================================================
    STATE & HELPERS
    ===================================================================== */
-const SUPPORTED = ["ar", "fr", "en"];
+const SUPPORTED = ["ar", "fr", "en", "es"];
 const state = { lang: CONFIG.defaultLanguage, rating: 0, comment: "", modal: null, timer: null };
 const $ = (s, r = document) => r.querySelector(s);
 const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) ?? I18N.en[k] ?? k;
