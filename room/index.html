@@ -32,7 +32,6 @@
       --base: #0D1828;  --base-rgb: 13, 24, 40;
       --ink: #F5F6FB;   --muted: #BDBCCD;
       --whatsapp: #25B468;
-
       --stroke: rgba(255, 255, 255, .16);
       --radius: 26px;
 
@@ -48,8 +47,8 @@
 
     * { -webkit-tap-highlight-color: transparent; }
     html { background: var(--base); color: var(--ink); }
-    body { background: transparent; }
     body {
+      background: transparent;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased; min-height: 100dvh; overflow-x: hidden;
     }
@@ -68,7 +67,7 @@
     }
     .bg img.loaded { opacity: 1; animation: kenburns 30s ease-in-out infinite alternate; }
     @keyframes kenburns { to { transform: scale(1.15) translate(-12px, -8px); } }
-    .bg::after { /* tint for readability */
+    .bg::after {
       content: ""; position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(var(--base-rgb), .42) 0%, rgba(var(--base-rgb), .55) 35%, rgba(var(--base-rgb), .82) 100%);
     }
@@ -88,7 +87,7 @@
       border: 1px solid var(--stroke);
       box-shadow: 0 18px 40px -22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18);
     }
-    .grad-border::before { /* gradient hairline border */
+    .grad-border::before {
       content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none;
       background: linear-gradient(165deg, var(--gold-light), rgba(255,255,255,.08) 40%, rgba(var(--lav-rgb), .6) 100%);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -101,64 +100,58 @@
     .round-btn:active { transform: scale(.92); }
     .seg { position: relative; display: flex; padding: 4px; border-radius: 16px; }
     .seg button {
-      position: relative; z-index: 1; width: 42px; height: 34px; border-radius: 12px;
+      position: relative; z-index: 1; width: 40px; height: 34px; border-radius: 12px;
       font: 700 11.5px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .06em; color: var(--muted); transition: color .3s;
     }
     .seg button[data-lang="ar"] { font: 700 15px/1 'IBM Plex Sans Arabic', sans-serif; }
     .seg button[aria-pressed="true"] { color: #241A02; }
     .seg .pill {
-      position: absolute; z-index: 0; top: 4px; left: 0; width: 42px; height: 34px; border-radius: 12px;
+      position: absolute; z-index: 0; top: 4px; left: 0; width: 40px; height: 34px; border-radius: 12px;
       background: var(--g-gold); box-shadow: 0 6px 16px -6px rgba(var(--gold-rgb), .8);
       transition: transform .45s cubic-bezier(.3,1.4,.5,1);
     }
 
     /* ============ Hero: hotel name inside an arch ============ */
-    .arch {
-      position: relative; margin-inline: auto; width: 236px; padding: 24px 18px 30px;
-      border-radius: 140px 140px 30px 30px; text-align: center;
-    }
-    .arch .orb {
-      position: absolute; left: 50%; top: 14px; width: 120px; height: 120px; transform: translateX(-50%);
-      border-radius: 50%; background: radial-gradient(circle, rgba(var(--gold-rgb), .35), transparent 70%); filter: blur(6px); pointer-events: none;
-    }
+    .arch { position: relative; margin-inline: auto; width: 236px; padding: 24px 18px 26px; border-radius: 140px 140px 30px 30px; text-align: center; }
+    .arch .orb { position: absolute; left: 50%; top: 14px; width: 120px; height: 120px; transform: translateX(-50%);
+      border-radius: 50%; background: radial-gradient(circle, rgba(var(--gold-rgb), .35), transparent 70%); filter: blur(6px); pointer-events: none; }
     .hotel-name {
-      font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 31px; line-height: 1.02; letter-spacing: -.01em;
+      font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.02; letter-spacing: -.01em;
       background: linear-gradient(180deg, #FFFFFF 0%, #F7E7BC 55%, var(--gold-light) 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .hotel-name em { font-style: italic; font-weight: 400; }
-    html[lang="ar"] .hotel-name { font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif; font-size: 30px; line-height: 1.25; }
-    .tagline {
-      display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px;
-      font: 600 10px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .32em; color: var(--lav); text-transform: uppercase;
-    }
+    html[lang="ar"] .hotel-name { font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif; font-size: 32px; line-height: 1.25; }
+    .tagline { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px;
+      font: 600 10px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .32em; color: var(--lav); text-transform: uppercase; }
     .tagline::before, .tagline::after { content: ""; width: 18px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
     .tagline::after { transform: scaleX(-1); }
     html[lang="ar"] .tagline { letter-spacing: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 12px; }
-    .room-chip {
-      position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%);
-      display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; border-radius: 999px;
-      background: var(--g-gold); color: #241A02; font-weight: 800; font-size: 11.5px; letter-spacing: .08em; white-space: nowrap;
-      box-shadow: 0 10px 24px -8px rgba(var(--gold-rgb), .9);
-    }
-    html[lang="ar"] .room-chip { letter-spacing: 0; }
-    .room-chip { cursor: pointer; transition: transform .15s; }
-    .room-chip:active { transform: translateX(-50%) scale(.94); }
-    .room-chip svg { opacity: .75; }
-    .room-input { width: 100%; height: 72px; border-radius: 22px; text-align: center; font: 800 32px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .08em;
-      color: var(--ink); background: rgba(255,255,255,.08); border: 1.5px solid var(--stroke); outline: none; direction: ltr; transition: border-color .2s, box-shadow .2s; }
-    .room-input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(var(--gold-rgb), .2); }
-    .room-input::placeholder { color: rgba(255,255,255,.3); font-weight: 600; font-size: 22px; letter-spacing: 0; }
 
     /* Glanceable chips (clock · breakfast · check-out) */
     .chips { display: flex; justify-content: safe center; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 2px 16px; }
     .chips::-webkit-scrollbar { display: none; }
-    .chip { flex: none; }
-    @media (max-width: 370px) { .chip small { display: none; } }
-    .chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+    .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
     .chip svg { color: var(--gold-light); }
     .chip small { font-weight: 500; color: var(--muted); font-size: 11px; }
+    @media (max-width: 370px) { .chip small { display: none; } }
     .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+
+    /* ============ Room bar (black / grey) ============ */
+    .room-bar {
+      display: flex; align-items: center; gap: 12px; width: 100%; height: 54px; padding: 0 8px; border-radius: 20px;
+      background: linear-gradient(180deg, rgba(14,16,20,.82), rgba(26,28,34,.78));
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,.08); color: #C9CBD2; text-align: start;
+      box-shadow: 0 14px 30px -18px rgba(0,0,0,.8); transition: transform .15s;
+    }
+    .room-bar:active { transform: scale(.98); }
+    .room-bar .rb-ico { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; background: #2B2E36; color: #D8DAE0; flex: none; }
+    .room-bar .rb-label { font-size: 11px; font-weight: 600; color: #9A9DA6; letter-spacing: .04em; }
+    .room-bar .rb-num { font-size: 18px; font-weight: 800; color: #F2F3F5; letter-spacing: .06em; text-align: start; }
+    .room-bar .rb-empty { font-size: 14px; font-weight: 600; color: #C9CBD2; }
+    .room-bar .rb-edit { margin-inline-start: auto; height: 36px; padding: 0 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px;
+      background: #2B2E36; color: #D8DAE0; font-size: 12px; font-weight: 700; flex: none; }
 
     /* ============ Bento grid ============ */
     .bento { display: grid; gap: 11px; grid-template-columns: 1fr 1fr; grid-template-areas: "wifi wifi" "rs rec" "rs hk" "info rate"; }
@@ -169,19 +162,15 @@
       transition: transform .3s cubic-bezier(.2,.8,.2,1);
       animation: rise .7s cubic-bezier(.2,.8,.2,1) both;
     }
-    .tile::after { /* colored glow from the icon */
-      content: ""; position: absolute; z-index: -1; width: 140px; height: 140px; border-radius: 50%;
-      top: -60px; inset-inline-start: -50px; background: var(--tint); opacity: .32; filter: blur(30px); transition: opacity .3s;
-    }
+    .tile::after { content: ""; position: absolute; z-index: -1; width: 140px; height: 140px; border-radius: 50%;
+      top: -60px; inset-inline-start: -50px; background: var(--tint); opacity: .32; filter: blur(30px); transition: opacity .3s; }
     .tile:hover::after { opacity: .5; }
     .tile:active:not(:has(.act:active)) { transform: scale(.965); }
     .tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.98); } }
 
-    .ico {
-      width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; color: #fff; flex: none;
-      background: var(--tint); box-shadow: 0 10px 22px -10px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.45);
-    }
+    .ico { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; color: #fff; flex: none;
+      background: var(--tint); box-shadow: 0 10px 22px -10px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.45); }
     .ico svg { filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
     .t-label { font-weight: 700; font-size: 15.5px; letter-spacing: -.01em; line-height: 1.2; }
     .t-cap { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
@@ -233,13 +222,30 @@
     .ikatna-badge { display: inline-block; line-height: 0; direction: ltr; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
     .ikatna-badge svg { height: 26px; width: auto; display: block; }
 
+    /* ============ Floating basket button ============ */
+    .cart-fab {
+      position: fixed; z-index: 30; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 0); display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 10px 0 18px; border-radius: 20px;
+      background: var(--g-gold); color: #241A02; font-weight: 800; font-size: 14.5px; white-space: nowrap;
+      box-shadow: 0 18px 40px -12px rgba(var(--gold-rgb), .75), 0 6px 18px -6px rgba(0,0,0,.6);
+      transition: transform .35s cubic-bezier(.3,1.4,.5,1), opacity .25s;
+    }
+    [dir="rtl"] .cart-fab { padding: 0 18px 0 10px; }
+    .cart-fab[hidden] { display: flex; opacity: 0; pointer-events: none; transform: translate(-50%, 90px); }
+    body.sheet-open .cart-fab { opacity: 0; pointer-events: none; }
+    .count { min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; background: #241A02; color: var(--gold-light); display: grid; place-items: center; font-size: 13px; }
+    .cart-fab .sum { height: 38px; padding: 0 12px; border-radius: 14px; background: rgba(36,26,2,.12); display: grid; place-items: center; font-size: 13px; }
+    body.has-cart .page { padding-bottom: 96px; }
+    .bump { animation: bump .4s cubic-bezier(.3,1.6,.5,1); }
+    @keyframes bump { 40% { transform: translate(-50%, 0) scale(1.08); } }
+
     /* ============ Bottom sheet ============ */
     #backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(6,10,20,.45);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .3s; }
     #sheet {
-      position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; max-height: 88vh; max-height: 88dvh;
+      position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; max-height: 90vh; max-height: 90dvh;
       display: flex; flex-direction: column; color: var(--ink);
-      background: linear-gradient(180deg, rgba(36,52,78,.94), rgba(var(--base-rgb), .97));
+      background: linear-gradient(180deg, rgba(36,52,78,.95), rgba(var(--base-rgb), .97));
       backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);
       border-radius: 32px 32px 0 0; border-top: 1px solid rgba(255,255,255,.18);
       transform: translateY(105%); transition: transform .45s cubic-bezier(.2,.9,.25,1);
@@ -252,7 +258,9 @@
         transform: translate(-50%, -46%) scale(.96); opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.2,.85,.25,1), opacity .25s; }
       body.sheet-open #sheet { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; }
     }
-    #sheetBody { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    #sheetBody { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; flex: 1 1 auto; min-height: 0; }
+    #sheetFoot:empty { display: none; }
+    #sheetFoot { padding: 12px 24px 16px; border-top: 1px solid rgba(255,255,255,.08); background: rgba(var(--base-rgb), .35); }
     .sheet-head-ico { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: var(--tint); }
 
     .row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; padding: 12px 14px; border-radius: 20px;
@@ -262,24 +270,60 @@
     .row .ico, .list-item .ico { width: 40px; height: 40px; border-radius: 13px; }
     .list { border-radius: 22px; overflow: hidden; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); }
     .list > * + * { border-top: 1px solid rgba(255,255,255,.07); }
-    .list-item { display: flex; align-items: center; gap: 12px; padding: 13px 16px; transition: background .2s; }
-    a.list-item:hover { background: rgba(255,255,255,.06); }
+    .list-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 16px; transition: background .2s; }
+    [dir="rtl"] .list-item { padding: 12px 16px 12px 14px; }
+    .list-item.on { background: rgba(var(--gold-rgb), .09); }
     .label-sm { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light); }
     html[lang="ar"] .label-sm { letter-spacing: 0; font-size: 13px; }
-    .card-sm { border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); transition: transform .15s, background .2s; }
+    .card-sm { position: relative; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); transition: transform .15s, background .2s, border-color .2s; }
     a.card-sm:active, button.card-sm:active { transform: scale(.96); }
+    .card-sm.on { background: rgba(var(--gold-rgb), .14); border-color: rgba(var(--gold-rgb), .75); }
+    .card-sm .tick { position: absolute; top: 10px; inset-inline-end: 10px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+      border: 1.5px solid rgba(255,255,255,.3); color: transparent; transition: all .2s; }
+    .card-sm.on .tick { background: var(--g-gold); border-color: transparent; color: #241A02; }
+
+    /* Quantity stepper */
+    .stepper { display: inline-flex; align-items: center; height: 34px; border-radius: 999px; background: var(--g-gold); color: #241A02; flex: none; direction: ltr;
+      box-shadow: 0 8px 18px -8px rgba(var(--gold-rgb), .7); }
+    .stepper button { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; }
+    .stepper button:active { transform: scale(.85); }
+    .stepper b { min-width: 18px; text-align: center; font-size: 14px; font-weight: 800; }
+    .add-btn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; color: var(--gold-light);
+      background: rgba(var(--gold-rgb), .14); border: 1px solid rgba(var(--gold-rgb), .45); transition: transform .15s; }
+    .add-btn:active { transform: scale(.85); }
+    .x-btn { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; color: var(--muted); background: rgba(255,255,255,.08); }
+
     .btn-gold { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; border-radius: 18px;
       font-weight: 800; color: #241A02; background: var(--g-gold); box-shadow: 0 14px 30px -12px rgba(var(--gold-rgb), .8); transition: transform .15s; }
     .btn-gold:active { transform: scale(.98); }
+    .btn-gold .pill-in { margin-inline-start: auto; height: 36px; padding: 0 12px; border-radius: 12px; background: rgba(36,26,2,.12); display: grid; place-items: center; font-size: 13px; }
+    .btn-gold.split { justify-content: flex-start; padding: 0 9px 0 18px; }
+    [dir="rtl"] .btn-gold.split { padding: 0 18px 0 9px; }
+    .btn-wa { background: linear-gradient(140deg, #4BE08E, var(--whatsapp) 60%, #138A4C); color: #fff; box-shadow: 0 14px 30px -12px rgba(37,180,104,.7); }
     .btn-ghost { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 50px; border-radius: 18px;
       font-weight: 700; color: var(--ink); background: rgba(255,255,255,.08); border: 1px solid var(--stroke); }
+    .link-btn { display: block; margin: 12px auto 0; font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+
+    .field { width: 100%; border-radius: 18px; color: var(--ink); background: rgba(255,255,255,.07); border: 1.5px solid var(--stroke); outline: none; transition: border-color .2s, box-shadow .2s; }
+    .field:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(var(--gold-rgb), .2); }
+    .field.invalid { border-color: #F87171; box-shadow: 0 0 0 4px rgba(248,113,113,.2); animation: shake .35s; }
+    @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .field::placeholder { color: rgba(255,255,255,.35); }
+    .room-input { height: 64px; text-align: center; font: 800 28px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .08em; direction: ltr; }
+    .room-input::placeholder { font-weight: 600; font-size: 20px; letter-spacing: 0; }
+    .room-input.sm { height: 54px; font-size: 22px; }
+    textarea.field { padding: 12px 14px; font-size: 14px; resize: none; min-height: 76px; display: block; }
+    .total-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 18px;
+      background: rgba(var(--gold-rgb), .1); border: 1px dashed rgba(var(--gold-rgb), .5); font-weight: 800; }
 
     /* Toast & redirect */
     #toast { position: fixed; z-index: 70; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
       opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.2,.85,.25,1), opacity .3s;
       background: rgba(255,255,255,.96); color: #0D1828; font-weight: 700; font-size: 14px; padding: 12px 18px; border-radius: 999px;
-      display: flex; align-items: center; gap: 8px; box-shadow: 0 16px 40px -10px rgba(0,0,0,.5); white-space: nowrap; }
+      display: flex; align-items: center; gap: 8px; box-shadow: 0 16px 40px -10px rgba(0,0,0,.5); white-space: nowrap; max-width: calc(100vw - 32px); }
+    #toast span:last-child { overflow: hidden; text-overflow: ellipsis; }
     #toast.show { transform: translate(-50%, 0); opacity: 1; }
+    body.has-cart:not(.sheet-open) #toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
     #redirect { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(var(--base-rgb), .92);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); opacity: 0; pointer-events: none; transition: opacity .35s; }
     #redirect.show { opacity: 1; pointer-events: auto; }
@@ -289,7 +333,7 @@
     #qrBox canvas { display: none !important; }
 
     .fade { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
-    @media (max-width: 350px) { .t-label { font-size: 14px; } .hotel-name { font-size: 27px; } .arch { width: 210px; } }
+    @media (max-width: 350px) { .t-label { font-size: 14px; } .hotel-name { font-size: 29px; } .arch { width: 210px; } .seg button, .seg .pill { width: 36px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
   </style>
 </head>
@@ -302,7 +346,7 @@
   <div class="aurora a3" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <div class="mx-auto flex min-h-screen w-full max-w-md flex-col px-4 pb-6" style="padding-top: calc(env(safe-area-inset-top) + 14px);">
+  <div class="page mx-auto flex min-h-screen w-full max-w-md flex-col px-4 pb-6" style="padding-top: calc(env(safe-area-inset-top) + 14px);">
 
     <!-- Top bar -->
     <div class="topbar fade">
@@ -311,6 +355,7 @@
         <span class="pill" aria-hidden="true"></span>
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="fr">FR</button>
+        <button type="button" data-lang="es">ES</button>
         <button type="button" data-lang="ar">ع</button>
       </div>
     </div>
@@ -322,16 +367,20 @@
         <div id="logo" class="relative mx-auto flex h-[54px] items-center justify-center"></div>
         <h1 id="hotelName" class="hotel-name relative mt-2"></h1>
         <p id="hotelTagline" class="tagline"></p>
-        <button type="button" id="roomChip" class="room-chip"></button>
       </div>
-      <p id="greeting" class="mt-7 text-center text-[13px] font-medium" style="color:var(--muted)"></p>
+      <p id="greeting" class="mt-4 text-center text-[13px] font-medium" style="color:var(--muted)"></p>
     </header>
 
     <!-- Glanceable chips -->
     <div id="chips" class="chips mt-3 fade" style="animation-delay:.1s"></div>
 
+    <!-- Room number bar (black / grey) -->
+    <div class="mt-3 fade" style="animation-delay:.11s">
+      <button type="button" id="roomBar" class="room-bar"></button>
+    </div>
+
     <!-- Bento grid -->
-    <main class="bento mt-5">
+    <main class="bento mt-3">
       <!-- Wi-Fi (wide, live mini QR) -->
       <div class="tile glass t-wifi" role="button" tabindex="0" data-action="wifi" style="animation-delay:.12s">
         <div class="mini-qr" id="miniQr"></div>
@@ -360,7 +409,7 @@
           <span class="ico" data-icon="bell" data-size="24"></span>
           <div class="flex gap-1.5">
             <a class="act act-gold !h-9 !w-9" data-stop="call" data-i18n-aria="call"></a>
-            <a class="act act-green !h-9 !w-9" data-stop="wa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a>
+            <a class="act act-green !h-9 !w-9" data-stop="wa" data-wa="" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a>
           </div>
         </div>
         <div class="mt-auto pt-3">
@@ -373,7 +422,7 @@
       <div class="tile glass t-hk" role="button" tabindex="0" data-action="housekeeping" style="animation-delay:.26s">
         <div class="flex items-start justify-between">
           <span class="ico" data-icon="sparkle" data-size="24"></span>
-          <a class="act act-glass !h-9 !w-9" data-stop="hkQuick" target="_blank" rel="noopener noreferrer" data-i18n-aria="hkCleaning"></a>
+          <button type="button" class="act act-glass !h-9 !w-9" data-stop="hkQuick" data-i18n-aria="hkCleaning"></button>
         </div>
         <div class="mt-auto pt-3">
           <div class="t-label" data-i18n="hk"></div>
@@ -414,6 +463,9 @@
     </footer>
   </div>
 
+  <!-- Floating basket -->
+  <button type="button" id="cartFab" class="cart-fab" hidden></button>
+
   <!-- Bottom sheet -->
   <div id="backdrop" aria-hidden="true"></div>
   <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
@@ -423,7 +475,8 @@
       <h2 id="sheetTitle" class="flex-1 text-[19px] font-bold tracking-tight"></h2>
       <button id="sheetClose" type="button" class="grid h-10 w-10 place-items-center rounded-full" style="background:rgba(255,255,255,.1)" data-i18n-aria="close"></button>
     </div>
-    <div id="sheetBody" class="px-6 pb-8"></div>
+    <div id="sheetBody" class="px-6 pb-6"></div>
+    <div id="sheetFoot"></div>
   </section>
 
   <div id="toast" role="status" aria-live="polite"></div>
@@ -438,16 +491,16 @@
   /* ==========================================================================
      ⚙️  HOTEL CONFIGURATION — edit this block for each new hotel client.
      --------------------------------------------------------------------------
-     • Multilingual text fields use { en, fr, ar }. Missing languages fall back to English.
+     • Multilingual text fields use { en, fr, es, ar }. Missing languages fall back to English.
      • Phone: international format. WhatsApp: digits only (no +, spaces or 00).
-     • Room number (optional) comes from the URL:  .../grand-plaza/?room=205
-       ?lang=ar | fr | en forces the starting language.
+     • Room number: guests type it in the app (it's remembered), or put it in each room's QR link:
+       .../antaki/?room=205   ·   ?lang=en | fr | es | ar forces the starting language.
      • Leave any URL empty ('') to hide that item.
      ========================================================================== */
   const CONFIG = {
     hotel: {
-      name:    { en: 'Antaki', fr: 'Antaki', ar: 'أنطاكي' },   // wrap a word in *stars* to make it elegant italic
-      tagline: { en: 'Hotel · Rabat', fr: 'Hôtel · Rabat', ar: 'فندق · الرباط' },
+      name:    { en: 'Antaki', fr: 'Antaki', es: 'Antaki', ar: 'أنطاكي' },   // wrap a word in *stars* to make it elegant italic
+      tagline: { en: 'Hotel · Rabat', fr: 'Hôtel · Rabat', es: 'Hotel · Rabat', ar: 'فندق · الرباط' },
       logoUrl: '',   // e.g. 'logo.png' (same folder) — empty = built-in gold palm emblem
       /* Background photos (shown blurred). One is picked at random; if it fails to load the next is tried.
          Best: the hotel's own photo in the same folder, e.g. photos: ['lobby.jpg'] */
@@ -459,81 +512,88 @@
     },
 
     /* Brand palette — steel blue · goldenrod · lavender grey */
-    colors: {
-      steel:    '#4682B4',
-      gold:     '#DAA520',
-      lavender: '#C4C3D0',
-      base:     '#0D1828',   // deep tone behind the photo
-      whatsapp: '#25B468'
-    },
+    colors: { steel: '#4682B4', gold: '#DAA520', lavender: '#C4C3D0', base: '#0D1828', whatsapp: '#25B468' },
 
-    defaultLanguage: 'en',   // 'en' | 'fr' | 'ar'
+    defaultLanguage: 'en',   // 'en' | 'fr' | 'es' | 'ar'
 
     /* ⚠️ Replace with the hotel's real Wi-Fi name and password */
     wifi: { ssid: 'Antaki_Guest', password: 'Welcome2026', encryption: 'WPA', hidden: false },  // encryption: WPA | WEP | nopass
 
     reception: {
       phone:    '+212693469827',   // "Call" button
-      whatsapp: '212693469827'     // WhatsApp (digits only)
+      whatsapp: '212693469827'     // WhatsApp — receives every order & request (digits only)
     },
 
-    /* Room number: guests can type it in the app (saved on their phone), or you can put it in each
-       room's QR link: .../antaki/?room=205. It is added to every WhatsApp order and request. */
-    askRoomBeforeWhatsApp: true,   // ask for the room number before sending a WhatsApp message if it's missing
+    requireRoomNumber: true,   // orders can't be sent without a room number (guests are asked for it)
 
     ratingUrl:    'https://g.page/r/your-google-review-link/review',   // ⚠️ replace with the hotel's Google review link
     mapUrl:       'https://www.google.com/maps/search/?api=1&query=Hotel+Antaki+Rabat',
     instagramUrl: '',   // e.g. 'https://instagram.com/hotelantaki' — empty hides the button
 
-    /* Room service: tapping a dish opens WhatsApp with a pre-filled order (room number included). */
+    /* Room service menu — guests choose several dishes with quantities, review, then send on WhatsApp.
+       price: a number (0 = "on request"). */
     roomService: {
+      currency: 'DH',
       menuUrl: '',   // optional link to a full PDF / online menu
       categories: [
-        { name: { en: 'Breakfast', fr: 'Petit-déjeuner', ar: 'الفطور' }, items: [
-          { name: { en: 'Moroccan breakfast (msemen, baghrir, amlou)', fr: 'Petit-déjeuner marocain (msemen, baghrir, amlou)', ar: 'فطور مغربي (مسمن، بغرير، أملو)' }, price: '90 DH' },
-          { name: { en: 'Continental breakfast', fr: 'Petit-déjeuner continental', ar: 'فطور كونتيننتال' }, price: '110 DH' },
-          { name: { en: 'Berber omelette', fr: 'Omelette berbère', ar: 'أومليت أمازيغي' }, price: '60 DH' }
+        { name: { en: 'Breakfast', fr: 'Petit-déjeuner', es: 'Desayuno', ar: 'الفطور' }, items: [
+          { name: { en: 'Moroccan breakfast (msemen, baghrir, amlou)', fr: 'Petit-déjeuner marocain (msemen, baghrir, amlou)', es: 'Desayuno marroquí (msemen, baghrir, amlou)', ar: 'فطور مغربي (مسمن، بغرير، أملو)' }, price: 90 },
+          { name: { en: 'Continental breakfast', fr: 'Petit-déjeuner continental', es: 'Desayuno continental', ar: 'فطور كونتيننتال' }, price: 110 },
+          { name: { en: 'Berber omelette', fr: 'Omelette berbère', es: 'Tortilla bereber', ar: 'أومليت أمازيغي' }, price: 60 }
         ]},
-        { name: { en: 'Moroccan specialities', fr: 'Spécialités marocaines', ar: 'أطباق مغربية' }, items: [
-          { name: { en: 'Chicken tagine with preserved lemon', fr: 'Tajine de poulet au citron confit', ar: 'طاجين دجاج بالحامض المرقد' }, price: '140 DH' },
-          { name: { en: 'Lamb tagine with prunes', fr: 'Tajine d’agneau aux pruneaux', ar: 'طاجين لحم بالبرقوق' }, price: '170 DH' },
-          { name: { en: 'Harira soup', fr: 'Soupe harira', ar: 'حريرة' }, price: '45 DH' },
-          { name: { en: 'Moroccan salad', fr: 'Salade marocaine', ar: 'سلطة مغربية' }, price: '50 DH' }
+        { name: { en: 'Moroccan specialities', fr: 'Spécialités marocaines', es: 'Especialidades marroquíes', ar: 'أطباق مغربية' }, items: [
+          { name: { en: 'Chicken tagine with preserved lemon', fr: 'Tajine de poulet au citron confit', es: 'Tajín de pollo con limón confitado', ar: 'طاجين دجاج بالحامض المرقد' }, price: 140 },
+          { name: { en: 'Lamb tagine with prunes', fr: 'Tajine d’agneau aux pruneaux', es: 'Tajín de cordero con ciruelas', ar: 'طاجين لحم بالبرقوق' }, price: 170 },
+          { name: { en: 'Harira soup', fr: 'Soupe harira', es: 'Sopa harira', ar: 'حريرة' }, price: 45 },
+          { name: { en: 'Moroccan salad', fr: 'Salade marocaine', es: 'Ensalada marroquí', ar: 'سلطة مغربية' }, price: 50 }
         ]},
-        { name: { en: 'All day', fr: 'Toute la journée', ar: 'طوال اليوم' }, items: [
-          { name: { en: 'Club sandwich & fries', fr: 'Club sandwich & frites', ar: 'كلوب ساندويتش وبطاطس' }, price: '95 DH' },
-          { name: { en: 'Pasta bolognese', fr: 'Pâtes bolognaise', ar: 'معكرونة بولونيز' }, price: '90 DH' }
+        { name: { en: 'All day', fr: 'Toute la journée', es: 'Todo el día', ar: 'طوال اليوم' }, items: [
+          { name: { en: 'Club sandwich & fries', fr: 'Club sandwich & frites', es: 'Club sándwich y patatas', ar: 'كلوب ساندويتش وبطاطس' }, price: 95 },
+          { name: { en: 'Pasta bolognese', fr: 'Pâtes bolognaise', es: 'Pasta boloñesa', ar: 'معكرونة بولونيز' }, price: 90 }
         ]},
-        { name: { en: 'Drinks', fr: 'Boissons', ar: 'المشروبات' }, items: [
-          { name: { en: 'Moroccan mint tea (pot)', fr: 'Thé à la menthe (théière)', ar: 'أتاي بالنعناع (براد)' }, price: '30 DH' },
-          { name: { en: 'Fresh orange juice', fr: 'Jus d’orange frais', ar: 'عصير برتقال طازج' }, price: '35 DH' },
-          { name: { en: 'Avocado smoothie', fr: 'Jus d’avocat', ar: 'عصير الأفوكا' }, price: '40 DH' }
+        { name: { en: 'Drinks', fr: 'Boissons', es: 'Bebidas', ar: 'المشروبات' }, items: [
+          { name: { en: 'Moroccan mint tea (pot)', fr: 'Thé à la menthe (théière)', es: 'Té moruno con menta (tetera)', ar: 'أتاي بالنعناع (براد)' }, price: 30 },
+          { name: { en: 'Fresh orange juice', fr: 'Jus d’orange frais', es: 'Zumo de naranja natural', ar: 'عصير برتقال طازج' }, price: 35 },
+          { name: { en: 'Avocado smoothie', fr: 'Jus d’avocat', es: 'Batido de aguacate', ar: 'عصير الأفوكا' }, price: 40 },
+          { name: { en: 'Still water 1L', fr: 'Eau plate 1L', es: 'Agua sin gas 1L', ar: 'ماء معدني 1ل' }, price: 20 }
         ]}
       ]
     },
 
-    /* Schedules. icon: coffee | pool | spa | dining | door | clock.   chip: true = also shown on the home screen. */
-    schedules: [
-      { icon: 'coffee', chip: true, label: { en: 'Breakfast', fr: 'Petit-déj', ar: 'الفطور' }, value: '7:00 – 10:30' },
-      { icon: 'pool',   label: { en: 'Pool', fr: 'Piscine', ar: 'المسبح' }, value: '9:00 – 19:00' },
-      { icon: 'spa',    label: { en: 'Spa & Hammam', fr: 'Spa & Hammam', ar: 'السبا والحمام' }, value: '10:00 – 21:00' },
-      { icon: 'dining', label: { en: 'Restaurant', fr: 'Restaurant', ar: 'المطعم' }, value: '12:30 – 23:00' },
-      { icon: 'door',   chip: true, label: { en: 'Check-out', fr: 'Départ', ar: 'المغادرة' }, value: '12:00' }
+    /* Housekeeping requests — guests can pick several, review, then send.
+       icon: sparkle | towel | soap | pillow | bed | iron | wrench.   wide: true = full-width card. The first one is the tile's quick "+" button. */
+    housekeeping: [
+      { icon: 'sparkle', name: { en: 'Room cleaning', fr: 'Ménage de la chambre', es: 'Limpieza de habitación', ar: 'تنظيف الغرفة' } },
+      { icon: 'towel',   name: { en: 'Fresh towels', fr: 'Serviettes propres', es: 'Toallas limpias', ar: 'مناشف نظيفة' } },
+      { icon: 'soap',    name: { en: 'Toiletries', fr: 'Produits d’accueil', es: 'Artículos de aseo', ar: 'مستلزمات الحمام' } },
+      { icon: 'pillow',  name: { en: 'Pillows & blanket', fr: 'Oreillers & couverture', es: 'Almohadas y manta', ar: 'وسائد وبطانية' } },
+      { icon: 'bed',     name: { en: 'Change bed sheets', fr: 'Changer les draps', es: 'Cambiar sábanas', ar: 'تغيير الشراشف' } },
+      { icon: 'iron',    name: { en: 'Iron & board', fr: 'Fer & planche', es: 'Plancha y tabla', ar: 'مكواة وطاولة' } },
+      { icon: 'wrench',  name: { en: 'Maintenance issue', fr: 'Problème technique', es: 'Avería / mantenimiento', ar: 'عطل / صيانة' }, wide: true }
     ],
 
-    /* Nearby places in Rabat (distance is optional — add it once you know the hotel's exact location, e.g. '1.2 km'). */
+    /* Schedules. icon: coffee | pool | spa | dining | door | clock.   chip: true = also shown on the home screen. */
+    schedules: [
+      { icon: 'coffee', chip: true, label: { en: 'Breakfast', fr: 'Petit-déj', es: 'Desayuno', ar: 'الفطور' }, value: '7:00 – 10:30' },
+      { icon: 'pool',   label: { en: 'Pool', fr: 'Piscine', es: 'Piscina', ar: 'المسبح' }, value: '9:00 – 19:00' },
+      { icon: 'spa',    label: { en: 'Spa & Hammam', fr: 'Spa & Hammam', es: 'Spa y hammam', ar: 'السبا والحمام' }, value: '10:00 – 21:00' },
+      { icon: 'dining', label: { en: 'Restaurant', fr: 'Restaurant', es: 'Restaurante', ar: 'المطعم' }, value: '12:30 – 23:00' },
+      { icon: 'door',   chip: true, label: { en: 'Check-out', fr: 'Départ', es: 'Salida', ar: 'المغادرة' }, value: '12:00' }
+    ],
+
+    /* Nearby places in Rabat (distance optional, e.g. '1.2 km'). */
     attractions: [
-      { name: { en: 'Kasbah of the Udayas', fr: 'Kasbah des Oudayas', ar: 'قصبة الأوداية' }, category: { en: 'Historic kasbah', fr: 'Kasbah historique', ar: 'قصبة تاريخية' }, distance: '',
+      { name: { en: 'Kasbah of the Udayas', fr: 'Kasbah des Oudayas', es: 'Kasbah de los Udayas', ar: 'قصبة الأوداية' }, category: { en: 'Historic kasbah', fr: 'Kasbah historique', es: 'Kasbah histórica', ar: 'قصبة تاريخية' }, distance: '',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kasbah+des+Oudayas+Rabat' },
-      { name: { en: 'Hassan Tower', fr: 'Tour Hassan', ar: 'صومعة حسان' }, category: { en: 'Landmark', fr: 'Monument', ar: 'معلم' }, distance: '',
+      { name: { en: 'Hassan Tower', fr: 'Tour Hassan', es: 'Torre Hassan', ar: 'صومعة حسان' }, category: { en: 'Landmark', fr: 'Monument', es: 'Monumento', ar: 'معلم' }, distance: '',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tour+Hassan+Rabat' },
-      { name: { en: 'Mausoleum of Mohammed V', fr: 'Mausolée Mohammed V', ar: 'ضريح محمد الخامس' }, category: { en: 'Landmark', fr: 'Monument', ar: 'معلم' }, distance: '',
+      { name: { en: 'Mausoleum of Mohammed V', fr: 'Mausolée Mohammed V', es: 'Mausoleo de Mohammed V', ar: 'ضريح محمد الخامس' }, category: { en: 'Landmark', fr: 'Monument', es: 'Monumento', ar: 'معلم' }, distance: '',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Mausolee+Mohammed+V+Rabat' },
-      { name: { en: 'Chellah', fr: 'Chellah', ar: 'شالة' }, category: { en: 'Ancient ruins & gardens', fr: 'Site antique & jardins', ar: 'موقع أثري وحدائق' }, distance: '',
+      { name: { en: 'Chellah', fr: 'Chellah', es: 'Chellah', ar: 'شالة' }, category: { en: 'Ancient ruins & gardens', fr: 'Site antique & jardins', es: 'Ruinas y jardines', ar: 'موقع أثري وحدائق' }, distance: '',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chellah+Rabat' },
-      { name: { en: 'Rabat Medina', fr: 'Médina de Rabat', ar: 'المدينة القديمة' }, category: { en: 'Souks & shopping', fr: 'Souks & shopping', ar: 'أسواق وتسوق' }, distance: '',
+      { name: { en: 'Rabat Medina', fr: 'Médina de Rabat', es: 'Medina de Rabat', ar: 'المدينة القديمة' }, category: { en: 'Souks & shopping', fr: 'Souks & shopping', es: 'Zocos y compras', ar: 'أسواق وتسوق' }, distance: '',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Medina+Rabat' },
-      { name: { en: 'Bou Regreg Marina', fr: 'Marina Bouregreg', ar: 'مارينا أبي رقراق' }, category: { en: 'Restaurants & river walk', fr: 'Restaurants & promenade', ar: 'مطاعم وممشى' }, distance: '',
+      { name: { en: 'Bou Regreg Marina', fr: 'Marina Bouregreg', es: 'Marina de Bu Regreg', ar: 'مارينا أبي رقراق' }, category: { en: 'Restaurants & river walk', fr: 'Restaurants & promenade', es: 'Restaurantes y paseo', ar: 'مطاعم وممشى' }, distance: '',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Marina+Bouregreg+Sale' }
     ],
 
@@ -549,57 +609,76 @@
       morning: 'Good morning — welcome', afternoon: 'Good afternoon — welcome', evening: 'Good evening — welcome',
       wifi: 'Wi-Fi', wifiCap: 'Tap to scan the QR', copyPw: 'Copy password', copied: 'Password copied', copyFail: 'Could not copy — please copy manually',
       scanHint: 'Point your camera at the code to join instantly.', network: 'Network', password: 'Password', qrUnavailable: 'QR unavailable — use the details below.',
-      rs: 'Room Service', rsCap: 'Dine in your room', h24: '24/7', rsTapHint: 'Tap a dish to order it on WhatsApp.', orderWa: 'Order on WhatsApp', fullMenu: 'Full menu',
-      rec: 'Reception', recCap: 'Always here', call: 'Call reception', callFull: 'Call', waFull: 'WhatsApp',
-      receptionIntro: 'Our team is here for you, day and night.',
-      hk: 'Housekeeping', hkCap: 'Fresh & clean', hkIntro: 'Choose a request — we’ll be notified on WhatsApp.',
-      hkCleaning: 'Room cleaning', hkTowels: 'Fresh towels', hkToiletries: 'Toiletries', hkPillows: 'Pillows & blanket', hkMaint: 'Report an issue',
+      rs: 'Room Service', rsCap: 'Dine in your room', h24: '24/7', rsHint: 'Add as many dishes as you like, then review your order.', fullMenu: 'Full menu',
+      rec: 'Reception', recCap: 'Always here', call: 'Call reception', callFull: 'Call', waFull: 'WhatsApp', receptionIntro: 'Our team is here for you, day and night.',
+      hk: 'Housekeeping', hkCap: 'Fresh & clean', hkHint: 'Select one or more requests, then review.', hkCleaning: 'Room cleaning',
       info: 'Hotel Guide', infoCap: 'Hours & places', schedules: 'Opening hours', nearby: 'Around you',
       rate: 'Rate us', map: 'Map', instagram: 'Instagram',
-      msgHello: 'Hello, I am staying at {hotel}{room}. ',
-      msgCleaning: 'Could you please clean my room? Thank you.', msgTowels: 'Could I please have fresh towels? Thank you.',
-      msgToiletries: 'Could I please have extra toiletries? Thank you.', msgPillows: 'Could I please have extra pillows / a blanket? Thank you.',
-      msgMaint: 'I would like to report a maintenance issue: ', msgOrder: 'I would like to order: ', msgOrderAny: 'I would like to place a room service order: ',
-      roomPart: ', room {room}', redirecting: 'Opening our feedback page…',
-      roomTitle: 'Your room', roomAsk: 'Enter your room number so our team knows where to come.', roomPh: 'e.g. 205', save: 'Save', skip: 'Send without room number', roomSet: 'Add your room', roomSaved: 'Room number saved'
+      roomTitle: 'Your room', roomAsk: 'Enter your room number so our team knows where to come.', roomPh: 'e.g. 205', save: 'Save',
+      roomSet: 'Add your room number', roomChange: 'Change', roomSaved: 'Room number saved', roomNeeded: 'Please enter your room number',
+      cart: 'Your request', review: 'Review', reviewOrder: 'Review my request', total: 'Total', onRequest: 'on request',
+      note: 'Note (optional)', notePh: 'Allergies, timing, details of the issue…', send: 'Send on WhatsApp', clear: 'Clear everything',
+      emptyCart: 'Nothing selected yet.', addFood: 'Room service', addHk: 'Housekeeping',
+      sent: 'Opening WhatsApp — just press send', added: 'Added', checkHint: 'Please check your request before sending.',
+      msgHello: 'Hello, I am staying at {hotel}{room}.', roomPart: ', room {room}', msgNew: 'New request:', msgNote: 'Note',
+      redirecting: 'Opening our feedback page…'
     },
     fr: {
       dir: 'ltr', locale: 'fr-FR', menu: 'Menu', close: 'Fermer', room: 'Chambre',
       morning: 'Bonjour — bienvenue', afternoon: 'Bon après-midi — bienvenue', evening: 'Bonsoir — bienvenue',
       wifi: 'Wi-Fi', wifiCap: 'Touchez pour scanner', copyPw: 'Copier le mot de passe', copied: 'Mot de passe copié', copyFail: 'Copie impossible — copiez-le manuellement',
       scanHint: 'Visez le code avec l’appareil photo pour vous connecter.', network: 'Réseau', password: 'Mot de passe', qrUnavailable: 'QR indisponible — utilisez les infos ci-dessous.',
-      rs: 'Room Service', rsCap: 'Dînez en chambre', h24: '24h/24', rsTapHint: 'Touchez un plat pour le commander sur WhatsApp.', orderWa: 'Commander sur WhatsApp', fullMenu: 'Carte complète',
-      rec: 'Réception', recCap: 'Toujours là', call: 'Appeler la réception', callFull: 'Appeler', waFull: 'WhatsApp',
-      receptionIntro: 'Notre équipe est à votre écoute, jour et nuit.',
-      hk: 'Ménage', hkCap: 'Frais & propre', hkIntro: 'Choisissez une demande — nous serons prévenus sur WhatsApp.',
-      hkCleaning: 'Ménage', hkTowels: 'Serviettes', hkToiletries: 'Produits d’accueil', hkPillows: 'Oreillers & couverture', hkMaint: 'Signaler un problème',
+      rs: 'Room Service', rsCap: 'Dînez en chambre', h24: '24h/24', rsHint: 'Ajoutez autant de plats que vous voulez, puis vérifiez votre commande.', fullMenu: 'Carte complète',
+      rec: 'Réception', recCap: 'Toujours là', call: 'Appeler la réception', callFull: 'Appeler', waFull: 'WhatsApp', receptionIntro: 'Notre équipe est à votre écoute, jour et nuit.',
+      hk: 'Ménage', hkCap: 'Frais & propre', hkHint: 'Choisissez une ou plusieurs demandes, puis vérifiez.', hkCleaning: 'Ménage de la chambre',
       info: 'Guide', infoCap: 'Horaires & lieux', schedules: 'Horaires', nearby: 'Autour de vous',
       rate: 'Votre avis', map: 'Plan', instagram: 'Instagram',
-      msgHello: 'Bonjour, je suis client(e) de l’hôtel {hotel}{room}. ',
-      msgCleaning: 'Pourriez-vous faire le ménage de ma chambre ? Merci.', msgTowels: 'Pourrais-je avoir des serviettes propres ? Merci.',
-      msgToiletries: 'Pourrais-je avoir des produits d’accueil supplémentaires ? Merci.', msgPillows: 'Pourrais-je avoir des oreillers / une couverture supplémentaires ? Merci.',
-      msgMaint: 'Je souhaite signaler un problème technique : ', msgOrder: 'Je souhaite commander : ', msgOrderAny: 'Je souhaite passer une commande room service : ',
-      roomPart: ', chambre {room}', redirecting: 'Ouverture de notre page d’avis…',
-      roomTitle: 'Votre chambre', roomAsk: 'Indiquez votre numéro de chambre pour que notre équipe sache où venir.', roomPh: 'ex. 205', save: 'Enregistrer', skip: 'Envoyer sans numéro', roomSet: 'Votre chambre', roomSaved: 'Numéro de chambre enregistré'
+      roomTitle: 'Votre chambre', roomAsk: 'Indiquez votre numéro de chambre pour que notre équipe sache où venir.', roomPh: 'ex. 205', save: 'Enregistrer',
+      roomSet: 'Ajoutez votre n° de chambre', roomChange: 'Modifier', roomSaved: 'Numéro de chambre enregistré', roomNeeded: 'Indiquez votre numéro de chambre',
+      cart: 'Votre demande', review: 'Vérifier', reviewOrder: 'Vérifier ma demande', total: 'Total', onRequest: 'sur demande',
+      note: 'Remarque (facultatif)', notePh: 'Allergies, horaire, détails du problème…', send: 'Envoyer sur WhatsApp', clear: 'Tout effacer',
+      emptyCart: 'Rien de sélectionné pour l’instant.', addFood: 'Room service', addHk: 'Ménage',
+      sent: 'Ouverture de WhatsApp — appuyez sur envoyer', added: 'Ajouté', checkHint: 'Vérifiez votre demande avant l’envoi.',
+      msgHello: 'Bonjour, je suis client(e) de l’hôtel {hotel}{room}.', roomPart: ', chambre {room}', msgNew: 'Nouvelle demande :', msgNote: 'Remarque',
+      redirecting: 'Ouverture de notre page d’avis…'
+    },
+    es: {
+      dir: 'ltr', locale: 'es-ES', menu: 'Menú', close: 'Cerrar', room: 'Habitación',
+      morning: 'Buenos días — bienvenido', afternoon: 'Buenas tardes — bienvenido', evening: 'Buenas noches — bienvenido',
+      wifi: 'Wi-Fi', wifiCap: 'Toca para escanear el QR', copyPw: 'Copiar contraseña', copied: 'Contraseña copiada', copyFail: 'No se pudo copiar — cópiala manualmente',
+      scanHint: 'Apunta la cámara al código para conectarte al instante.', network: 'Red', password: 'Contraseña', qrUnavailable: 'QR no disponible — usa los datos de abajo.',
+      rs: 'Room Service', rsCap: 'Come en tu habitación', h24: '24/7', rsHint: 'Añade todos los platos que quieras y revisa tu pedido.', fullMenu: 'Carta completa',
+      rec: 'Recepción', recCap: 'Siempre aquí', call: 'Llamar a recepción', callFull: 'Llamar', waFull: 'WhatsApp', receptionIntro: 'Nuestro equipo está a tu disposición, día y noche.',
+      hk: 'Limpieza', hkCap: 'Fresco y limpio', hkHint: 'Elige una o varias peticiones y revísalas.', hkCleaning: 'Limpieza de habitación',
+      info: 'Guía del hotel', infoCap: 'Horarios y lugares', schedules: 'Horarios', nearby: 'A tu alrededor',
+      rate: 'Valóranos', map: 'Mapa', instagram: 'Instagram',
+      roomTitle: 'Tu habitación', roomAsk: 'Indica tu número de habitación para que nuestro equipo sepa adónde ir.', roomPh: 'ej. 205', save: 'Guardar',
+      roomSet: 'Añade tu nº de habitación', roomChange: 'Cambiar', roomSaved: 'Número de habitación guardado', roomNeeded: 'Indica tu número de habitación',
+      cart: 'Tu petición', review: 'Revisar', reviewOrder: 'Revisar mi petición', total: 'Total', onRequest: 'a consultar',
+      note: 'Nota (opcional)', notePh: 'Alergias, hora, detalles de la avería…', send: 'Enviar por WhatsApp', clear: 'Borrar todo',
+      emptyCart: 'Aún no has seleccionado nada.', addFood: 'Room service', addHk: 'Limpieza',
+      sent: 'Abriendo WhatsApp — solo pulsa enviar', added: 'Añadido', checkHint: 'Revisa tu petición antes de enviarla.',
+      msgHello: 'Hola, soy huésped del hotel {hotel}{room}.', roomPart: ', habitación {room}', msgNew: 'Nueva petición:', msgNote: 'Nota',
+      redirecting: 'Abriendo nuestra página de opiniones…'
     },
     ar: {
       dir: 'rtl', locale: 'ar-u-nu-latn', menu: 'القائمة', close: 'إغلاق', room: 'الغرفة',
       morning: 'صباح الخير — أهلاً بك', afternoon: 'طاب يومك — أهلاً بك', evening: 'مساء الخير — أهلاً بك',
       wifi: 'واي فاي', wifiCap: 'اضغط لمسح الرمز', copyPw: 'نسخ كلمة المرور', copied: 'تم نسخ كلمة المرور', copyFail: 'تعذّر النسخ — انسخها يدوياً',
       scanHint: 'وجّه الكاميرا نحو الرمز للاتصال فوراً.', network: 'الشبكة', password: 'كلمة المرور', qrUnavailable: 'رمز QR غير متاح — استخدم المعلومات أدناه.',
-      rs: 'خدمة الغرف', rsCap: 'وجبتك في غرفتك', h24: '24/7', rsTapHint: 'اضغط على أي طبق لطلبه عبر واتساب.', orderWa: 'اطلب عبر واتساب', fullMenu: 'القائمة الكاملة',
-      rec: 'الاستقبال', recCap: 'دائماً في خدمتك', call: 'اتصل بالاستقبال', callFull: 'اتصال', waFull: 'واتساب',
-      receptionIntro: 'فريقنا في خدمتك ليلاً ونهاراً.',
-      hk: 'التنظيف', hkCap: 'نظافة وانتعاش', hkIntro: 'اختر طلبك — سيصلنا عبر واتساب.',
-      hkCleaning: 'تنظيف الغرفة', hkTowels: 'مناشف نظيفة', hkToiletries: 'مستلزمات الحمام', hkPillows: 'وسائد وبطانية', hkMaint: 'الإبلاغ عن عطل',
+      rs: 'خدمة الغرف', rsCap: 'وجبتك في غرفتك', h24: '24/7', rsHint: 'أضف ما تشاء من الأطباق ثم راجع طلبك.', fullMenu: 'القائمة الكاملة',
+      rec: 'الاستقبال', recCap: 'دائماً في خدمتك', call: 'اتصل بالاستقبال', callFull: 'اتصال', waFull: 'واتساب', receptionIntro: 'فريقنا في خدمتك ليلاً ونهاراً.',
+      hk: 'التنظيف', hkCap: 'نظافة وانتعاش', hkHint: 'اختر طلباً أو أكثر ثم راجعها.', hkCleaning: 'تنظيف الغرفة',
       info: 'دليل الفندق', infoCap: 'المواعيد والأماكن', schedules: 'المواعيد', nearby: 'من حولك',
       rate: 'قيّمنا', map: 'الموقع', instagram: 'إنستغرام',
-      msgHello: 'مرحباً، أنا نزيل في فندق {hotel}{room}. ',
-      msgCleaning: 'أرجو تنظيف غرفتي. شكراً.', msgTowels: 'أرجو إرسال مناشف نظيفة. شكراً.',
-      msgToiletries: 'أرجو إرسال مستلزمات استحمام إضافية. شكراً.', msgPillows: 'أرجو إرسال وسائد / بطانية إضافية. شكراً.',
-      msgMaint: 'أود الإبلاغ عن عطل: ', msgOrder: 'أود طلب: ', msgOrderAny: 'أود تقديم طلب من خدمة الغرف: ',
-      roomPart: '، الغرفة {room}', redirecting: 'جارٍ فتح صفحة التقييم…',
-      roomTitle: 'غرفتك', roomAsk: 'أدخل رقم غرفتك ليعرف فريقنا أين يأتي إليك.', roomPh: 'مثال 205', save: 'حفظ', skip: 'إرسال بدون رقم الغرفة', roomSet: 'أضف رقم غرفتك', roomSaved: 'تم حفظ رقم الغرفة'
+      roomTitle: 'غرفتك', roomAsk: 'أدخل رقم غرفتك ليعرف فريقنا أين يأتي إليك.', roomPh: 'مثال 205', save: 'حفظ',
+      roomSet: 'أضف رقم غرفتك', roomChange: 'تغيير', roomSaved: 'تم حفظ رقم الغرفة', roomNeeded: 'يرجى إدخال رقم الغرفة',
+      cart: 'طلبك', review: 'مراجعة', reviewOrder: 'مراجعة طلبي', total: 'المجموع', onRequest: 'حسب الطلب',
+      note: 'ملاحظة (اختياري)', notePh: 'حساسية، توقيت، تفاصيل العطل…', send: 'إرسال عبر واتساب', clear: 'مسح الكل',
+      emptyCart: 'لم تختر شيئاً بعد.', addFood: 'خدمة الغرف', addHk: 'التنظيف',
+      sent: 'جارٍ فتح واتساب — اضغط إرسال', added: 'تمت الإضافة', checkHint: 'يرجى مراجعة طلبك قبل الإرسال.',
+      msgHello: 'مرحباً، أنا نزيل في فندق {hotel}{room}.', roomPart: '، الغرفة {room}', msgNew: 'طلب جديد:', msgNote: 'ملاحظة',
+      redirecting: 'جارٍ فتح صفحة التقييم…'
     }
   };
 
@@ -627,12 +706,16 @@
     towel: (s) => svg('<path d="M6 3.5h12a2 2 0 0 1 2 2V14H8V5.5a2 2 0 0 0-2-2Zm0 0a2 2 0 0 0-2 2V18a2.5 2.5 0 0 0 2.5 2.5H18a2 2 0 0 0 2-2V14"/><path d="M8 17.5h8"/>', s),
     soap: (s) => svg('<rect x="6" y="10" width="12" height="10.5" rx="3"/><path d="M10 10V7.5h4V10M12 7.5V4.5h3"/>', s),
     pillow: (s) => svg('<path d="M4 8c0-2 1-3 3-3h10c2 0 3 1 3 3-1 1.3-1 6.7 0 8 0 2-1 3-3 3H7c-2 0-3-1-3-3 1-1.3 1-6.7 0-8Z"/>', s),
+    bed: (s) => svg('<path d="M3 18.5V7M3 14h18v4.5M21 14v-2.5a3 3 0 0 0-3-3h-7V14"/><circle cx="7" cy="11" r="1.8"/>', s),
+    iron: (s) => svg('<path d="M3 17.5h16a2 2 0 0 0 2-2v-1a6 6 0 0 0-6-6H9"/><path d="M3 17.5c0-4.5 3-8 8-8M9 8.5V6h6"/>', s),
     wrench: (s) => svg('<path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4"/><path d="M14.7 6.3 17 4l3 3-2.3 2.3"/>', s),
     pin: (s) => svg('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>', s, 2),
     instagram: (s) => svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/>', s, 2),
     plus: (s) => svg('<path d="M12 5v14M5 12h14"/>', s, 2.4),
+    minus: (s) => svg('<path d="M5 12h14"/>', s, 2.4),
     pencil: (s) => svg('<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>', s, 2.2),
     key: (s) => svg('<circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16.5 6.5l2.5 2.5M14 9l2 2"/>', s, 2),
+    bag: (s) => svg('<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>', s, 2),
     doc: (s) => svg('<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12.5h6M9.5 16h6"/>', s),
     lock: (s) => svg('<rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>', s, 2),
     clock: (s) => svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', s, 2),
@@ -706,22 +789,69 @@
 
   const params = new URLSearchParams(location.search);
   const cleanRoom = (v) => String(v || '').replace(/[^\w\- ]/g, '').trim().slice(0, 10);
-  const STORE_KEY = 'ikatna-lang-' + location.pathname;
-  const ROOM_KEY = 'ikatna-room-' + location.pathname;
-  let room = cleanRoom(params.get('room')) || cleanRoom(store.get(ROOM_KEY));   // URL wins, else what the guest typed
-  if (params.get('room')) store.set(ROOM_KEY, room);
-  let pendingWa = null;   // WhatsApp message waiting for the room number
-  let lang = [params.get('lang'), store.get(STORE_KEY), CONFIG.defaultLanguage, 'en'].find(l => l && I18N[l]);
+  const KEY = (k) => `ikatna-${k}-${location.pathname}`;
+  let lang = [params.get('lang'), store.get(KEY('lang')), CONFIG.defaultLanguage, 'en'].find(l => l && I18N[l]);
+  let room = cleanRoom(params.get('room')) || cleanRoom(store.get(KEY('room')));   // URL wins, else what the guest typed
+  if (params.get('room')) store.set(KEY('room'), room);
   let currentSheet = null;
+  let pendingWa = false;   // a direct WhatsApp chat waiting for the room number
+  let cartNote = '';       // note typed in the review screen
+  let draftRoom = null;    // room typed in the review screen (not yet saved)
 
   const T = (k) => I18N[lang][k] ?? I18N.en[k] ?? k;
   const L = (o) => (o && typeof o === 'object') ? (o[lang] ?? o.en ?? '') : (o ?? '');
   const plainName = () => L(CONFIG.hotel.name).replace(/\*/g, '');
-  const hello = () => T('msgHello').replace('{hotel}', plainName()).replace('{room}', room ? T('roomPart').replace('{room}', room) : '');
-  const waAttrs = (text) => `href="${esc(waLink(text))}" data-wa="${esc(text)}" target="_blank" rel="noopener noreferrer"`;
-  const waLink = (text) => `https://wa.me/${CONFIG.reception.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(hello() + text)}`;
+  const hello = (r = room) => T('msgHello').replace('{hotel}', plainName()).replace('{room}', r ? T('roomPart').replace('{room}', r) : '');
+  const waUrl = (text) => `https://wa.me/${CONFIG.reception.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
   const telLink = () => `tel:${CONFIG.reception.phone.replace(/[^\d+]/g, '')}`;
   const isArabic = (v) => /[؀-ۿ]/.test(v);
+  const money = (n) => `${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })} ${CONFIG.roomService.currency || ''}`.trim();
+
+  /* ---------------------------------------------------------------- Basket */
+  // Everything that can be added: room service dishes + housekeeping requests.
+  const CATALOG = {};
+  CONFIG.roomService.categories.forEach((cat, ci) => cat.items.forEach((it, ii) => { CATALOG[`rs-${ci}-${ii}`] = { type: 'rs', item: it }; }));
+  CONFIG.housekeeping.forEach((it, i) => { CATALOG[`hk-${i}`] = { type: 'hk', item: it }; });
+
+  let cart = {};   // { key: qty } — kept on the guest's phone until sent
+  try { const saved = JSON.parse(store.get(KEY('cart')) || '{}'); Object.keys(saved).forEach(k => { if (CATALOG[k] && saved[k] > 0) cart[k] = Math.min(20, saved[k] | 0); }); } catch {}
+  const saveCart = () => store.set(KEY('cart'), JSON.stringify(cart));
+  const qty = (k) => cart[k] || 0;
+  const cartKeys = (type) => Object.keys(cart).filter(k => CATALOG[k].type === type);
+  const cartCount = () => Object.values(cart).reduce((a, b) => a + b, 0);
+  const cartTotal = () => cartKeys('rs').reduce((sum, k) => sum + (Number(CATALOG[k].item.price) || 0) * cart[k], 0);
+  function setQty(k, q) {
+    q = Math.max(0, Math.min(20, q));
+    if (q) cart[k] = q; else delete cart[k];
+    saveCart(); updateFab(true);
+  }
+
+  function updateFab(bump = false) {
+    const n = cartCount(), fab = $('#cartFab');
+    document.body.classList.toggle('has-cart', n > 0);
+    fab.hidden = n === 0;
+    if (!n) return;
+    const total = cartTotal();
+    fab.innerHTML = `${ICONS.bag(20)}<span>${esc(T('reviewOrder'))}</span><span class="count num">${n}</span>${total ? `<span class="sum num">${esc(money(total))}</span>` : ''}`;
+    if (bump) { fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump'); }
+  }
+
+  // The itemised WhatsApp message sent to the hotel
+  function buildOrderMessage(r) {
+    const lines = [hello(r), '', T('msgNew')];
+    const rs = cartKeys('rs'), hk = cartKeys('hk');
+    if (rs.length) {
+      lines.push('', `🍽️ ${T('rs')}`);
+      rs.forEach(k => { const it = CATALOG[k].item; lines.push(`• ${cart[k]} × ${L(it.name)}${it.price ? ` — ${money(it.price * cart[k])}` : ''}`); });
+      if (cartTotal()) lines.push(`${T('total')}: ${money(cartTotal())}`);
+    }
+    if (hk.length) {
+      lines.push('', `🧹 ${T('hk')}`);
+      hk.forEach(k => lines.push(`• ${L(CATALOG[k].item.name)}`));
+    }
+    if (cartNote.trim()) lines.push('', `📝 ${T('msgNote')}: ${cartNote.trim()}`);
+    return lines.join('\n');
+  }
 
   /* ---- Palette & background photo ---- */
   function applyTheme() {
@@ -733,7 +863,6 @@
     if (c.base)     { r.setProperty('--base', c.base); r.setProperty('--base-rgb', rgb(c.base)); $('meta[name="theme-color"]').content = c.base; }
     if (c.whatsapp) r.setProperty('--whatsapp', c.whatsapp);
 
-    // Random photo with fallback chain; if all fail, the gradient background stays.
     const photos = (CONFIG.hotel.photos || []).filter(Boolean);
     if (!photos.length) return;
     const img = $('#bgImg');
@@ -754,7 +883,7 @@
     $('[data-stop="copy"]').innerHTML = ICONS.copy(19);
     $('[data-stop="call"]').innerHTML = ICONS.phone(16);
     $('[data-stop="wa"]').innerHTML = ICONS.whatsapp(18);
-    $('[data-stop="hkQuick"]').innerHTML = `<span class="chev-rtl">${ICONS.arrowRight(16)}</span>`;
+    $('[data-stop="hkQuick"]').innerHTML = ICONS.plus(16);
     $('#ssid').textContent = CONFIG.wifi.ssid;
     if (CONFIG.wifi.encryption === 'nopass') $('[data-stop="copy"]').remove();
     $('#stars').innerHTML = Array.from({ length: 5 }, () => ICONS.star(17)).join('');
@@ -764,7 +893,6 @@
     drawQR($('#miniQr'), 160, true);
   }
 
-  /* ---- Live clock chip + schedule chips ---- */
   function renderChips() {
     const now = new Date();
     const time = new Intl.DateTimeFormat(T('locale'), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
@@ -775,14 +903,14 @@
     $('#chips').innerHTML = chips.join('');
   }
 
-  /* ---- Room number ---- */
-  function renderRoomChip() {
-    $('#roomChip').innerHTML = room
-      ? `${esc(T('room'))} <span class="num">${esc(room)}</span>${ICONS.pencil(12)}`
-      : `${ICONS.plus(13)}${esc(T('roomSet'))}`;
-  }
-  function refreshWaLinks() {   // keep plain hrefs in sync (fallback if JS click handling is skipped)
-    $$('[data-wa]').forEach(a => a.href = waLink(a.dataset.wa));
+  function renderRoomBar() {
+    $('#roomBar').innerHTML = room
+      ? `<span class="rb-ico">${ICONS.key(18)}</span>
+         <span class="flex flex-col leading-tight"><span class="rb-label">${esc(T('room'))}</span><span class="rb-num num">${esc(room)}</span></span>
+         <span class="rb-edit">${ICONS.pencil(13)}${esc(T('roomChange'))}</span>`
+      : `<span class="rb-ico">${ICONS.key(18)}</span>
+         <span class="rb-empty">${esc(T('roomSet'))}</span>
+         <span class="rb-edit">${ICONS.plus(14)}</span>`;
   }
 
   /* ---- Language ---- */
@@ -792,7 +920,7 @@
   }
   function setLang(next) {
     lang = I18N[next] ? next : 'en';
-    store.set(STORE_KEY, lang);
+    store.set(KEY('lang'), lang);
     document.documentElement.lang = lang;
     document.documentElement.dir = T('dir');
 
@@ -801,20 +929,17 @@
     $$('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     requestAnimationFrame(movePill);
 
-    // Hotel name: *word* becomes elegant italic
     $('#hotelName').innerHTML = esc(L(CONFIG.hotel.name)).replace(/\*(.+?)\*/g, '<em>$1</em>');
     $('#hotelTagline').textContent = L(CONFIG.hotel.tagline);
     document.title = `${plainName()} · Concierge`;
-    renderRoomChip();
-
     const h = new Date().getHours();
     $('#greeting').textContent = T(h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening');
     renderChips();
+    renderRoomBar();
+    updateFab();
 
     $('[data-stop="call"]').href = telLink();
-    $('[data-stop="wa"]').dataset.wa = '';
-    $('[data-stop="hkQuick"]').dataset.wa = T('msgCleaning');
-    refreshWaLinks();
+    $('[data-stop="wa"]').href = waUrl(hello());
 
     const dock = [];
     if (CONFIG.mapUrl) dock.push(`<a href="${esc(CONFIG.mapUrl)}" target="_blank" rel="noopener noreferrer"><span class="dico" style="background:var(--g-wifi)">${ICONS.pin(17)}</span>${esc(T('map'))}</a>`);
@@ -822,32 +947,37 @@
     $('#dock').innerHTML = dock.join('');
     $('#dock').parentElement.style.display = dock.length ? '' : 'none';
 
-    if (currentSheet) renderSheet(currentSheet);
+    if (currentSheet) rerender();
   }
 
   /* ---- Bottom sheet ---- */
   let lastFocus = null;
   function openSheet(type) {
-    lastFocus = document.activeElement;
+    if (!currentSheet) lastFocus = document.activeElement;
     currentSheet = type;
     renderSheet(type);
     $('#sheetBody').scrollTop = 0;
     document.body.classList.add('sheet-open');
     document.body.style.overflow = 'hidden';
     $('#sheet').setAttribute('aria-hidden', 'false');
-    setTimeout(() => ($('#roomInput') || $('#sheetClose')).focus({ preventScroll: true }), type === 'room' ? 380 : 60);
+    setTimeout(() => (type === 'room' ? $('#roomInput') : $('#sheetClose'))?.focus({ preventScroll: true }), type === 'room' ? 380 : 60);
   }
   function closeSheet() {
     document.body.classList.remove('sheet-open');
     document.body.style.overflow = '';
     $('#sheet').setAttribute('aria-hidden', 'true');
-    currentSheet = null;
-    pendingWa = null;
+    currentSheet = null; pendingWa = false; draftRoom = null;
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
+  function rerender() {   // re-render the open sheet without losing scroll position
+    const y = $('#sheetBody').scrollTop;
+    renderSheet(currentSheet);
+    $('#sheetBody').scrollTop = y;
+  }
+  function goTo(type) { currentSheet = type; renderSheet(type); $('#sheetBody').scrollTop = 0; }
 
-  const row = ({ icon, tint, title, sub, href, wa }) => `
-    <a class="row" ${wa != null ? waAttrs(wa) : `href="${esc(href)}" target="_blank" rel="noopener noreferrer"`}>
+  const row = ({ icon, tint, title, sub, href }) => `
+    <a class="row" href="${esc(href)}" target="_blank" rel="noopener noreferrer">
       <span class="ico" style="--tint:${tint}">${ICONS[icon](19)}</span>
       <span class="min-w-0 flex-1">
         <span class="block text-[15px] font-semibold">${esc(title)}</span>
@@ -856,18 +986,30 @@
       <span class="chev-rtl" style="color:var(--muted)">${ICONS.arrowRight(17)}</span>
     </a>`;
 
+  const stepper = (k) => qty(k)
+    ? `<span class="stepper"><button type="button" data-dec="${k}" aria-label="−">${ICONS.minus(14)}</button><b class="num">${qty(k)}</b><button type="button" data-inc="${k}" aria-label="+">${ICONS.plus(14)}</button></span>`
+    : `<button type="button" class="add-btn" data-inc="${k}" aria-label="+">${ICONS.plus(15)}</button>`;
+
+  // Sticky "Review" button at the bottom of the room-service / housekeeping sheets
+  const reviewFoot = () => cartCount()
+    ? `<button type="button" class="btn-gold split" data-goto="cart">${ICONS.bag(19)}<span>${esc(T('review'))}</span><span class="count num">${cartCount()}</span>
+         ${cartTotal() ? `<span class="pill-in num">${esc(money(cartTotal()))}</span>` : `<span class="pill-in chev-rtl">${ICONS.arrowRight(16)}</span>`}</button>`
+    : '';
+
   const HEAD = {
     wifi: ['wifi', 'var(--g-wifi)', 'wifi'], roomService: ['cloche', 'var(--g-rs)', 'rs'], reception: ['bell', 'var(--g-rec)', 'rec'],
     housekeeping: ['sparkle', 'var(--g-hk)', 'hk'], info: ['compass', 'var(--g-info)', 'info'], menu: ['menu', 'var(--g-gold)', 'menu'],
-    room: ['key', 'var(--g-gold)', 'roomTitle']
+    room: ['key', 'linear-gradient(140deg,#4A4E58,#2B2E36)', 'roomTitle'], cart: ['bag', 'var(--g-gold)', 'cart']
   };
+  const HK_TINTS = ['var(--g-hk)', 'var(--g-wifi)', 'var(--g-rec)', 'var(--g-info)', 'var(--g-rs)', 'var(--g-rec)', 'var(--g-rate)'];
 
   function renderSheet(type) {
     const [hIcon, hTint, hTitle] = HEAD[type];
     $('#sheetIco').style.setProperty('--tint', hTint);
     $('#sheetIco').innerHTML = ICONS[hIcon](20);
     $('#sheetTitle').textContent = T(hTitle);
-    const body = $('#sheetBody');
+    const body = $('#sheetBody'), foot = $('#sheetFoot');
+    foot.innerHTML = '';
 
     if (type === 'wifi') {
       const pw = CONFIG.wifi.encryption !== 'nopass';
@@ -890,21 +1032,92 @@
     if (type === 'roomService') {
       const rs = CONFIG.roomService;
       body.innerHTML = `
-        <p class="-mt-1 mb-5 text-sm" style="color:var(--muted)">${esc(T('rsTapHint'))}</p>
+        <p class="-mt-1 mb-5 text-sm" style="color:var(--muted)">${esc(T('rsHint'))}</p>
         ${rs.categories.map((cat, ci) => `
           <p class="label-sm mb-2.5 ${ci ? 'mt-6' : ''}">${esc(L(cat.name))}</p>
           <div class="list">
-            ${cat.items.map(it => `
-              <a class="list-item" ${waAttrs(T('msgOrder') + L(it.name))}>
-                <span class="flex-1 text-[14.5px] font-medium">${esc(L(it.name))}</span>
-                <span class="num text-[14px] font-bold" style="color:var(--gold-light)">${esc(it.price || '')}</span>
-                <span class="act act-gold !h-8 !w-8">${ICONS.plus(14)}</span>
-              </a>`).join('')}
+            ${cat.items.map((it, ii) => { const k = `rs-${ci}-${ii}`; return `
+              <div class="list-item ${qty(k) ? 'on' : ''}">
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[14.5px] font-medium leading-snug">${esc(L(it.name))}</span>
+                  <span class="mt-0.5 block text-[13px] font-bold" style="color:var(--gold-light)"><span class="num">${it.price ? esc(money(it.price)) : esc(T('onRequest'))}</span></span>
+                </span>
+                ${stepper(k)}
+              </div>`; }).join('')}
           </div>`).join('')}
-        <div class="mt-6 space-y-3">
-          <a class="btn-gold" ${waAttrs(T('msgOrderAny'))}>${ICONS.whatsapp(19)}<span>${esc(T('orderWa'))}</span></a>
-          ${rs.menuUrl ? `<a class="btn-ghost" href="${esc(rs.menuUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.doc(18)}<span>${esc(T('fullMenu'))}</span></a>` : ''}
+        ${rs.menuUrl ? `<a class="btn-ghost mt-6" href="${esc(rs.menuUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.doc(18)}<span>${esc(T('fullMenu'))}</span></a>` : ''}`;
+      foot.innerHTML = reviewFoot();
+    }
+
+    if (type === 'housekeeping') {
+      body.innerHTML = `
+        <p class="-mt-1 mb-5 text-sm" style="color:var(--muted)">${esc(T('hkHint'))}</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          ${CONFIG.housekeeping.map((it, i) => { const k = `hk-${i}`; return `
+            <button type="button" class="card-sm ${qty(k) ? 'on' : ''} flex ${it.wide ? 'col-span-2 flex-row items-center' : 'flex-col'} gap-3 p-4 text-start" data-toggle="${k}" aria-pressed="${!!qty(k)}">
+              <span class="ico" style="--tint:${HK_TINTS[i % HK_TINTS.length]}">${(ICONS[it.icon] || ICONS.sparkle)(20)}</span>
+              <span class="text-[14px] font-semibold leading-snug" style="padding-inline-end:22px">${esc(L(it.name))}</span>
+              <span class="tick">${ICONS.check(13)}</span>
+            </button>`; }).join('')}
         </div>`;
+      foot.innerHTML = reviewFoot();
+    }
+
+    if (type === 'cart') {
+      const rs = cartKeys('rs'), hk = cartKeys('hk');
+      if (!rs.length && !hk.length) {
+        body.innerHTML = `
+          <div class="py-6 text-center">
+            <div class="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-[22px]" style="background:rgba(255,255,255,.08);color:var(--muted)">${ICONS.bag(28)}</div>
+            <p class="text-sm" style="color:var(--muted)">${esc(T('emptyCart'))}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" class="card-sm flex flex-col items-center gap-2.5 p-4" data-goto="roomService"><span class="ico" style="--tint:var(--g-rs)">${ICONS.cloche(20)}</span><span class="text-[12.5px] font-semibold">${esc(T('addFood'))}</span></button>
+            <button type="button" class="card-sm flex flex-col items-center gap-2.5 p-4" data-goto="housekeeping"><span class="ico" style="--tint:var(--g-hk)">${ICONS.sparkle(20)}</span><span class="text-[12.5px] font-semibold">${esc(T('addHk'))}</span></button>
+          </div>`;
+        return;
+      }
+      const roomVal = draftRoom ?? room;
+      body.innerHTML = `
+        <p class="-mt-1 mb-5 text-sm" style="color:var(--muted)">${esc(T('checkHint'))}</p>
+        ${rs.length ? `
+          <div class="mb-2.5 flex items-center justify-between"><p class="label-sm">${esc(T('rs'))}</p>
+            <button type="button" class="text-xs font-semibold" style="color:var(--muted)" data-goto="roomService">+ ${esc(T('addFood'))}</button></div>
+          <div class="list">
+            ${rs.map(k => { const it = CATALOG[k].item; return `
+              <div class="list-item">
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[14px] font-medium leading-snug">${esc(L(it.name))}</span>
+                  <span class="mt-0.5 block text-[12.5px] font-bold" style="color:var(--gold-light)"><span class="num">${it.price ? esc(money(it.price * cart[k])) : esc(T('onRequest'))}</span></span>
+                </span>
+                ${stepper(k)}
+              </div>`; }).join('')}
+          </div>
+          ${cartTotal() ? `<div class="total-row mt-2.5"><span>${esc(T('total'))}</span><span class="num" style="color:var(--gold-light)">${esc(money(cartTotal()))}</span></div>` : ''}` : ''}
+        ${hk.length ? `
+          <div class="mb-2.5 flex items-center justify-between ${rs.length ? 'mt-6' : ''}"><p class="label-sm">${esc(T('hk'))}</p>
+            <button type="button" class="text-xs font-semibold" style="color:var(--muted)" data-goto="housekeeping">+ ${esc(T('addHk'))}</button></div>
+          <div class="list">
+            ${hk.map(k => { const it = CATALOG[k].item; return `
+              <div class="list-item">
+                <span class="ico" style="--tint:var(--g-hk)">${(ICONS[it.icon] || ICONS.sparkle)(18)}</span>
+                <span class="min-w-0 flex-1 text-[14px] font-medium">${esc(L(it.name))}</span>
+                <button type="button" class="x-btn" data-dec="${k}" aria-label="${esc(T('close'))}">${ICONS.close(14)}</button>
+              </div>`; }).join('')}
+          </div>` : ''}
+
+        <p class="label-sm mb-2.5 mt-6">${esc(T('roomTitle'))}</p>
+        <input id="cartRoom" class="field room-input sm" type="text" inputmode="numeric" maxlength="10" autocomplete="off"
+               value="${esc(roomVal)}" placeholder="${esc(T('roomPh'))}" aria-label="${esc(T('roomTitle'))}">
+
+        <p class="label-sm mb-2.5 mt-6">${esc(T('note'))}</p>
+        <textarea id="cartNote" class="field" maxlength="400" placeholder="${esc(T('notePh'))}">${esc(cartNote)}</textarea>
+        <button type="button" class="link-btn" id="clearCart">${esc(T('clear'))}</button>`;
+      foot.innerHTML = `<button type="button" id="sendBtn" class="btn-gold btn-wa">${ICONS.whatsapp(20)}<span>${esc(T('send'))}</span></button>`;
+      $('#cartRoom').addEventListener('input', (e) => { draftRoom = e.target.value; e.target.classList.remove('invalid'); });
+      $('#cartNote').addEventListener('input', (e) => { cartNote = e.target.value; });
+      $('#clearCart').addEventListener('click', () => { cart = {}; cartNote = ''; saveCart(); updateFab(); rerender(); });
+      $('#sendBtn').addEventListener('click', sendOrder);
     }
 
     if (type === 'info') {
@@ -925,33 +1138,19 @@
         </div>`;
     }
 
-    if (type === 'housekeeping') {
-      body.innerHTML = `
-        <p class="-mt-1 mb-5 text-sm" style="color:var(--muted)">${esc(T('hkIntro'))}</p>
-        <div class="grid grid-cols-2 gap-2.5">
-          ${[['sparkle', 'hkCleaning', 'msgCleaning', 'var(--g-hk)'], ['towel', 'hkTowels', 'msgTowels', 'var(--g-wifi)'],
-             ['soap', 'hkToiletries', 'msgToiletries', 'var(--g-rec)'], ['pillow', 'hkPillows', 'msgPillows', 'var(--g-info)']]
-            .map(([ic, t, m, g]) => `
-            <a class="card-sm flex flex-col gap-3 p-4" ${waAttrs(T(m))}>
-              <span class="ico" style="--tint:${g}">${ICONS[ic](20)}</span>
-              <span class="text-[14px] font-semibold">${esc(T(t))}</span>
-            </a>`).join('')}
-        </div>
-        <div class="mt-3">${row({ icon: 'wrench', tint: 'var(--g-rate)', title: T('hkMaint'), wa: T('msgMaint') })}</div>`;
-    }
-
     if (type === 'reception') {
       body.innerHTML = `
         <p class="-mt-1 mb-5 text-sm" style="color:var(--muted)">${esc(T('receptionIntro'))}</p>
         <div class="grid grid-cols-2 gap-2.5">
           <a class="card-sm flex flex-col items-center gap-2 py-5" style="background:var(--g-gold);color:#241A02;border:0" href="${esc(telLink())}">
             ${ICONS.phone(26)}<span class="text-[14px] font-bold">${esc(T('callFull'))}</span></a>
-          <a class="card-sm flex flex-col items-center gap-2 py-5 text-white" style="background:linear-gradient(140deg,#4BE08E,var(--whatsapp) 60%,#138A4C);border:0" ${waAttrs('')}>
+          <a class="card-sm flex flex-col items-center gap-2 py-5 text-white" style="background:linear-gradient(140deg,#4BE08E,var(--whatsapp) 60%,#138A4C);border:0"
+             href="${esc(waUrl(hello()))}" data-wa="" target="_blank" rel="noopener noreferrer">
             ${ICONS.whatsapp(28)}<span class="text-[14px] font-bold">${esc(T('waFull'))}</span></a>
         </div>
-        <div class="mt-3 space-y-2.5">
-          ${row({ icon: 'sparkle', tint: 'var(--g-hk)', title: T('hkCleaning'), wa: T('msgCleaning') })}
-          ${row({ icon: 'wrench', tint: 'var(--g-rate)', title: T('hkMaint'), wa: T('msgMaint') })}
+        <div class="mt-3 grid grid-cols-2 gap-2.5">
+          <button type="button" class="card-sm flex flex-col items-center gap-2.5 p-4" data-goto="roomService"><span class="ico" style="--tint:var(--g-rs)">${ICONS.cloche(20)}</span><span class="text-[12.5px] font-semibold">${esc(T('rs'))}</span></button>
+          <button type="button" class="card-sm flex flex-col items-center gap-2.5 p-4" data-goto="housekeeping"><span class="ico" style="--tint:var(--g-hk)">${ICONS.sparkle(20)}</span><span class="text-[12.5px] font-semibold">${esc(T('hk'))}</span></button>
         </div>`;
     }
 
@@ -959,24 +1158,18 @@
       body.innerHTML = `
         <p class="-mt-1 mb-5 text-sm" style="color:var(--muted)">${esc(T('roomAsk'))}</p>
         <form id="roomForm" class="space-y-3" autocomplete="off">
-          <input id="roomInput" class="room-input" type="text" inputmode="numeric" maxlength="10" enterkeyhint="done"
+          <input id="roomInput" class="field room-input" type="text" inputmode="numeric" maxlength="10" enterkeyhint="done"
                  value="${esc(room)}" placeholder="${esc(T('roomPh'))}" aria-label="${esc(T('roomTitle'))}">
           <button type="submit" class="btn-gold">${ICONS.check(18)}<span>${esc(T('save'))}</span></button>
-          ${pendingWa != null ? `<button type="button" id="roomSkip" class="btn-ghost">${esc(T('skip'))}</button>` : ''}
         </form>`;
       $('#roomForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const v = cleanRoom($('#roomInput').value);
-        if (!v) { $('#roomInput').focus(); return; }
-        room = v; store.set(ROOM_KEY, room);
-        renderRoomChip(); refreshWaLinks();
-        const msg = pendingWa; pendingWa = null;
+        const input = $('#roomInput'), v = cleanRoom(input.value);
+        if (!v) { input.classList.remove('invalid'); void input.offsetWidth; input.classList.add('invalid'); input.focus(); return; }
+        saveRoom(v);
+        const openChat = pendingWa;
         closeSheet(); toast(T('roomSaved'));
-        if (msg != null) window.open(waLink(msg), '_blank', 'noopener');
-      });
-      $('#roomSkip')?.addEventListener('click', () => {
-        const msg = pendingWa; pendingWa = null; closeSheet();
-        window.open(waLink(msg), '_blank', 'noopener');
+        if (openChat) window.open(waUrl(hello()), '_blank', 'noopener');
       });
     }
 
@@ -994,11 +1187,31 @@
           ${CONFIG.mapUrl ? row({ icon: 'pin', tint: 'var(--g-wifi)', title: T('map'), href: CONFIG.mapUrl }) : ''}
           ${CONFIG.instagramUrl ? row({ icon: 'instagram', tint: 'linear-gradient(140deg,#FFC46B,#F0596E 50%,#9B4DCA)', title: T('instagram'), href: CONFIG.instagramUrl }) : ''}
         </div>`;
-      $$('[data-goto]', body).forEach(b => b.addEventListener('click', () => {
-        const a = b.dataset.goto;
-        if (a === 'rate') { closeSheet(); goRate(); } else { currentSheet = a; renderSheet(a); $('#sheetBody').scrollTop = 0; }
-      }));
     }
+  }
+
+  function saveRoom(v) {
+    room = v; draftRoom = null;
+    store.set(KEY('room'), room);
+    renderRoomBar();
+    $('[data-stop="wa"]').href = waUrl(hello());
+  }
+
+  // Verified send: review screen → room check → WhatsApp with the full itemised message
+  function sendOrder() {
+    const input = $('#cartRoom');
+    const r = cleanRoom(input.value);
+    if (!r && CONFIG.requireRoomNumber) {
+      input.classList.remove('invalid'); void input.offsetWidth; input.classList.add('invalid');
+      input.focus(); input.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      toast(T('roomNeeded'), false);
+      return;
+    }
+    if (r) saveRoom(r);
+    window.open(waUrl(buildOrderMessage(r)), '_blank', 'noopener');
+    cart = {}; cartNote = ''; saveCart(); updateFab();
+    closeSheet();
+    toast(T('sent'));
   }
 
   /* ---- Wi-Fi QR ---- */
@@ -1045,7 +1258,7 @@
     el.innerHTML = `<span style="color:${ok ? '#16A34A' : '#DC2626'}">${ok ? ICONS.check(16) : ICONS.close(16)}</span><span>${esc(msg)}</span>`;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
   }
 
   function goRate() {
@@ -1062,35 +1275,51 @@
   $$('.tile[data-action]').forEach(tile => {
     tile.addEventListener('click', (e) => {
       const inline = e.target.closest('[data-stop]');
-      if (inline) { if (inline.dataset.stop === 'copy') copyPassword(); return; }
+      if (inline) {
+        if (inline.dataset.stop === 'copy') copyPassword();
+        if (inline.dataset.stop === 'hkQuick') { setQty('hk-0', 1); toast(`${T('added')}: ${L(CONFIG.housekeeping[0].name)}`); }
+        return;
+      }
       activate(tile);
     });
     tile.addEventListener('keydown', (e) => {
       if ((e.key === 'Enter' || e.key === ' ') && e.target === tile) { e.preventDefault(); activate(tile); }
     });
   });
-  $('#menuBtn').addEventListener('click', () => openSheet('menu'));
-  $('#roomChip').addEventListener('click', () => openSheet('room'));
-  // Every WhatsApp link: build the message at tap time (with the latest room number);
-  // if the room number is missing, ask for it first.
+
+  // Steppers, toggles and in-sheet navigation (event delegation)
+  $('#sheet').addEventListener('click', (e) => {
+    const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]'), tog = e.target.closest('[data-toggle]'), go = e.target.closest('[data-goto]');
+    if (inc) { setQty(inc.dataset.inc, qty(inc.dataset.inc) + 1); if (navigator.vibrate) navigator.vibrate(6); rerender(); }
+    else if (dec) { setQty(dec.dataset.dec, qty(dec.dataset.dec) - 1); rerender(); }
+    else if (tog) { setQty(tog.dataset.toggle, qty(tog.dataset.toggle) ? 0 : 1); if (navigator.vibrate) navigator.vibrate(6); rerender(); }
+    else if (go) { const a = go.dataset.goto; if (a === 'rate') { closeSheet(); goRate(); } else goTo(a); }
+  });
+
+  // Direct WhatsApp chat (Reception): ask for the room number first if it's missing
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-wa]');
     if (!a) return;
     e.preventDefault(); e.stopPropagation();
-    if (!room && CONFIG.askRoomBeforeWhatsApp) { pendingWa = a.dataset.wa; openSheet('room'); return; }
-    window.open(waLink(a.dataset.wa), '_blank', 'noopener');
+    if (!room && CONFIG.requireRoomNumber) { pendingWa = true; currentSheet ? goTo('room') : openSheet('room'); return; }
+    window.open(waUrl(hello()), '_blank', 'noopener');
   }, true);
+
+  $('#menuBtn').addEventListener('click', () => openSheet('menu'));
+  $('#roomBar').addEventListener('click', () => openSheet('room'));
+  $('#cartFab').addEventListener('click', () => openSheet('cart'));
   $$('.seg button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   $('#sheetClose').addEventListener('click', closeSheet);
   $('#backdrop').addEventListener('click', closeSheet);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && currentSheet) closeSheet(); });
   addEventListener('resize', movePill);
-  setInterval(renderChips, 30000);   // keep the clock fresh
+  setInterval(renderChips, 30000);
 
   // Swipe down to dismiss the sheet on phones
   (() => {
     const sheet = $('#sheet'); let y0 = null, dy = 0;
     sheet.addEventListener('touchstart', e => {
+      if (e.target.closest('input, textarea')) return;
       if ($('#sheetBody').scrollTop > 0 && $('#sheetBody').contains(e.target)) return;
       y0 = e.touches[0].clientY; dy = 0; sheet.style.transition = 'none';
     }, { passive: true });
