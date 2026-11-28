@@ -3,16 +3,29 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#efe4d1" />
-<title>Ikatna – Le Palais Gourmand | QR offline</title>
+<meta name="theme-color" content="#2b5546" />
+<meta name="description" content="Menu digital, commande par QR code et avis client – Le Palais Gourmand, propulsé par Ikatna." />
+<title>Le Palais Gourmand · Menu & Commande | Ikatna</title>
 
-<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
 
-<!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Playfair Display"', 'Cairo', 'serif'],
+          body: ['Inter', 'Cairo', 'system-ui', 'sans-serif'],
+          brand: ['"Bitcount Single"', 'Inter', 'monospace']
+        }
+      }
+    }
+  };
+</script>
+
 <!-- Built-in QR generator: works offline -->
 <script>
 /*
@@ -1298,554 +1311,361 @@ module.exports = QRCode;
 })(window);
 </script>
 
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          morocco: {
-            bg: '#0d090a',
-            surface: '#181013',
-            border: '#451a1a',
-            red: '#991b1b',
-            green: '#065f46'
-          },
-          royalgray: {
-            card: '#1e2530',
-            border: '#334155',
-            hover: '#263040'
-          },
-          gold: { 300: '#fde047', 400: '#facc15', 500: '#eab308', 600: '#ca8a04' }
-        },
-        fontFamily: {
-          display: ['"Playfair Display"', 'Cairo', 'serif'],
-          body: ['Inter', 'Cairo', 'system-ui', 'sans-serif'],
-          brand: ['"Bitcount Single"', 'Inter', 'monospace']
-        }
-      }
-    }
-  };
-</script>
-
 <style>
-  html { scroll-behavior: smooth; }
-  body {
-    background-color: #0d090a !important;
-    background-image: 
-      radial-gradient(circle at 10% 15%, rgba(153, 27, 27, 0.22) 0%, transparent 45%),
-      radial-gradient(circle at 90% 85%, rgba(6, 95, 70, 0.2) 0%, transparent 45%),
-      linear-gradient(135deg, #0d090a 0%, #160e10 100%);
-    background-attachment: fixed;
-    font-family: 'Inter', 'Cairo', sans-serif;
+  /* ============================================================
+     IKATNA · warm Moroccan palette (single source of truth)
+     ============================================================ */
+  :root {
+    color-scheme: light;
+    --cream: #efe5d4;
+    --paper: #f8f0e2;
+    --paper-2: #eee3d1;
+    --sand: #e7dac4;
+    --line: #dccdb5;
+    --ink: #39352d;
+    --muted: #70695e;
+    --forest: #2b5546;
+    --forest-deep: #1f4337;
+    --red: #a8323e;
+    --red-dark: #842631;
+    --gold: #b9843b;
+    --gold-soft: #e8bd68;
+    /* Ikatna brand badge */
+    --ik-green: #2f4538;
+    --ik-green-2: #263a2f;
+    --ik-gold: #e6c35c;
+    --ik-cream: #f3ecd9;
+    --ik-text: #e9e3d2;
   }
 
-  html[lang="ar"] body { font-family: 'Cairo', sans-serif; direction: rtl; }
-  html[lang="fr"] body, html[lang="en"] body { font-family: 'Inter', sans-serif; direction: ltr; }
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(circle at 8% 8%, rgba(190,126,75,.16), transparent 34%),
+      radial-gradient(circle at 92% 34%, rgba(73,125,94,.13), transparent 36%),
+      repeating-linear-gradient(45deg, rgba(177,139,83,.035) 0 1px, transparent 1px 36px),
+      repeating-linear-gradient(-45deg, rgba(177,139,83,.025) 0 1px, transparent 1px 36px),
+      linear-gradient(145deg, #f5ecdd 0%, #eae0cf 100%);
+    background-attachment: fixed;
+    font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+  }
+  html[lang="ar"] body { font-family: 'Cairo', system-ui, sans-serif; }
+  html[lang="ar"] .font-display { font-family: 'Cairo', serif; font-style: normal !important; }
 
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 
-  .card-desserts { background: #1e2530; border-left: 5px solid #991b1b; }
-  .card-mains { background: #1e2530; border-left: 5px solid #eab308; }
-  .card-salads { background: #1e2530; border-left: 5px solid #065f46; }
-  .card-drinks { background: #1e2530; border-left: 5px solid #3b82f6; }
+  /* ---------- Top flag stripe ---------- */
+  .flag-stripe { background: linear-gradient(90deg, var(--red) 0%, var(--gold) 50%, var(--forest) 100%); }
 
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; color: #f4e8d1;
+    background-color: var(--forest);
+    border-bottom: 4px solid var(--red);
+    box-shadow: 0 10px 26px rgba(80,42,37,.13);
+  }
+  .hero-photo, .hero-shade, .hero-zellige { pointer-events: none; }
+  .hero-photo { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .22; mix-blend-mode: overlay; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(31,67,55,.95), rgba(43,85,70,.62) 55%, rgba(43,85,70,.25)); }
+  .hero-zellige {
+    position: absolute; inset: 0; opacity: .08;
+    background-image:
+      repeating-linear-gradient(45deg, #ffe2a0 0 1px, transparent 1px 22px),
+      repeating-linear-gradient(-45deg, #ffe2a0 0 1px, transparent 1px 22px);
+  }
+  .hero-title { color: #ffe2a0; text-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .hero-title-wrap { position: relative; padding: .6rem 1.6rem .2rem; }
+  .hero-title-wrap::before, .hero-title-wrap::after {
+    content: "✦"; position: absolute; top: 1.35rem; color: #e46a74; font-size: .95rem;
+  }
+  .hero-title-wrap::before { left: 0; }
+  .hero-title-wrap::after { right: 0; }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: .45rem; margin-top: .7rem;
+    border: 1px solid rgba(255,225,166,.42); border-radius: 999px;
+    background: rgba(20,55,44,.58); padding: .32rem .85rem;
+    color: #ffedc6; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  }
+  html[lang="ar"] .hero-kicker { letter-spacing: 0; font-size: 11px; }
+
+  /* ---------- Ikatna wordmark & badge (matches brand badge) ---------- */
+  .ik-word { font-family: 'Bitcount Single', 'Inter', monospace; font-weight: 600; letter-spacing: .06em; line-height: 1; }
+  .ik-word .g { color: var(--ik-gold); }
+  .ik-word .c { color: var(--ik-cream); }
+
+  .ik-badge {
+    display: inline-flex; align-items: center; gap: .8rem;
+    padding: .7rem 1.15rem .7rem 1rem;
+    border-radius: 1rem;
+    background: linear-gradient(180deg, var(--ik-green) 0%, var(--ik-green-2) 100%);
+    border: 1px solid rgba(233,227,210,.55);
+    box-shadow: 0 14px 28px -10px rgba(31,45,37,.55), 0 2px 4px rgba(31,45,37,.18), inset 0 1px rgba(255,255,255,.06);
+    text-decoration: none; direction: ltr;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .ik-badge:hover { transform: translateY(-1px); box-shadow: 0 18px 32px -12px rgba(31,45,37,.6), 0 2px 4px rgba(31,45,37,.18); }
+  .ik-mark { width: 18px; height: 18px; flex-shrink: 0; shape-rendering: crispEdges; }
+  .ik-pb {
+    color: var(--ik-text); font-family: 'Inter', sans-serif; font-weight: 400;
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;
+  }
+  html[lang="ar"] .ik-pb { font-family: 'Cairo', sans-serif; letter-spacing: 0; font-size: 12px; text-transform: none; }
+  .ik-divider { width: 1px; align-self: stretch; margin: .1rem 0; background: rgba(233,227,210,.45); }
+  .ik-badge .ik-word { font-size: 26px; }
+
+  /* ---------- Language switch / tabs / pills ---------- */
+  .lang-wrap { background: rgba(20,55,44,.7); border: 1px solid rgba(255,225,166,.3); }
+  .lang-btn { color: #f4e8d1; }
+  .lang-btn.active { background: var(--paper); color: var(--forest); font-weight: 700; }
+  .lang-wrap-light { background: var(--paper-2); border: 1px solid var(--line); }
+  .lang-wrap-light .lang-btn { color: var(--muted); }
+  .lang-wrap-light .lang-btn.active { background: var(--forest); color: #f4e9d6; }
+
+  .navbar { background: rgba(242,233,218,.96); border-bottom: 1px solid var(--line); box-shadow: 0 5px 18px rgba(66,57,42,.08); }
+  .tabs { background: var(--sand); border: 1px solid var(--line); }
+  .tab { color: var(--muted); }
+  .tab[aria-selected="true"] { background: var(--forest); color: #f4e9d6; box-shadow: 0 3px 10px rgba(43,85,70,.25); }
+
+  .pill { background: var(--paper); color: #4b5147; border: 1px solid var(--line); transition: all .2s; }
+  .pill:hover { border-color: var(--gold); }
+  .pill[aria-pressed="true"] { background: var(--red); border-color: var(--red-dark); color: #fff8ed; font-weight: 700; }
+
+  /* ---------- Dish cards ---------- */
   .dish-card {
-    border: 1px solid #334155;
+    background: linear-gradient(145deg, #f8f0e2 0%, #eee3d1 100%);
+    border: 1px solid var(--line);
+    border-top: 2px solid rgba(168,50,62,.38);
     border-radius: 1.25rem;
-    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5);
-    transition: transform .15s ease, border-color .15s ease;
+    box-shadow: 0 8px 22px rgba(67,55,37,.09), inset 0 1px rgba(255,255,255,.9);
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    animation: rise .35s ease both;
   }
-  .dish-card:hover { border-color: #eab308; transform: translateY(-2px); }
+  .dish-card:hover { border-color: #c79b5b; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(94,73,42,.13); }
+  .dish-card.in-cart { border-color: var(--forest); box-shadow: 0 0 0 2px rgba(43,85,70,.18), 0 8px 22px rgba(67,55,37,.09); }
+  .card-desserts { border-inline-start: 5px solid #c27661; }
+  .card-mains    { border-inline-start: 5px solid var(--red); }
+  .card-salads   { border-inline-start: 5px solid #6b9477; }
+  .card-drinks   { border-inline-start: 5px solid #779cb4; }
+  .dish-photo { border: 1px solid #d8bd8d; box-shadow: 0 4px 12px rgba(56,48,36,.12); background: var(--sand); }
+  .dish-name { color: var(--ink); }
+  .dish-desc { color: #5f5a50; }
+  .dish-meta { color: #6d665b; }
+  .dish-sep { border-top: 1px solid #e1d4c0; }
+  .price-tag { color: var(--red-dark); background: rgba(185,132,59,.14); border: 1px solid rgba(185,132,59,.35); }
+  .qty-box { background: var(--paper); border: 1px solid var(--line); color: var(--forest); }
+  .qty-box button { width: 1.6rem; height: 1.6rem; border-radius: .5rem; }
+  .qty-box button:hover { background: var(--sand); }
 
-  .btn-gold-badge {
-    background: linear-gradient(135deg, #fef08a 0%, #eab308 100%);
-    color: #0d090a;
-    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.3);
-    font-weight: 700;
+  .diabetic-badge {
+    display: inline-flex; align-items: center; gap: .3rem;
+    background: #d7d5d1; color: #34332f; border: 1px solid #77746e;
+    box-shadow: inset 0 1px rgba(255,255,255,.55);
+    line-height: 1.35;
   }
-
-  .pill { background: #181013; color: #cbd5e1; border: 1px solid #451a1a; transition: all .2s; }
-  .pill[aria-pressed="true"] { background: #eab308 !important; color: #0d090a !important; font-weight: 700; border-color: #facc15; }
-
-  .lang-btn { background: #181013; color: #cbd5e1; border: 1px solid #451a1a; }
-  .lang-btn.active { background: #eab308; color: #0d090a; font-weight: 700; border-color: #facc15; }
-
-  .tab-on { background: #eab308; color: #0d090a; font-weight: 700; }
-  .brand-font { font-family: 'Bitcount Single', 'Inter', monospace; font-weight: 600; letter-spacing: .12em; }
-
-  .star svg { fill: transparent; stroke: #94a3b8; transition: fill .2s, stroke .2s; cursor: pointer; }
-  .star.on svg { fill: #eab308; stroke: #eab308; filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.5)); }
-
-  .chip { border: 1px solid #451a1a; background: #181013; color: #cbd5e1; transition: all .15s ease; }
-  .chip[aria-pressed="true"] { background: rgba(234,179,8,0.25); border-color: #eab308; color: #fef08a; }
+  .diabetic-badge > span:first-child { color: #3d5548; font-weight: 900; }
 
   details > summary { list-style: none; cursor: pointer; }
   details > summary::-webkit-details-marker { display: none; }
   details[open] .chev { transform: rotate(180deg); }
   .chev { transition: transform .2s ease; }
 
-  #qrcode img, #qrcode canvas { width: 220px !important; height: 220px !important; max-width: 100%; margin: 0 auto; display: block; border-radius: 0.35rem; image-rendering: pixelated; }
+  .btn-gold {
+    color: #253a30; font-weight: 700;
+    background: linear-gradient(135deg, #f8df9b 0%, #e8bd68 52%, #c99443 100%);
+    box-shadow: 0 5px 13px rgba(166,119,48,.22);
+    transition: filter .15s ease, transform .1s ease;
+  }
+  .btn-gold:hover { filter: brightness(1.04); }
+  .btn-gold:active, .btn-soft:active { transform: scale(.97); }
+  .btn-soft { color: #355345; background: var(--paper-2); border: 1px solid var(--line); font-weight: 700; }
 
-  /* Moroccan-inspired zellige, warm gold details and softer food cards */
-  body {
-    background-image:
-      radial-gradient(circle at 10% 15%, rgba(153, 27, 27, 0.24) 0%, transparent 45%),
-      radial-gradient(circle at 90% 85%, rgba(6, 95, 70, 0.22) 0%, transparent 45%),
-      repeating-linear-gradient(45deg, rgba(234,179,8,.035) 0 1px, transparent 1px 28px),
-      repeating-linear-gradient(-45deg, rgba(234,179,8,.025) 0 1px, transparent 1px 28px),
-      linear-gradient(135deg, #0d090a 0%, #1c1012 100%) !important;
+  /* ---------- Review ---------- */
+  .panel-card {
+    background: linear-gradient(145deg, #f8f0e2, #eee3d1);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 26px rgba(68,56,39,.10);
   }
-  header {
-    min-height: 205px;
-    background-image: radial-gradient(ellipse at 50% 115%, rgba(234,179,8,.18), transparent 55%);
+  .field { background: #f2e8d8; color: var(--ink); border: 1px solid #d8c9b3; }
+  .field::placeholder { color: #958d80; }
+  .field:focus { outline: none; border-color: var(--forest); box-shadow: 0 0 0 3px rgba(43,85,70,.15); }
+  .field-label { color: var(--red-dark); }
+  .star svg { fill: transparent; stroke: #ad8a50; transition: fill .2s, stroke .2s, transform .15s; }
+  .star:hover svg { transform: scale(1.08); }
+  .star.on svg { fill: #d49b38; stroke: #d49b38; filter: drop-shadow(0 0 6px rgba(212,155,56,.45)); }
+  .box-positive { background: #edf5e9; border: 1px solid #c8dfc1; }
+  .box-negative { background: #fbf0e9; border: 1px solid rgba(168,50,62,.32); }
+  .chip { color: #526158; background: var(--paper); border: 1px solid #e0d2be; transition: all .15s ease; }
+  .chip[aria-pressed="true"] { color: #244c3c; background: #e1efe3; border-color: #86ae91; }
+  .btn-wa { background: #1fa95f; color: #f7f0e5; box-shadow: 0 5px 14px rgba(32,185,104,.22); }
+  .btn-wa:hover { background: #169b55; }
+
+  /* ---------- Cart bar & modals ---------- */
+  .cart-inner { background: rgba(246,237,222,.98); border: 1px solid #d8c294; box-shadow: 0 -8px 26px rgba(54,48,36,.16); }
+  .table-chip { background: var(--paper-2); border: 1px solid var(--line); }
+  .modal-backdrop { background: rgba(50,40,29,.66); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .modal-card {
+    background: linear-gradient(145deg, #f8f0e2, #eadfce);
+    border: 1px solid #d9c6a6; border-top: 3px solid var(--red);
+    box-shadow: 0 18px 50px rgba(25,33,27,.25);
+    animation: pop .22s ease both;
   }
-  .hero-title-wrap { position: relative; padding: .85rem .5rem .35rem; }
-  .hero-title-wrap::before, .hero-title-wrap::after {
-    content: "✦"; position: absolute; top: 50%; transform: translateY(-50%);
-    color: rgba(250,204,21,.62); font-size: 1rem;
-  }
-  .hero-title-wrap::before { left: 1%; }
-  .hero-title-wrap::after { right: 1%; }
-  .hero-kicker {
-    display: inline-flex; align-items: center; gap: .45rem; margin-top: .55rem;
-    border: 1px solid rgba(234,179,8,.35); border-radius: 999px;
-    background: rgba(13,9,10,.62); padding: .32rem .8rem;
-    color: #fde68a; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
-  }
-  .dish-card {
-    background: linear-gradient(145deg, rgba(38,48,64,.98), rgba(24,16,19,.98));
-    border-color: rgba(148,163,184,.22);
-    box-shadow: 0 12px 28px -12px rgba(0,0,0,.8), inset 0 1px rgba(255,255,255,.035);
-  }
-  .dish-card:hover { border-color: rgba(250,204,21,.75); box-shadow: 0 16px 32px -14px rgba(234,179,8,.17); }
-  .dish-photo { border: 1px solid rgba(250,204,21,.28); box-shadow: 0 5px 16px rgba(0,0,0,.38); }
-  .pill { box-shadow: inset 0 1px rgba(255,255,255,.035); }
-  .btn-gold-badge { background: linear-gradient(135deg, #fff1a8 0%, #facc15 48%, #ca8a04 100%); }
-  #qrStatus { min-height: 1rem; }
-  #qrModal .qr-paper { background: radial-gradient(circle at 50% 0%, #fffdf5, #fff 65%); }
-  #qrModal { overflow-y: auto; }
   #qrModal .qr-dialog { max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); overflow-y: auto; overscroll-behavior: contain; }
-  #qrcode { min-width: 0 !important; min-height: 0 !important; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-  }
+  .qr-paper { background: #fbf3e5; border: 1px solid #dfcfb5; }
+  #qrcode canvas { width: 220px; height: 220px; max-width: 100%; display: block; margin: 0 auto; border-radius: .35rem; image-rendering: pixelated; }
 
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes pop  { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes bump { 50% { transform: scale(1.12); } }
+  .bump { animation: bump .3s ease; }
 
-  /* IKATNA warm Moroccan palette: brighter, calmer and easier to read */
-  :root {
-    color-scheme: light;
-    --ikatna-ivory: #f7f2e8;
-    --ikatna-paper: #fffdf8;
-    --ikatna-sand: #eee4d3;
-    --ikatna-forest: #285344;
-    --ikatna-forest-deep: #1f4338;
-    --ikatna-terracotta: #b85f49;
-    --ikatna-gold: #bd8734;
-    --ikatna-ink: #293b34;
-    --ikatna-muted: #68776e;
-    --ikatna-line: #e5d7c2;
-  }
-  body {
-    color: var(--ikatna-ink) !important;
-    background-color: var(--ikatna-ivory) !important;
-    background-image:
-      radial-gradient(circle at 8% 8%, rgba(190,126,75,.14), transparent 32%),
-      radial-gradient(circle at 92% 34%, rgba(73,125,94,.12), transparent 34%),
-      repeating-linear-gradient(45deg, rgba(177,139,83,.035) 0 1px, transparent 1px 34px),
-      linear-gradient(145deg, #faf6ee 0%, #f2eadc 100%) !important;
-    background-attachment: fixed;
-  }
-  header {
-    background-color: var(--ikatna-forest) !important;
-    border-color: #c9a66d !important;
-    box-shadow: 0 10px 28px rgba(38,72,57,.18) !important;
-  }
-  header > .absolute.inset-0.bg-gradient-to-t {
-    background-image: linear-gradient(to top, rgba(31,67,56,.94), rgba(40,83,68,.60), rgba(40,83,68,.20)) !important;
-  }
-  header .hero-title-wrap h1 { color: #ffe2a0 !important; }
-  header #heroSub { color: #f4eee1 !important; }
-  .hero-kicker {
-    color: #ffedc6 !important;
-    background: rgba(20,55,44,.58) !important;
-    border-color: rgba(255,225,166,.42) !important;
-  }
-  .sticky.top-0 {
-    background: rgba(248,244,235,.96) !important;
-    border-color: var(--ikatna-line) !important;
-    box-shadow: 0 5px 18px rgba(66,57,42,.08) !important;
-  }
-  .sticky.top-0 .grid {
-    background: #eee6d8 !important;
-    border-color: #dfd0b9 !important;
-  }
-  .tab-on {
-    background: var(--ikatna-forest) !important;
-    color: #fffaf0 !important;
-  }
-  #tabBtnReview:not(.tab-on) { color: #65766b !important; }
-  .pill, .lang-btn {
-    color: #4b5b50 !important;
-    background: #fffdf8 !important;
-    border-color: #ded1bd !important;
-  }
-  .pill[aria-pressed="true"], .lang-btn.active {
-    background: var(--ikatna-forest) !important;
-    color: #fff !important;
-    border-color: var(--ikatna-forest) !important;
-  }
-  .dish-card {
-    color: var(--ikatna-ink) !important;
-    background: linear-gradient(145deg, #fffefa 0%, #f4ecdf 100%) !important;
-    border: 1px solid #e3d7c5 !important;
-    box-shadow: 0 8px 22px rgba(67,55,37,.09), inset 0 1px rgba(255,255,255,.95) !important;
-  }
-  .dish-card:hover {
-    border-color: #c79b5b !important;
-    box-shadow: 0 12px 26px rgba(94,73,42,.13) !important;
-  }
-  .dish-card .text-white { color: #293b34 !important; }
-  .dish-card .text-slate-100,
-  .dish-card .text-slate-300 { color: #59695f !important; }
-  .dish-card .text-slate-400 { color: #758177 !important; }
-  .dish-card .text-amber-300,
-  .dish-card .text-amber-400 { color: #98672b !important; }
-  .dish-card .border-t { border-color: #e4d8c6 !important; }
-  .card-desserts { border-left-color: #c27661 !important; }
-  .card-mains { border-left-color: #c29142 !important; }
-  .card-salads { border-left-color: #6b9477 !important; }
-  .card-drinks { border-left-color: #779cb4 !important; }
-  .dish-photo { border-color: #d8bd8d !important; box-shadow: 0 4px 12px rgba(56,48,36,.12) !important; }
-  .btn-gold-badge {
-    color: #253a30 !important;
-    background: linear-gradient(135deg, #f8df9b 0%, #e8bd68 52%, #c99443 100%) !important;
-    box-shadow: 0 5px 13px rgba(166,119,48,.20) !important;
-  }
-  .btn-gold-badge:hover { filter: brightness(1.035); }
-  #panelMenu > p, footer { color: #748076 !important; }
-  #panelMenu > p .text-slate-400 { color: #748076 !important; }
-
-  /* Feedback and form surfaces */
-  #reviewFlow, #reviewLocked {
-    color: var(--ikatna-ink) !important;
-    background: linear-gradient(145deg, #fffefa, #f3eadc) !important;
-    border: 1px solid #e0d1ba !important;
-    box-shadow: 0 10px 26px rgba(68,56,39,.10) !important;
-  }
-  #reviewFlow h3, #reviewLocked h3 { color: var(--ikatna-forest) !important; }
-  #reviewFlow p, #reviewLocked p { color: var(--ikatna-muted) !important; }
-  #reviewFlow label { color: #92652d !important; }
-  #waiterName, #comment {
-    color: #293b34 !important;
-    background: #fff !important;
-    border-color: #ddcfb9 !important;
-  }
-  #waiterName::placeholder, #comment::placeholder { color: #92988e !important; }
-  #ratingLabel { color: #a36e27 !important; }
-  .star svg { stroke: #ad8a50 !important; }
-  .star.on svg { fill: #d49b38 !important; stroke: #d49b38 !important; }
-  #positive {
-    background: #edf5e9 !important;
-    border-color: #c8dfc1 !important;
-  }
-  #positive h4 { color: #315f43 !important; }
-  #positive p { color: #586d5c !important; }
-  #negative {
-    background: #fbf0e9 !important;
-    border-color: #e7c8b8 !important;
-  }
-  #negative h4 { color: #8d4939 !important; }
-  #negative p { color: #78675f !important; }
-  .chip {
-    color: #526158 !important;
-    background: #fffdf8 !important;
-    border-color: #e0d2be !important;
-  }
-  .chip[aria-pressed="true"] {
-    color: #244c3c !important;
-    background: #e1efe3 !important;
-    border-color: #86ae91 !important;
-  }
-  #waBtn {
-    background: #20b968 !important;
-    color: #fff !important;
-    box-shadow: 0 5px 14px rgba(32,185,104,.20) !important;
-  }
-  #waBtn:hover { background: #169b55 !important; }
-
-  /* Sticky order summary, table prompt and QR dialog */
-  #cartBar > div {
-    color: var(--ikatna-ink) !important;
-    background: rgba(255,253,248,.98) !important;
-    border-color: #d8c294 !important;
-    box-shadow: 0 -8px 26px rgba(54,48,36,.14) !important;
-  }
-  #cartBar .text-white { color: var(--ikatna-forest) !important; }
-  #cartBar .text-amber-300 { color: #94662b !important; }
-  #cartBar .bg-\[\#0d090a\] {
-    background: #f5eee3 !important;
-    border-color: #ded1bd !important;
-  }
-  #cartBar .text-slate-400 { color: #6d7a70 !important; }
-  #tableModal > div, #qrModal .qr-dialog {
-    color: var(--ikatna-ink) !important;
-    background: linear-gradient(145deg, #fffefa, #f2e9dc) !important;
-    border-color: #d9c6a6 !important;
-    box-shadow: 0 18px 50px rgba(25,33,27,.22) !important;
-  }
-  #tableModal h3, #qrModal h3 { color: var(--ikatna-forest) !important; }
-  #tableModal p, #qrModal p { color: #66766d !important; }
-  #tableInput {
-    color: var(--ikatna-ink) !important;
-    background: #fff !important;
-    border-color: #ddcfb9 !important;
-  }
-  #qrModal .text-amber-300 { color: #94662b !important; }
-  #qrModal .text-slate-300 { color: #5e6d64 !important; }
-  #qrModal .border-t { border-color: #e0d2be !important; }
-  #qrClose, #qrCopyBtn {
-    color: #355345 !important;
-    background: #f5eee3 !important;
-    border-color: #d9c6a6 !important;
-  }
-  #qrModal .qr-paper { background: #fff !important; }
-  #qrcode canvas, #qrcode img { background: #fff !important; }
-  #reviewLocked .bg-amber-500\/20 { background: #f5e7c7 !important; }
   @media (max-width: 380px) {
-    #cartBar > div { gap: .35rem !important; padding-inline: .6rem !important; }
+    .cart-inner { gap: .35rem !important; padding-inline: .6rem !important; }
+    .ik-badge { gap: .6rem; padding: .6rem .85rem; }
+    .ik-badge .ik-word { font-size: 22px; }
+    .ik-pb { font-size: 10px; letter-spacing: .16em; }
   }
-
-
-  /* SOFT CREAM UPDATE: warm ivory instead of bright/pure white */
-  :root {
-    --ikatna-ivory: #efe5d4;
-    --ikatna-paper: #f8efdf;
-    --ikatna-sand: #e7dac4;
-    --ikatna-forest: #2b5546;
-    --ikatna-forest-deep: #214638;
-    --ikatna-terracotta: #b76550;
-    --ikatna-gold: #b9843b;
-    --ikatna-ink: #39352d;
-    --ikatna-muted: #70695e;
-    --ikatna-line: #d9cbb5;
-    --ikatna-cream-text: #f4e9d6;
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition-duration: .01ms !important; }
   }
-  body {
-    color: var(--ikatna-ink) !important;
-    background-color: var(--ikatna-ivory) !important;
-    background-image:
-      radial-gradient(circle at 8% 8%, rgba(190,126,75,.16), transparent 34%),
-      radial-gradient(circle at 92% 34%, rgba(73,125,94,.13), transparent 36%),
-      repeating-linear-gradient(45deg, rgba(177,139,83,.035) 0 1px, transparent 1px 36px),
-      linear-gradient(145deg, #f5ecdd 0%, #eae0cf 100%) !important;
-  }
-  .text-white { color: var(--ikatna-cream-text) !important; }
-  header .text-white, header #heroSub { color: #f4e8d1 !important; }
-  .sticky.top-0 { background: rgba(242,233,218,.97) !important; }
-  .sticky.top-0 .grid { background: #e9decc !important; }
-  .pill, .lang-btn { background: #f5ecdc !important; color: #4b5147 !important; border-color: #d8c9b1 !important; }
-  .pill[aria-pressed="true"], .lang-btn.active { color: #f4e9d6 !important; }
-  .tab-on { color: #f4e9d6 !important; }
-  .dish-card { background: linear-gradient(145deg, #f8f0e2 0%, #eee3d1 100%) !important; border-color: #dfd0b9 !important; }
-  .dish-card .text-white { color: #393b32 !important; }
-  #reviewFlow, #reviewLocked { background: linear-gradient(145deg, #f8f0e2, #eee3d1) !important; }
-  #waiterName, #comment, #tableInput {
-    background: #f2e8d8 !important;
-    color: #39352d !important;
-    border-color: #d8c9b3 !important;
-  }
-  .chip { background: #f5ecdc !important; }
-  #cartBar > div { background: rgba(246,237,222,.98) !important; }
-  #tableModal > div, #qrModal .qr-dialog {
-    background: linear-gradient(145deg, #f8f0e2, #eadfce) !important;
-  }
-  #tableModal .text-white, #qrModal .text-white { color: #39352d !important; }
-  #qrModal { background-color: rgba(50,40,29,.66) !important; }
-  #qrModal .qr-paper {
-    background: #fbf3e5 !important;
-    border-color: #dfcfb5 !important;
-  }
-  #qrcode canvas, #qrcode img { background: #fff6e7 !important; }
-  #qrClose, #qrCopyBtn { background: #eee3d1 !important; color: #355345 !important; }
-  #waBtn { color: #f7f0e5 !important; }
-
-
-  /* FINAL BRAND POLISH: clear neutral badge + Moroccan red accents */
-  .diabetic-badge {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: .3rem !important;
-    background: #d7d5d1 !important; /* solid warm grey: no transparency */
-    color: #34332f !important;
-    border: 1px solid #77746e !important;
-    opacity: 1 !important;
-    box-shadow: inset 0 1px rgba(255,255,255,.55), 0 1px 2px rgba(45,40,32,.08) !important;
-    line-height: 1.35 !important;
-    white-space: normal !important;
-  }
-  .diabetic-badge > span:first-child {
-    color: #3d5548 !important;
-    font-size: 11px !important;
-    font-weight: 900 !important;
-  }
-
-  :root { --ikatna-morocco-red: #a8323e; --ikatna-morocco-red-dark: #842631; }
-  /* Subtle red, inspired by the Moroccan flag and traditional craft details */
-  header {
-    border-bottom: 4px solid var(--ikatna-morocco-red) !important;
-    box-shadow: 0 10px 26px rgba(80,42,37,.13) !important;
-  }
-  header .hero-title-wrap::before,
-  header .hero-title-wrap::after {
-    color: var(--ikatna-morocco-red) !important;
-    text-shadow: 0 1px 0 rgba(255,255,255,.28);
-  }
-  .hero-kicker {
-    border-color: rgba(168,50,62,.38) !important;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.18) !important;
-  }
-  .pill[aria-pressed="true"] {
-    background: var(--ikatna-morocco-red) !important;
-    border-color: var(--ikatna-morocco-red-dark) !important;
-    color: #fff8ed !important;
-  }
-  .dish-card {
-    border-top: 2px solid rgba(168,50,62,.38) !important;
-  }
-  .card-mains { border-left-color: var(--ikatna-morocco-red) !important; }
-  .dish-card .font-display.text-amber-300 {
-    color: var(--ikatna-morocco-red-dark) !important;
-  }
-  #reviewFlow h3, #reviewLocked h3 { text-decoration-color: rgba(168,50,62,.35); }
-  #reviewFlow label { color: var(--ikatna-morocco-red-dark) !important; }
-  #negative { border-color: rgba(168,50,62,.32) !important; }
-  #negative h4 { color: var(--ikatna-morocco-red-dark) !important; }
-  #qrModal .qr-dialog { border-top: 3px solid var(--ikatna-morocco-red) !important; }
-
 </style>
 </head>
 
-<body class="min-h-screen text-slate-100 antialiased">
-<div class="fixed inset-x-0 top-0 z-50 h-[3.5px]" style="background:linear-gradient(90deg,#991b1b 0%,#eab308 50%,#065f46 100%)"></div>
+<body class="min-h-screen antialiased">
+<div class="flag-stripe fixed inset-x-0 top-0 z-50 h-[3.5px]"></div>
 
-<!-- TOP HERO BANNER -->
-<header class="relative w-full overflow-hidden bg-[#160e10] pb-6 pt-3 text-white border-b border-[#451a1a] shadow-xl">
-  <div class="absolute inset-0 opacity-20 mix-blend-overlay bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=1000&q=80')"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-[#0d090a] via-[#160e10]/80 to-transparent"></div>
+<!-- HERO -->
+<header class="hero pb-6 pt-3">
+  <div class="hero-photo" style="background-image:url('https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=1000&q=80')"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-zellige"></div>
 
   <div class="relative z-10 mx-auto max-w-md px-4">
     <div class="flex items-center justify-between pt-2">
-      <div class="flex items-center gap-2">
-        <span class="brand-font text-sm text-amber-400" dir="ltr"><span class="text-white">I</span>k<span class="text-white">at</span>na</span>
-      </div>
-      <div id="langSwitch" class="inline-flex rounded-full bg-[#0d090a]/90 p-1 backdrop-blur border border-[#451a1a]" role="group">
-        <button data-lang="ar" class="lang-btn rounded-full px-3 py-1 text-xs transition">عربي</button>
-        <button data-lang="fr" class="lang-btn rounded-full px-3 py-1 text-xs transition">FR</button>
-        <button data-lang="en" class="lang-btn rounded-full px-3 py-1 text-xs transition">EN</button>
+      <span class="ik-word text-base" dir="ltr" aria-label="Ikatna"><span class="g">I</span><span class="c">k</span><span class="g">at</span><span class="c">na</span></span>
+      <div id="langSwitch" class="lang-wrap inline-flex rounded-full p-1 backdrop-blur" role="group" aria-label="Langue">
+        <button type="button" data-lang="ar" class="lang-btn rounded-full px-3 py-1 text-xs transition">عربي</button>
+        <button type="button" data-lang="fr" class="lang-btn rounded-full px-3 py-1 text-xs transition">FR</button>
+        <button type="button" data-lang="en" class="lang-btn rounded-full px-3 py-1 text-xs transition">EN</button>
       </div>
     </div>
 
-    <div class="mt-3 text-center hero-title-wrap">
-      <h1 class="font-display text-3xl font-bold italic tracking-wide text-amber-300 drop-shadow-md">Le Palais Gourmand</h1>
-      <p id="heroSub" class="mt-2 text-xs font-medium text-slate-300">Une cuisine authentique aux saveurs marocaines</p>
+    <div class="mt-4 text-center">
+      <div class="hero-title-wrap inline-block">
+        <h1 class="hero-title font-display text-3xl font-bold italic tracking-wide">Le Palais Gourmand</h1>
+      </div>
+      <p id="heroSub" data-i18n="heroSub" class="mt-2 text-xs font-medium text-[#f4e8d1]/90">Une cuisine authentique aux saveurs marocaines</p>
       <span class="hero-kicker">✧ <span data-i18n="heroKicker">Tradition &amp; saveurs du Maroc</span> ✧</span>
     </div>
   </div>
 </header>
 
-<!-- STICKY NAVIGATION TABS -->
-<div class="sticky top-0 z-30 bg-[#0d090a]/95 backdrop-blur border-b border-[#451a1a] shadow-md">
+<!-- STICKY NAV -->
+<nav class="navbar sticky top-0 z-30 backdrop-blur">
   <div class="mx-auto max-w-md px-4 py-2.5">
-    <div class="grid grid-cols-2 gap-1 rounded-full bg-[#160e10] p-1 border border-[#451a1a]" role="tablist">
-      <button id="tabBtnMenu" role="tab" aria-selected="true" class="rounded-full px-4 py-2 text-xs font-bold transition tab-on" data-i18n="tabMenu">Menu & Commande</button>
-      <button id="tabBtnReview" role="tab" aria-selected="false" class="rounded-full px-4 py-2 text-xs font-bold transition text-slate-400 hover:text-white" data-i18n="tabReview">Avis & Service</button>
+    <div class="tabs grid grid-cols-2 gap-1 rounded-full p-1" role="tablist">
+      <button id="tabBtnMenu" type="button" role="tab" aria-selected="true" aria-controls="panelMenu" class="tab rounded-full px-4 py-2 text-xs font-bold transition" data-i18n="tabMenu">Menu & Commande</button>
+      <button id="tabBtnReview" type="button" role="tab" aria-selected="false" aria-controls="panelReview" class="tab rounded-full px-4 py-2 text-xs font-bold transition" data-i18n="tabReview">Avis & Service</button>
     </div>
     <div id="catNavContainer" class="mt-2">
       <div id="pills" class="no-scrollbar flex gap-2 overflow-x-auto pb-1" role="group"></div>
     </div>
   </div>
-</div>
+</nav>
 
-<!-- MENU TAB PANEL -->
-<main id="panelMenu" role="tabpanel" class="mx-auto max-w-md px-4 pb-36 pt-4">
+<!-- MENU PANEL -->
+<main id="panelMenu" role="tabpanel" aria-labelledby="tabBtnMenu" class="mx-auto max-w-md px-4 pb-10 pt-4">
   <div id="menuRoot" class="space-y-3.5"></div>
-  <p data-i18n="nutriNote" class="mx-auto mt-8 max-w-sm text-center text-[11px] leading-relaxed text-slate-400"></p>
+  <p data-i18n="nutriNote" class="mx-auto mt-8 max-w-sm text-center text-[11px] leading-relaxed text-[#70695e]"></p>
 </main>
 
-<!-- REVIEW TAB PANEL -->
-<main id="panelReview" role="tabpanel" class="mx-auto hidden max-w-md px-4 pb-36 pt-4">
-  <div id="reviewLocked" class="hidden rounded-3xl bg-[#160e10] border border-[#451a1a] p-6 text-center shadow-xl">
-    <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/20 text-2xl">🙏</div>
-    <h3 data-i18n="lockedTitle" class="text-base font-bold text-amber-300">Avis bien enregistré</h3>
-    <p data-i18n="lockedText" class="mt-1 text-xs text-slate-300">Merci, votre retour pour cette table a bien été transmis à la direction.</p>
+<!-- REVIEW PANEL -->
+<main id="panelReview" role="tabpanel" aria-labelledby="tabBtnReview" class="mx-auto hidden max-w-md px-4 pb-10 pt-4">
+  <div id="reviewLocked" class="panel-card hidden rounded-3xl p-6 text-center">
+    <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#f5e7c7] text-2xl">🙏</div>
+    <h3 data-i18n="lockedTitle" class="text-base font-bold text-[#2b5546]">Avis bien enregistré</h3>
+    <p data-i18n="lockedText" class="mt-1 text-xs text-[#70695e]">Merci, votre retour pour cette table a bien été transmis à la direction.</p>
+    <button id="reviewAgainBtn" type="button" data-i18n="reviewAgain" class="btn-soft mt-4 rounded-xl px-4 py-2 text-xs">Donner un autre avis</button>
   </div>
 
-  <div id="reviewFlow" class="rounded-3xl bg-[#160e10] border border-[#451a1a] p-5 shadow-xl">
-    <h3 data-i18n="reviewTitle" class="text-center font-display text-lg font-bold text-amber-300">Comment était votre expérience ?</h3>
-    <p data-i18n="reviewSub" class="mt-1 text-center text-xs text-slate-400">Votre avis nous aide à vous offrir le meilleur.</p>
-    
-    <label for="waiterName" data-i18n="waiterLabel" class="mt-4 block text-[11px] font-semibold uppercase tracking-wider text-amber-400">Nom du serveur (optionnel)</label>
-    <input id="waiterName" type="text" maxlength="40" class="mt-1 w-full rounded-xl bg-[#0d090a] border border-[#451a1a] p-2.5 text-xs text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none" />
+  <div id="reviewFlow" class="panel-card rounded-3xl p-5">
+    <h3 data-i18n="reviewTitle" class="text-center font-display text-lg font-bold text-[#2b5546]">Comment était votre expérience ?</h3>
+    <p data-i18n="reviewSub" class="mt-1 text-center text-xs text-[#70695e]">Votre avis nous aide à vous offrir le meilleur.</p>
 
-    <div id="stars" class="mt-5 flex justify-center gap-2" dir="ltr"></div>
-    <p id="ratingLabel" class="mt-2.5 h-4 text-center text-xs font-semibold text-amber-300"></p>
+    <label for="waiterName" data-i18n="waiterLabel" class="field-label mt-4 block text-[11px] font-semibold uppercase tracking-wider">Nom du serveur (optionnel)</label>
+    <input id="waiterName" type="text" maxlength="40" autocomplete="off" class="field mt-1 w-full rounded-xl p-2.5 text-xs" />
 
-    <section id="positive" class="mt-4 hidden rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-center">
-      <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-amber-500/20 text-xl">🎉</div>
-      <h4 data-i18n="posTitle" class="text-sm font-bold text-amber-300">Merci infiniment pour votre visite !</h4>
-      <p data-i18n="posText" class="mt-1 text-[11px] text-slate-300">Nous sommes ravis que vous ayez apprécié. Pourriez-vous laisser un avis sur Google Maps ?</p>
+    <div id="stars" class="mt-5 flex justify-center gap-2" dir="ltr" role="radiogroup"></div>
+    <p id="ratingLabel" class="mt-2.5 h-4 text-center text-xs font-semibold text-[#a36e27]"></p>
+
+    <section id="positive" class="box-positive mt-4 hidden rounded-2xl p-4 text-center">
+      <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#d9ead2] text-xl">🎉</div>
+      <h4 data-i18n="posTitle" class="text-sm font-bold text-[#315f43]">Merci infiniment pour votre visite !</h4>
+      <p data-i18n="posText" class="mt-1 text-[11px] text-[#586d5c]">Nous sommes ravis que vous ayez apprécié. Pourriez-vous laisser un avis sur Google Maps ?</p>
       <a id="mapsBtn" href="https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID" target="_blank" rel="noopener noreferrer"
-         class="btn-gold-badge mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs">
+         class="btn-gold mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
         <span data-i18n="mapsBtn">Laisser un avis sur Google Maps</span>
       </a>
     </section>
 
-    <section id="negative" class="mt-4 hidden rounded-2xl border border-[#451a1a] bg-[#0d090a] p-4">
-      <h4 data-i18n="negTitle" class="text-xs font-bold text-slate-200">Nous sommes désolés pour ce désagrément</h4>
-      <p data-i18n="chipsLabel" class="mt-1 text-[11px] text-slate-400">Quel a été le problème ?</p>
+    <section id="negative" class="box-negative mt-4 hidden rounded-2xl p-4">
+      <h4 data-i18n="negTitle" class="text-xs font-bold text-[#842631]">Nous sommes désolés pour ce désagrément</h4>
+      <p data-i18n="chipsLabel" class="mt-1 text-[11px] text-[#78675f]">Quel a été le problème ?</p>
       <div id="chips" class="mt-2.5 flex flex-wrap gap-1.5"></div>
-      
-      <label for="comment" data-i18n="commentLabel" class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-amber-400">Commentaires (optionnel)</label>
-      <textarea id="comment" rows="2" maxlength="300" class="mt-1 w-full resize-none rounded-xl bg-[#160e10] border border-[#451a1a] p-2 text-xs text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
 
-      <button id="waBtn" type="button" class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-md">
+      <label for="comment" data-i18n="commentLabel" class="field-label mt-3 block text-[11px] font-semibold uppercase tracking-wider">Commentaires (optionnel)</label>
+      <textarea id="comment" rows="2" maxlength="300" class="field mt-1 w-full resize-none rounded-xl p-2 text-xs"></textarea>
+
+      <button id="waBtn" type="button" class="btn-wa mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
         <span data-i18n="waBtn">Envoyer au responsable via WhatsApp</span>
       </button>
     </section>
   </div>
 </main>
 
-<!-- FOOTER -->
-<footer class="mx-auto max-w-md px-4 pb-32 pt-4 text-center">
-  <p class="text-[11px] text-slate-500">
-    <span data-i18n="poweredBy">Powered by</span> 
-    <span class="brand-font text-xs text-amber-400" dir="ltr"><span class="text-white">I</span>k<span class="text-white">at</span>na</span>
-  </p>
+<!-- FOOTER · Powered by Ikatna -->
+<footer class="mx-auto max-w-md px-4 pb-32 pt-6 text-center">
+  <a class="ik-badge" href="#" aria-label="Powered by Ikatna" onclick="return false;">
+    <svg class="ik-mark" viewBox="0 0 3 3" aria-hidden="true">
+      <rect x="0" y="0" width="1" height="1" fill="#e6c35c"/>
+      <rect x="2" y="0" width="1" height="1" fill="#f1e2b4"/>
+      <rect x="1" y="1" width="1" height="1" fill="#ecd08a"/>
+      <rect x="0" y="2" width="1" height="1" fill="#e9c96d"/>
+      <rect x="2" y="2" width="1" height="1" fill="#f3e7c3"/>
+    </svg>
+    <span class="ik-pb" data-i18n="poweredBy">Powered by</span>
+    <span class="ik-divider" aria-hidden="true"></span>
+    <span class="ik-word"><span class="g">I</span><span class="c">k</span><span class="g">at</span><span class="c">na</span></span>
+  </a>
 </footer>
 
 <!-- STICKY CART BAR -->
-<div id="cartBar" class="fixed inset-x-0 bottom-0 z-40 translate-y-full px-3 pb-[max(.8rem,env(safe-area-inset-bottom))] transition-transform duration-300">
-  <div class="mx-auto flex max-w-md items-center justify-between gap-2 rounded-2xl bg-[#160e10] px-3.5 py-2.5 shadow-[0_-10px_35px_rgba(0,0,0,0.8)] border border-amber-500/50">
+<div id="cartBar" class="fixed inset-x-0 bottom-0 z-40 translate-y-full px-3 pb-[max(.8rem,env(safe-area-inset-bottom))] transition-transform duration-300" aria-live="polite">
+  <div class="cart-inner mx-auto flex max-w-md items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5">
     <div class="min-w-0">
       <div class="flex items-center gap-2">
-        <p id="cartCount" class="text-[10px] font-bold uppercase tracking-wider text-amber-300 leading-tight">0 article</p>
-        <button id="clearCartBtn" type="button" data-i18n="clearAll" class="text-[10px] font-semibold text-red-400 hover:text-red-300 underline cursor-pointer">Effacer</button>
+        <p id="cartCount" class="text-[10px] font-bold uppercase tracking-wider text-[#94662b] leading-tight">0</p>
+        <button id="clearCartBtn" type="button" data-i18n="clearAll" class="text-[10px] font-semibold text-[#a8323e] underline">Tout vider</button>
       </div>
-      <p id="cartTotal" class="font-display text-base font-bold text-white leading-tight">0 DH</p>
+      <p id="cartTotal" class="font-display text-base font-bold text-[#2b5546] leading-tight" dir="ltr">0 DH</p>
     </div>
 
     <div class="flex items-center gap-2">
-      <div class="flex items-center gap-1.5 rounded-xl bg-[#0d090a] border border-[#451a1a] px-2.5 py-1">
-        <span data-i18n="table" class="text-[10px] text-slate-400 font-semibold">Table:</span>
-        <span id="tableNum" class="font-bold text-amber-300 text-xs" dir="ltr">—</span>
-        <button id="tableEditBtn" type="button" class="text-amber-400 hover:text-white p-0.5 cursor-pointer">
-          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <div class="table-chip flex items-center gap-1.5 rounded-xl px-2.5 py-1">
+        <span data-i18n="table" class="text-[10px] font-semibold text-[#6d7a70]">Table</span>
+        <span id="tableNum" class="text-xs font-bold text-[#94662b]" dir="ltr">—</span>
+        <button id="tableEditBtn" type="button" class="p-0.5 text-[#94662b] hover:text-[#2b5546]" aria-label="Modifier la table">
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         </button>
       </div>
 
-      <button id="qrBtn" type="button" class="btn-gold-badge flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs cursor-pointer">
-        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></svg>
+      <button id="qrBtn" type="button" class="btn-gold flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></svg>
         <span data-i18n="showQr">QR Code</span>
       </button>
     </div>
@@ -1853,47 +1673,49 @@ module.exports = QRCode;
 </div>
 
 <!-- TABLE MODAL -->
-<div id="tableModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-  <div class="w-full max-w-xs rounded-3xl bg-[#160e10] border border-[#451a1a] p-5 text-center text-white shadow-2xl">
+<div id="tableModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="tableModalTitle">
+  <div class="modal-card w-full max-w-xs rounded-3xl p-5 text-center">
     <div class="mb-3 flex justify-center">
-      <div id="modalLangSwitch" class="inline-flex rounded-full bg-[#0d090a] p-1 border border-[#451a1a]" role="group">
-        <button data-lang="ar" class="lang-btn rounded-full px-2.5 py-0.5 text-[10px] transition">عربي</button>
-        <button data-lang="fr" class="lang-btn rounded-full px-2.5 py-0.5 text-[10px] transition">FR</button>
-        <button data-lang="en" class="lang-btn rounded-full px-2.5 py-0.5 text-[10px] transition">EN</button>
+      <div id="modalLangSwitch" class="lang-wrap-light inline-flex rounded-full p-1" role="group">
+        <button type="button" data-lang="ar" class="lang-btn rounded-full px-2.5 py-0.5 text-[10px] transition">عربي</button>
+        <button type="button" data-lang="fr" class="lang-btn rounded-full px-2.5 py-0.5 text-[10px] transition">FR</button>
+        <button type="button" data-lang="en" class="lang-btn rounded-full px-2.5 py-0.5 text-[10px] transition">EN</button>
       </div>
     </div>
-    <h3 data-i18n="tableModalTitle" class="font-display text-lg font-bold text-amber-300">Numéro de table</h3>
-    <p data-i18n="tableModalSub" class="mt-1 text-xs text-slate-300">Veuillez entrer votre numéro de table.</p>
-    <input id="tableInput" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr"
-           class="mt-3 w-full rounded-xl bg-[#0d090a] border border-[#451a1a] p-2.5 text-center font-display text-lg font-bold uppercase tracking-widest text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none" placeholder="ex: 05" />
-    <button id="tableOkBtn" type="button" data-i18n="tableOk" class="btn-gold-badge mt-4 w-full rounded-xl py-2.5 text-xs font-bold cursor-pointer">Valider</button>
+    <h3 id="tableModalTitle" data-i18n="tableModalTitle" class="font-display text-lg font-bold text-[#2b5546]">Numéro de table</h3>
+    <p data-i18n="tableModalSub" class="mt-1 text-xs text-[#66766d]">Veuillez entrer votre numéro de table.</p>
+    <form id="tableForm" novalidate>
+      <input id="tableInput" type="text" inputmode="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr"
+             class="field mt-3 w-full rounded-xl p-2.5 text-center font-display text-lg font-bold uppercase tracking-widest" placeholder="ex: 05" />
+      <button type="submit" data-i18n="tableOk" class="btn-gold mt-4 w-full rounded-xl py-2.5 text-xs">Valider</button>
+    </form>
   </div>
 </div>
 
 <!-- QR MODAL -->
-<div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-black/85 backdrop-blur-sm p-3" role="dialog">
-  <div class="qr-dialog w-full max-w-sm max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-3xl bg-[#160e10] border border-[#451a1a] p-4 sm:p-5 text-white shadow-2xl">
+<div id="qrModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-3" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="qr-dialog modal-card w-full max-w-sm rounded-3xl p-4 sm:p-5">
     <div class="text-center">
-      <h3 data-i18n="qrTitle" class="font-display text-lg font-bold text-amber-300">QR Code de Commande</h3>
-      <p class="mt-0.5 text-xs text-slate-300"><span data-i18n="table">Table</span>: <span id="qrTable" class="font-bold text-amber-300" dir="ltr"></span></p>
+      <h3 id="qrTitle" data-i18n="qrTitle" class="font-display text-lg font-bold text-[#2b5546]">QR Code de Commande</h3>
+      <p class="mt-0.5 text-xs text-[#5e6d64]"><span data-i18n="table">Table</span> <span id="qrTable" class="font-bold text-[#94662b]" dir="ltr"></span></p>
     </div>
-    
-    <div class="qr-paper mx-auto mt-3 w-fit max-w-full rounded-2xl border border-amber-100 p-2.5 shadow-[0_12px_35px_rgba(0,0,0,.35)]">
+
+    <div class="qr-paper mx-auto mt-3 w-fit max-w-full rounded-2xl p-2.5 shadow-[0_12px_30px_rgba(50,40,29,.18)]">
       <div id="qrcode" class="flex h-[220px] w-[220px] max-w-full items-center justify-center"></div>
     </div>
-    <p data-i18n="qrHint" class="mt-2 text-center text-[10px] leading-relaxed text-slate-400">Le serveur peut scanner ce code pour lire votre commande.</p>
-    <p id="qrStatus" role="status" aria-live="polite" class="mt-1 text-center text-[10px] text-amber-300"></p>
+    <p data-i18n="qrHint" class="mt-2 text-center text-[10px] leading-relaxed text-[#66766d]">Le serveur peut scanner ce code pour lire votre commande.</p>
+    <p id="qrStatus" role="status" aria-live="polite" class="mt-1 min-h-[1rem] text-center text-[10px] font-semibold text-[#2b5546]"></p>
 
-    <ul id="qrList" class="mt-3.5 space-y-1.5 border-t border-[#451a1a] pt-2.5 text-xs max-h-32 overflow-y-auto text-slate-300"></ul>
-    <div class="mt-2 flex items-center justify-between border-t border-[#451a1a] pt-2 text-xs font-bold text-amber-300">
-      <span data-i18n="total">Total :</span>
-      <span id="qrTotal">0 DH</span>
+    <ul id="qrList" class="mt-3 max-h-32 space-y-1.5 overflow-y-auto border-t border-[#e0d2be] pt-2.5 text-xs text-[#5e6d64]"></ul>
+    <div class="mt-2 flex items-center justify-between border-t border-[#e0d2be] pt-2 text-xs font-bold text-[#842631]">
+      <span data-i18n="total">Total</span>
+      <span id="qrTotal" dir="ltr">0 DH</span>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-2">
-      <button id="qrDownloadBtn" type="button" data-i18n="downloadQr" class="btn-gold-badge rounded-xl px-3 py-2.5 text-xs font-bold">Télécharger QR</button>
-      <button id="qrCopyBtn" type="button" data-i18n="copyOrder" class="rounded-xl border border-amber-500/40 bg-[#0d090a] px-3 py-2.5 text-xs font-bold text-amber-200">Copier la commande</button>
+      <button id="qrDownloadBtn" type="button" data-i18n="downloadQr" class="btn-gold rounded-xl px-3 py-2.5 text-xs">Télécharger QR</button>
+      <button id="qrCopyBtn" type="button" data-i18n="copyOrder" class="btn-soft rounded-xl px-3 py-2.5 text-xs">Copier la commande</button>
     </div>
-    <button id="qrClose" type="button" data-i18n="close" class="mt-2 w-full rounded-xl border border-[#451a1a] bg-[#0d090a] py-2.5 text-xs font-bold transition hover:bg-[#181013] cursor-pointer">Fermer</button>
+    <button id="qrClose" type="button" data-i18n="close" class="btn-soft mt-2 w-full rounded-xl py-2.5 text-xs">Fermer</button>
   </div>
 </div>
 
@@ -1901,7 +1723,12 @@ module.exports = QRCode;
 (function () {
   'use strict';
 
-  const CONFIG = { currencyCode: 'DH' };
+  const CONFIG = {
+    currency: 'DH',
+    restaurant: 'Le Palais Gourmand',
+    whatsapp: '212693469827', // +212 693 469 827 (international format, digits only)
+    tableQueryParam: 'table'
+  };
 
   const MENU = [
     { id: 'd1', cat: 'desserts', price: 50, kcal: 410, protein: 7, diabetic: false,
@@ -1967,29 +1794,21 @@ module.exports = QRCode;
 
   const I18N = {
     fr: {
-      dir: 'ltr', lang: 'fr',
+      dir: 'ltr',
       heroSub: 'Une cuisine authentique aux saveurs marocaines',
       heroKicker: 'Tradition & saveurs du Maroc',
-      qrHint: 'Le serveur peut scanner ce code pour lire votre commande.',
-      downloadQr: 'Télécharger QR',
-      copyOrder: 'Copier la commande',
-      qrLoading: 'Génération du QR code…',
-      qrReady: 'QR code prêt à scanner.',
-      qrError: 'Impossible de créer le QR code. Réessayez avec une commande plus courte.',
-      copied: 'Commande copiée.',
-      tabMenu: 'Menu & Commande',
-      tabReview: 'Avis & Service',
+      tabMenu: 'Menu & Commande', tabReview: 'Avis & Service',
       nutriNote: '💡 Les valeurs nutritionnelles et calories sont des estimations indicatives par portion.',
-      add: 'Ajouter',
-      ingredients: 'Ingrédients :',
-      diabeticOk: 'Adapté au diabète',
-      kcal: 'kcal', protein: 'g',
-      table: 'Table',
-      showQr: 'QR Code',
-      close: 'Fermer',
-      total: 'Total :',
-      clearAll: 'Tout vider',
+      add: 'Ajouter', ingredients: 'Ingrédients', diabeticOk: 'Adapté au diabète',
+      kcal: 'kcal', protein: 'g protéines',
+      items: n => `${n} article${n > 1 ? 's' : ''}`,
+      table: 'Table', showQr: 'QR Code', close: 'Fermer', total: 'Total', clearAll: 'Tout vider',
       qrTitle: 'QR Code de Commande',
+      qrHint: 'Le serveur peut scanner ce code pour lire votre commande.',
+      downloadQr: 'Télécharger QR', copyOrder: 'Copier la commande',
+      qrLoading: 'Génération du QR code…', qrReady: '✓ QR code prêt à scanner.',
+      qrError: 'Impossible de créer le QR code. Réessayez avec une commande plus courte.',
+      copied: '✓ Commande copiée.',
       reviewTitle: 'Comment était votre expérience ?',
       reviewSub: 'Votre avis nous aide à vous offrir le meilleur.',
       waiterLabel: 'Nom du serveur (optionnel)',
@@ -2000,13 +1819,14 @@ module.exports = QRCode;
       chipsLabel: 'Quel a été le problème ?',
       commentLabel: 'Commentaires (optionnel)',
       waBtn: 'Envoyer au responsable via WhatsApp',
-      lockedTitle: 'Avis bien enregistré',
-      lockedText: 'Merci, votre retour pour cette table a bien été transmis à la direction.',
+      lockedTitle: 'Avis bien transmis',
+      lockedText: 'Merci ! Votre retour a été préparé pour la direction. Pensez à appuyer sur « Envoyer » dans WhatsApp.',
+      reviewAgain: 'Donner un autre avis',
       poweredBy: 'Powered by',
       tableModalTitle: 'Numéro de table',
       tableModalSub: 'Veuillez entrer votre numéro de table.',
-      tableOk: 'Valider',
-      categories: { all: 'Tous', desserts: 'Desserts', mains: 'Plats principaux', salads: 'Entrées', drinks: 'Boissons' },
+      tableOk: 'Valider', tablePlaceholderErr: 'Saisir le numéro',
+      categories: { all: 'Tous', salads: 'Entrées', mains: 'Plats principaux', desserts: 'Desserts', drinks: 'Boissons' },
       ratings: ['', 'Très décevant', 'Insatisfaisant', 'Correct', 'Très bien', 'Excellent !'],
       chips: {
         kitchen_delay: '👨‍🍳 Attente cuisine trop longue',
@@ -2015,49 +1835,43 @@ module.exports = QRCode;
         service_delay: '🤵 Retard du service en salle',
         staff: '🗣️ Accueil ou attitude du personnel',
         clean: '✨ Propreté de la table'
-      }
+      },
+      wa: { title: 'Bonjour, voici un retour client pour IKATNA – Le Palais Gourmand.', table: 'Table', rating: 'Évaluation', waiter: 'Serveur', issues: 'Points signalés', comment: 'Commentaire', none: 'Non précisé' }
     },
     ar: {
-      dir: 'rtl', lang: 'ar',
+      dir: 'rtl',
       heroSub: 'مطبخ أصيل بنكهات مغربية',
       heroKicker: 'أصالة ونكهات مغربية',
-      qrHint: 'يمكن للنادل مسح هذا الرمز لقراءة طلبك.',
-      downloadQr: 'تحميل QR',
-      copyOrder: 'نسخ الطلب',
-      qrLoading: 'جارٍ إنشاء رمز QR…',
-      qrReady: 'رمز QR جاهز للمسح.',
-      qrError: 'تعذر إنشاء الرمز. تحقق من اتصال الإنترنت.',
-      copied: 'تم نسخ الطلب.',
-      tabMenu: 'المنيو والطلب',
-      tabReview: 'تقييم الخدمة',
+      tabMenu: 'المنيو والطلب', tabReview: 'تقييم الخدمة',
       nutriNote: '💡 المعلومات الغذائية والسعرات الحرارية هي تقديرات تقريبية لكل وجبة.',
-      add: 'أضف',
-      ingredients: 'المكونات:',
-      diabeticOk: 'مناسب للسكري',
-      kcal: 'سعرة', protein: 'غ',
-      table: 'طاولة',
-      showQr: 'عرض QR',
-      close: 'إغلاق',
-      total: 'المجموع:',
-      clearAll: 'مسح الكل',
+      add: 'أضف', ingredients: 'المكونات', diabeticOk: 'مناسب لمرضى السكري',
+      kcal: 'سعرة', protein: 'غ بروتين',
+      items: n => n === 1 ? 'عنصر واحد' : (n === 2 ? 'عنصران' : (n <= 10 ? `${n} عناصر` : `${n} عنصراً`)),
+      table: 'طاولة', showQr: 'عرض QR', close: 'إغلاق', total: 'المجموع', clearAll: 'مسح الكل',
       qrTitle: 'كود طلب الطاولة',
+      qrHint: 'يمكن للنادل مسح هذا الرمز لقراءة طلبك.',
+      downloadQr: 'تحميل QR', copyOrder: 'نسخ الطلب',
+      qrLoading: 'جارٍ إنشاء رمز QR…', qrReady: '✓ رمز QR جاهز للمسح.',
+      qrError: 'تعذر إنشاء الرمز. حاول بطلب أقصر.',
+      copied: '✓ تم نسخ الطلب.',
       reviewTitle: 'كيف كانت تجربتك معنا؟',
       reviewSub: 'رأيك يهمنا لتحسين خدمتنا دائماً.',
       waiterLabel: 'اسم النادل (اختياري)',
-      posTitle: 'شكراً لك على زيارتك الرائعة! 🙏',
-      posText: 'يسعدنا جداً أن تجربتك نالت إعجابك. هل توفقنا دقيقة لترك تقييم على خرائط جوجل؟',
+      posTitle: 'شكراً لك على زيارتك! 🙏',
+      posText: 'يسعدنا جداً أن تجربتك نالت إعجابك. هل تمنحنا دقيقة لترك تقييم على خرائط جوجل؟',
       mapsBtn: 'تقييم على Google Maps',
       negTitle: 'نعتذر بشدة عن أي تقصير',
       chipsLabel: 'ما الذي لم يكن على ما يرام؟',
       commentLabel: 'ملاحظات إضافية (اختياري)',
       waBtn: 'إرسال للمسؤول عبر واتساب',
-      lockedTitle: 'تم إرسال تقييمك بنجاح',
-      lockedText: 'شكراً لك، لقد تم تسجيل ملاحظتك لهذه الطاولة وستتم متابعتها من الإدارة.',
-      poweredBy: 'مدعوم من طرف',
+      lockedTitle: 'تم تجهيز تقييمك',
+      lockedText: 'شكراً لك! تم تجهيز ملاحظتك للإدارة. لا تنسَ الضغط على «إرسال» في واتساب.',
+      reviewAgain: 'إضافة تقييم آخر',
+      poweredBy: 'مدعوم من',
       tableModalTitle: 'رقم الطاولة',
       tableModalSub: 'الرجاء إدخال رقم الطاولة للمتابعة.',
-      tableOk: 'حفظ واختيار',
-      categories: { all: 'الكل', desserts: 'الحلويات', mains: 'الأطباق الرئيسية', salads: 'المقبلات', drinks: 'المشروبات' },
+      tableOk: 'تأكيد', tablePlaceholderErr: 'أدخل رقم الطاولة',
+      categories: { all: 'الكل', salads: 'المقبلات', mains: 'الأطباق الرئيسية', desserts: 'الحلويات', drinks: 'المشروبات' },
       ratings: ['', 'غير مقتنع تماماً', 'دون المتوقع', 'مقبول', 'جيد جداً', 'ممتاز ورائع!'],
       chips: {
         kitchen_delay: '👨‍🍳 تأخير في تحضير الطعام',
@@ -2066,49 +1880,43 @@ module.exports = QRCode;
         service_delay: '🤵 بطء في خدمة النادل',
         staff: '🗣️ تعامل غير لائق',
         clean: '✨ نظافة الطاولة أو المكان'
-      }
+      },
+      wa: { title: 'مرحباً، إليكم ملاحظة أحد زبائن IKATNA – Le Palais Gourmand.', table: 'رقم الطاولة', rating: 'التقييم', waiter: 'النادل', issues: 'المشاكل المحددة', comment: 'ملاحظة الزبون', none: 'غير محدد' }
     },
     en: {
-      dir: 'ltr', lang: 'en',
-      heroSub: 'Authentic cuisine with Moroccan flavors',
+      dir: 'ltr',
+      heroSub: 'Authentic cuisine with Moroccan flavours',
       heroKicker: 'Moroccan tradition & flavours',
-      qrHint: 'Your waiter can scan this code to read your order.',
-      downloadQr: 'Download QR',
-      copyOrder: 'Copy order',
-      qrLoading: 'Generating QR code…',
-      qrReady: 'QR code is ready to scan.',
-      qrError: 'Could not create the QR code. Please try a shorter order.',
-      copied: 'Order copied.',
-      tabMenu: 'Menu & Order',
-      tabReview: 'Rate Service',
+      tabMenu: 'Menu & Order', tabReview: 'Rate Service',
       nutriNote: '💡 Nutritional values and calories are approximate estimates per serving.',
-      add: 'Add',
-      ingredients: 'Ingredients:',
-      diabeticOk: 'Diabetes Friendly',
-      kcal: 'kcal', protein: 'g',
-      table: 'Table',
-      showQr: 'QR Code',
-      close: 'Close',
-      total: 'Total:',
-      clearAll: 'Clear all',
+      add: 'Add', ingredients: 'Ingredients', diabeticOk: 'Diabetes friendly',
+      kcal: 'kcal', protein: 'g protein',
+      items: n => `${n} item${n > 1 ? 's' : ''}`,
+      table: 'Table', showQr: 'QR Code', close: 'Close', total: 'Total', clearAll: 'Clear all',
       qrTitle: 'Table Order QR Code',
+      qrHint: 'Your waiter can scan this code to read your order.',
+      downloadQr: 'Download QR', copyOrder: 'Copy order',
+      qrLoading: 'Generating QR code…', qrReady: '✓ QR code is ready to scan.',
+      qrError: 'Could not create the QR code. Please try a shorter order.',
+      copied: '✓ Order copied.',
       reviewTitle: 'How was your experience?',
       reviewSub: 'Your feedback helps us serve you better every day.',
       waiterLabel: 'Waiter name (optional)',
       posTitle: 'Thank you so much for visiting! 🙏',
       posText: 'We are delighted you enjoyed your time. Would you share a review on Google Maps?',
       mapsBtn: 'Review on Google Maps',
-      negTitle: 'We sincerely apologize',
+      negTitle: 'We sincerely apologise',
       chipsLabel: 'What went wrong?',
       commentLabel: 'Additional comments (optional)',
       waBtn: 'Send feedback to manager via WhatsApp',
-      lockedTitle: 'Feedback Submitted',
-      lockedText: 'Thank you. Your feedback for this table has been recorded and forwarded.',
+      lockedTitle: 'Feedback ready',
+      lockedText: 'Thank you! Your feedback has been prepared for the manager. Remember to press “Send” in WhatsApp.',
+      reviewAgain: 'Leave another review',
       poweredBy: 'Powered by',
       tableModalTitle: 'Table Number',
       tableModalSub: 'Please enter your table number to continue.',
-      tableOk: 'Confirm',
-      categories: { all: 'All', desserts: 'Desserts', mains: 'Mains', salads: 'Salads', drinks: 'Drinks' },
+      tableOk: 'Confirm', tablePlaceholderErr: 'Enter table number',
+      categories: { all: 'All', salads: 'Starters', mains: 'Mains', desserts: 'Desserts', drinks: 'Drinks' },
       ratings: ['', 'Very disappointing', 'Disappointing', 'Okay', 'Great', 'Excellent!'],
       chips: {
         kitchen_delay: '👨‍🍳 Kitchen delay',
@@ -2117,56 +1925,69 @@ module.exports = QRCode;
         service_delay: '🤵 Slow waiter service',
         staff: '🗣️ Staff attitude',
         clean: '✨ Cleanliness'
-      }
+      },
+      wa: { title: 'Hello, here is customer feedback for IKATNA – Le Palais Gourmand.', table: 'Table', rating: 'Rating', waiter: 'Waiter', issues: 'Reported issues', comment: 'Comment', none: 'Not specified' }
     }
   };
 
+  const CAT_ICONS = { all: '✦', salads: '🥗', mains: '🍲', desserts: '🍰', drinks: '🍵' };
+
   const state = { lang: 'fr', tab: 'menu', cat: 'all', table: '', cart: {}, rating: 0, hoverRating: 0, chips: new Set(), lastOrderPayload: '' };
   const t = () => I18N[state.lang];
+  const $ = id => document.getElementById(id);
+  const pick = (item, field) => item[field + (state.lang === 'ar' ? 'Ar' : state.lang === 'en' ? 'En' : 'Fr')];
+  const money = n => `${n.toLocaleString('fr-MA')} ${CONFIG.currency}`;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  /* ---------- Safe storage helpers ---------- */
+  const store = {
+    get(area, key) { try { return window[area].getItem(key); } catch (_) { return null; } },
+    set(area, key, val) { try { window[area].setItem(key, val); } catch (_) {} },
+    del(area, key) { try { window[area].removeItem(key); } catch (_) {} }
+  };
+  const cleanTable = v => (v || '').trim().replace(/[^a-zA-Z0-9-]/g, '').slice(0, 6).toUpperCase();
+
+  /* ---------- Table ---------- */
   function initTable() {
     // A unique entry QR can open the menu with ?table=05, ?table=06, etc.
-    try {
-      const fromUrl = new URLSearchParams(window.location.search).get('table');
-      const fixedTable = (fromUrl || '').trim().replace(/[^a-zA-Z0-9-]/g, '').slice(0, 6);
-      if (fixedTable) {
-        state.table = fixedTable;
-        try { localStorage.setItem('ikatna_table', fixedTable); } catch (_) {}
-        updateTableUI();
-        document.getElementById('tableModal').classList.add('hidden');
-        return;
-      }
-      const saved = localStorage.getItem('ikatna_table');
-      if (saved) { state.table = saved; updateTableUI(); return; }
-    } catch (_) {}
-    document.getElementById('tableModal').classList.remove('hidden');
-    document.getElementById('tableModal').classList.add('flex');
+    let fromUrl = '';
+    try { fromUrl = cleanTable(new URLSearchParams(location.search).get(CONFIG.tableQueryParam)); } catch (_) {}
+    const table = fromUrl || cleanTable(store.get('localStorage', 'ikatna_table'));
+    if (table) {
+      setTable(table);
+    } else {
+      openModal('tableModal');
+      setTimeout(() => $('tableInput').focus(), 80);
+    }
+  }
+  function setTable(val) {
+    state.table = val;
+    store.set('localStorage', 'ikatna_table', val);
+    $('tableNum').textContent = val || '—';
+    $('qrTable').textContent = val ? '#' + val : '—';
   }
 
-  function updateTableUI() {
-    document.getElementById('tableNum').textContent = state.table || '—';
-    document.getElementById('qrTable').textContent = state.table ? '#' + state.table : '—';
-  }
+  /* ---------- Modals ---------- */
+  function openModal(id) { const m = $(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+  function closeModal(id) { const m = $(id); m.classList.add('hidden'); m.classList.remove('flex'); }
 
+  /* ---------- Language ---------- */
   function applyLanguage(lang) {
     if (!I18N[lang]) return;
     state.lang = lang;
+    store.set('localStorage', 'ikatna_lang', lang);
     const L = I18N[lang];
-
-    document.documentElement.lang = L.lang;
+    document.documentElement.lang = lang;
     document.documentElement.dir = L.dir;
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (L[key]) el.textContent = L[key];
+      const v = L[el.getAttribute('data-i18n')];
+      if (typeof v === 'string') el.textContent = v;
     });
-
-    document.getElementById('heroSub').textContent = L.heroSub;
-
-    document.querySelectorAll('#langSwitch, #modalLangSwitch').forEach(group => {
-      group.querySelectorAll('button').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
-      });
+    document.querySelectorAll('#langSwitch button, #modalLangSwitch button').forEach(b => {
+      const on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
     renderPills();
@@ -2174,220 +1995,155 @@ module.exports = QRCode;
     renderChips();
     paintStars();
     updateCartBar();
+    if (!$('qrModal').classList.contains('hidden')) openQrModal();
   }
 
+  /* ---------- Tabs ---------- */
   function switchTab(tab) {
     state.tab = tab;
     const isMenu = tab === 'menu';
-    document.getElementById('panelMenu').classList.toggle('hidden', !isMenu);
-    document.getElementById('panelReview').classList.toggle('hidden', isMenu);
-    document.getElementById('catNavContainer').classList.toggle('hidden', !isMenu);
-    
-    document.getElementById('tabBtnMenu').className = `rounded-full px-4 py-2 text-xs font-bold transition ${isMenu ? 'tab-on' : 'text-slate-400 hover:text-white'}`;
-    document.getElementById('tabBtnReview').className = `rounded-full px-4 py-2 text-xs font-bold transition ${!isMenu ? 'tab-on' : 'text-slate-400 hover:text-white'}`;
-    
+    $('panelMenu').classList.toggle('hidden', !isMenu);
+    $('panelReview').classList.toggle('hidden', isMenu);
+    $('catNavContainer').classList.toggle('hidden', !isMenu);
+    $('tabBtnMenu').setAttribute('aria-selected', isMenu ? 'true' : 'false');
+    $('tabBtnReview').setAttribute('aria-selected', !isMenu ? 'true' : 'false');
     updateCartBar();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /* ---------- Menu ---------- */
   function renderPills() {
-    const wrap = document.getElementById('pills');
+    const wrap = $('pills');
     wrap.innerHTML = '';
     const cats = t().categories;
     Object.keys(cats).forEach(key => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'pill rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap shadow-sm cursor-pointer';
-      const icons = { all: '✦', desserts: '🍰', mains: '🍲', salads: '🥗', drinks: '🍵' };
-      btn.textContent = `${icons[key] || ''} ${cats[key]}`;
-      const active = state.cat === key;
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.className = 'pill rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap shadow-sm';
+      btn.textContent = `${CAT_ICONS[key] || ''} ${cats[key]}`;
+      btn.setAttribute('aria-pressed', state.cat === key ? 'true' : 'false');
       btn.onclick = () => { state.cat = key; renderPills(); renderMenu(); };
       wrap.appendChild(btn);
     });
   }
 
   function renderMenu() {
-    const root = document.getElementById('menuRoot');
-    root.innerHTML = '';
-    const list = MENU.filter(item => state.cat === 'all' || item.cat === state.cat);
+    const root = $('menuRoot');
     const L = t();
+    const list = MENU.filter(item => state.cat === 'all' || item.cat === state.cat);
 
-    list.forEach(item => {
-      const name = state.lang === 'ar' ? item.nameAr : (state.lang === 'en' ? item.nameEn : item.nameFr);
-      const desc = state.lang === 'ar' ? item.descAr : (state.lang === 'en' ? item.descEn : item.descFr);
-      const ing = state.lang === 'ar' ? item.ingAr : (state.lang === 'en' ? item.ingEn : item.ingFr);
+    root.innerHTML = list.map((item, i) => {
+      const name = esc(pick(item, 'name'));
       const qty = state.cart[item.id] || 0;
+      const action = qty === 0
+        ? `<span class="price-tag font-display rounded-full px-2.5 py-1 text-sm font-extrabold" dir="ltr">${money(item.price)}</span>
+           <button type="button" data-act="add" data-id="${item.id}" class="btn-gold rounded-xl px-3.5 py-1.5 text-xs">+ ${esc(L.add)}</button>`
+        : `<span class="price-tag font-display rounded-full px-2.5 py-1 text-sm font-extrabold" dir="ltr">${money(item.price * qty)}</span>
+           <div class="qty-box flex items-center gap-1 rounded-xl px-1 py-0.5" dir="ltr">
+             <button type="button" data-act="sub" data-id="${item.id}" class="text-base font-bold" aria-label="−1 ${name}">−</button>
+             <span class="min-w-[1.25rem] text-center text-xs font-extrabold" id="qty-${item.id}">${qty}</span>
+             <button type="button" data-act="add" data-id="${item.id}" class="text-base font-bold" aria-label="+1 ${name}">+</button>
+           </div>`;
+      const badge = item.diabetic
+        ? `<span class="diabetic-badge rounded-full px-2.5 py-0.5 text-[10px] font-bold"><span aria-hidden="true">✓</span><span>${esc(L.diabeticOk)}</span></span>`
+        : '';
 
-      const card = document.createElement('div');
-      card.className = `dish-card card-${item.cat} p-3.5 text-slate-100`;
-
-      let actionHtml = '';
-      if (qty === 0) {
-        actionHtml = `
-          <div class="flex items-center gap-2.5">
-            <span class="font-display text-sm font-extrabold text-amber-300 bg-amber-500/20 px-2.5 py-1 rounded-full border border-amber-500/30">
-              ${item.price} ${CONFIG.currencyCode}
-            </span>
-            <button type="button" onclick="window.__ikatna.add('${item.id}', 1)"
-                    class="btn-gold-badge rounded-xl px-3 py-1.5 text-xs flex items-center gap-1 cursor-pointer">
-              <span>+ ${L.add}</span>
-            </button>
-          </div>
-        `;
-      } else {
-        actionHtml = `
-          <div class="flex items-center gap-2.5">
-            <span class="font-display text-sm font-extrabold text-amber-300 bg-amber-500/20 px-2.5 py-1 rounded-full border border-amber-500/30">
-              ${item.price * qty} ${CONFIG.currencyCode}
-            </span>
-            <div class="flex items-center gap-2 rounded-xl bg-[#0d090a] text-amber-300 px-2.5 py-1 border border-[#334155]">
-              <button type="button" onclick="window.__ikatna.add('${item.id}', -1)" class="text-sm font-bold px-1 cursor-pointer">-</button>
-              <span class="text-xs font-extrabold" dir="ltr">${qty}</span>
-              <button type="button" onclick="window.__ikatna.add('${item.id}', 1)" class="text-sm font-bold px-1 cursor-pointer">+</button>
-            </div>
-          </div>
-        `;
-      }
-
-      let diabeticBadge = item.diabetic ? `<span class="diabetic-badge inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold"><span aria-hidden="true">✓</span><span>${L.diabeticOk}</span></span>` : '';
-
-      card.innerHTML = `
+      return `
+      <article class="dish-card card-${item.cat} ${qty ? 'in-cart' : ''} p-3.5" style="animation-delay:${i * 40}ms">
         <div class="flex items-start gap-3">
-          <div class="dish-photo relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-[#101722] shadow-inner sm:h-28 sm:w-28">
-            <img src="${item.img}" alt="${name}" loading="lazy" class="h-full w-full object-cover" />
+          <div class="dish-photo h-24 w-24 shrink-0 overflow-hidden rounded-2xl sm:h-28 sm:w-28">
+            <img src="${item.img}" alt="${name}" loading="lazy" decoding="async" class="h-full w-full object-cover" onerror="this.style.visibility='hidden'" />
           </div>
           <div class="min-w-0 flex-1">
-            <h3 class="font-display text-sm font-bold text-white leading-snug">${name}</h3>
-            <p class="mt-0.5 text-[11px] text-slate-300 leading-relaxed">${desc}</p>
-            <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-300 font-medium">
-              <span>🔥 ${item.kcal} ${L.kcal}</span>
-              <span>•</span>
-              <span>🥩 ${item.protein}${L.protein}</span>
-              ${diabeticBadge}
+            <h3 class="dish-name font-display text-[15px] font-bold leading-snug">${name}</h3>
+            <p class="dish-desc mt-0.5 text-[11px] leading-relaxed">${esc(pick(item, 'desc'))}</p>
+            <div class="dish-meta mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium">
+              <span>🔥 ${item.kcal} ${esc(L.kcal)}</span>
+              <span aria-hidden="true">•</span>
+              <span>💪 ${item.protein} ${esc(L.protein)}</span>
+              ${badge}
             </div>
           </div>
         </div>
 
-        <details class="mt-3 group border-t border-[#334155] pt-2">
-          <summary class="flex items-center justify-between text-xs font-semibold text-amber-300 py-0.5 cursor-pointer">
-            <span>${L.ingredients}</span>
-            <svg viewBox="0 0 24 24" class="chev h-3.5 w-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        <details class="dish-sep mt-3 pt-2">
+          <summary class="flex items-center justify-between py-0.5 text-xs font-semibold text-[#98672b]">
+            <span>${esc(L.ingredients)}</span>
+            <svg viewBox="0 0 24 24" class="chev h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </summary>
-          <p class="mt-1 text-[11px] text-slate-300 leading-relaxed ps-1">${ing.join(', ')}</p>
+          <p class="dish-desc mt-1 ps-1 text-[11px] leading-relaxed">${esc(pick(item, 'ing').join(' · '))}</p>
         </details>
 
-        <div class="mt-3 flex items-center justify-end border-t border-[#334155] pt-2.5">
-          ${actionHtml}
-        </div>
-      `;
-      root.appendChild(card);
-    });
+        <div class="dish-sep mt-3 flex items-center justify-end gap-2.5 pt-2.5">${action}</div>
+      </article>`;
+    }).join('');
   }
 
+  /* ---------- Cart ---------- */
   function getCartSummary() {
     let totalQty = 0, totalPrice = 0;
     const items = [];
-    Object.keys(state.cart).forEach(id => {
-      const q = state.cart[id];
+    MENU.forEach(item => {
+      const q = state.cart[item.id] || 0;
       if (q > 0) {
-        const item = MENU.find(m => m.id === id);
-        if (item) {
-          totalQty += q;
-          totalPrice += item.price * q;
-          items.push({ item, qty: q, sub: item.price * q });
-        }
+        totalQty += q;
+        totalPrice += item.price * q;
+        items.push({ item, qty: q, sub: item.price * q });
       }
     });
     return { totalQty, totalPrice, items };
   }
 
-  function updateCartBar() {
-    const bar = document.getElementById('cartBar');
+  function saveCart() { store.set('sessionStorage', 'ikatna_cart', JSON.stringify(state.cart)); }
+  function loadCart() {
+    try {
+      const raw = JSON.parse(store.get('sessionStorage', 'ikatna_cart') || '{}');
+      Object.keys(raw).forEach(id => {
+        const q = parseInt(raw[id], 10);
+        if (MENU.some(m => m.id === id) && q > 0 && q < 100) state.cart[id] = q;
+      });
+    } catch (_) {}
+  }
+
+  function updateCartBar(bump) {
     const { totalQty, totalPrice } = getCartSummary();
-    const show = (totalQty > 0 && state.tab === 'menu');
-    bar.classList.toggle('translate-y-full', !show);
-    if (show) {
-      document.getElementById('cartCount').textContent = `${totalQty} article${totalQty > 1 ? 's' : ''}`;
-      document.getElementById('cartTotal').textContent = `${totalPrice} ${CONFIG.currencyCode}`;
+    const show = totalQty > 0 && state.tab === 'menu';
+    $('cartBar').classList.toggle('translate-y-full', !show);
+    $('cartCount').textContent = t().items(totalQty);
+    $('cartTotal').textContent = money(totalPrice);
+    if (bump) {
+      const el = $('cartTotal');
+      el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
     }
   }
 
   function modifyQty(id, delta) {
-    const cur = state.cart[id] || 0;
-    const next = cur + delta;
-    if (next <= 0) delete state.cart[id];
-    else state.cart[id] = next;
+    const next = Math.min(99, (state.cart[id] || 0) + delta);
+    if (next <= 0) delete state.cart[id]; else state.cart[id] = next;
+    saveCart();
     renderMenu();
-    updateCartBar();
+    updateCartBar(delta > 0);
+    if (navigator.vibrate && delta > 0) { try { navigator.vibrate(12); } catch (_) {} }
   }
 
   function clearCart() {
     state.cart = {};
+    saveCart();
     renderMenu();
     updateCartBar();
   }
 
-  // Open WhatsApp with the customer's low-rating feedback pre-filled.
-  // The customer reviews the message and presses Send in WhatsApp.
-  function sendFeedbackWhatsApp() {
-    if (!state.rating || state.rating > 3) return;
-
-    const number = '212693469827'; // +212 693 469 827 (international format, digits only)
-    const lang = state.lang;
-    const selectedIssues = [...state.chips].map(key => I18N[lang].chips[key]).filter(Boolean);
-    const waiter = document.getElementById('waiterName').value.trim();
-    const comment = document.getElementById('comment').value.trim();
-
-    const labels = {
-      fr: {
-        title: 'Bonjour, voici un retour client pour IKATNA – Le Palais Gourmand.',
-        table: 'Table', rating: 'Évaluation', waiter: 'Serveur', issues: 'Points signalés',
-        comment: 'Commentaire', none: 'Non précisé'
-      },
-      ar: {
-        title: 'مرحباً، إليكم ملاحظة أحد زبائن IKATNA – Le Palais Gourmand.',
-        table: 'رقم الطاولة', rating: 'التقييم', waiter: 'النادل', issues: 'المشاكل المحددة',
-        comment: 'ملاحظة الزبون', none: 'غير محدد'
-      },
-      en: {
-        title: 'Hello, here is customer feedback for IKATNA – Le Palais Gourmand.',
-        table: 'Table', rating: 'Rating', waiter: 'Waiter', issues: 'Reported issues',
-        comment: 'Comment', none: 'Not specified'
-      }
-    }[lang];
-
-    const ratingText = I18N[lang].ratings[state.rating] || `${state.rating}/5`;
-    const message = [
-      labels.title,
-      `${labels.table}: ${state.table || labels.none}`,
-      `${labels.rating}: ${state.rating}/5 (${ratingText})`,
-      `${labels.waiter}: ${waiter || labels.none}`,
-      `${labels.issues}:`,
-      selectedIssues.length ? selectedIssues.map(issue => `• ${issue}`).join('\n') : `• ${labels.none}`,
-      `${labels.comment}: ${comment || labels.none}`
-    ].join('\n');
-
-    const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  }
-
+  /* ---------- Review ---------- */
   function initReview() {
-    const starsEl = document.getElementById('stars');
-    if (!starsEl) return;
+    const starsEl = $('stars');
+    const starSvg = '<svg viewBox="0 0 24 24" class="h-9 w-9" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9L12 2.5z"/></svg>';
     starsEl.innerHTML = '';
-    const starSvg = '<svg viewBox="0 0 24 24" class="h-9 w-9" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9L12 2.5z"/></svg>';
-
     for (let i = 1; i <= 5; i++) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'star p-1 cursor-pointer';
+      b.className = 'star p-1';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-label', `${i}/5`);
       b.innerHTML = starSvg;
       b.onclick = () => setRating(i);
       b.onmouseenter = () => { state.hoverRating = i; paintStars(); };
@@ -2398,150 +2154,171 @@ module.exports = QRCode;
 
   function paintStars() {
     const active = state.hoverRating || state.rating;
-    const starsEl = document.getElementById('stars');
-    if (!starsEl) return;
-    [...starsEl.children].forEach((b, idx) => {
-      b.classList.toggle('on', (idx + 1) <= active);
+    [...$('stars').children].forEach((b, idx) => {
+      b.classList.toggle('on', idx + 1 <= active);
+      b.setAttribute('aria-checked', idx + 1 === state.rating ? 'true' : 'false');
     });
-    const lbl = document.getElementById('ratingLabel');
-    if (lbl) lbl.textContent = active ? (I18N[state.lang].ratings[active] || '') : '';
+    $('ratingLabel').textContent = active ? (t().ratings[active] || '') : '';
   }
 
   function setRating(n) {
     state.rating = n;
     paintStars();
-    document.getElementById('positive').classList.toggle('hidden', n < 4);
-    document.getElementById('negative').classList.toggle('hidden', !(n >= 1 && n <= 3));
+    $('positive').classList.toggle('hidden', n < 4);
+    $('negative').classList.toggle('hidden', n > 3);
   }
 
   function renderChips() {
-    const wrap = document.getElementById('chips');
-    if (!wrap) return;
+    const wrap = $('chips');
     wrap.innerHTML = '';
-    const chipKeys = I18N[state.lang].chips;
+    const chipKeys = t().chips;
     Object.keys(chipKeys).forEach(key => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'chip rounded-full px-3.5 py-1.5 text-[11px] font-semibold cursor-pointer';
+      btn.className = 'chip rounded-full px-3.5 py-1.5 text-[11px] font-semibold';
       btn.textContent = chipKeys[key];
-      const active = state.chips.has(key);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', state.chips.has(key) ? 'true' : 'false');
       btn.onclick = () => {
-        if (state.chips.has(key)) state.chips.delete(key);
-        else state.chips.add(key);
+        state.chips.has(key) ? state.chips.delete(key) : state.chips.add(key);
         btn.setAttribute('aria-pressed', state.chips.has(key) ? 'true' : 'false');
       };
       wrap.appendChild(btn);
     });
   }
 
-  // qrcode.js stores 8-bit characters. Convert text to UTF-8 bytes first
-  // so Arabic menu names survive scanning correctly.
+  // Open WhatsApp with the customer's low-rating feedback pre-filled.
+  // The customer reviews the message and presses Send in WhatsApp.
+  function sendFeedbackWhatsApp() {
+    if (!state.rating || state.rating > 3) return;
+    const L = t(), W = L.wa;
+    const issues = [...state.chips].map(key => L.chips[key]).filter(Boolean);
+    const waiter = $('waiterName').value.trim();
+    const comment = $('comment').value.trim();
+
+    const message = [
+      W.title,
+      `${W.table}: ${state.table || W.none}`,
+      `${W.rating}: ${'★'.repeat(state.rating)}${'☆'.repeat(5 - state.rating)} ${state.rating}/5 (${L.ratings[state.rating]})`,
+      `${W.waiter}: ${waiter || W.none}`,
+      `${W.issues}:`,
+      issues.length ? issues.map(i => `• ${i}`).join('\n') : `• ${W.none}`,
+      `${W.comment}: ${comment || W.none}`
+    ].join('\n');
+
+    const link = document.createElement('a');
+    link.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    showReviewLocked(true);
+  }
+
+  function showReviewLocked(locked) {
+    $('reviewLocked').classList.toggle('hidden', !locked);
+    $('reviewFlow').classList.toggle('hidden', locked);
+    if (!locked) {
+      state.rating = 0; state.chips.clear();
+      $('comment').value = '';
+      setRating(0);
+      $('positive').classList.add('hidden');
+      $('negative').classList.add('hidden');
+      renderChips();
+    }
+  }
+
+  /* ---------- QR order ---------- */
+  // The QR encoder stores 8-bit characters: convert to UTF-8 bytes (with BOM)
+  // so accents and Arabic survive scanning correctly.
   function toQrByteString(value) {
-    const bytes = new TextEncoder().encode('\uFEFF' + value);
+    const bytes = new TextEncoder().encode('﻿' + value);
     let binary = '';
     for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
     return binary;
   }
 
-  // Generate QR codes locally with a bundled encoder; no network request is made.
+  // Generated locally with the bundled encoder: no network request is made.
+  // Rendered at whole-pixel module size (sharp for scanning & printing), shown at 220px.
   function renderOfflineQr(box, text) {
     const qr = new window.IkatnaQR.QRCode(0, window.IkatnaQR.ErrorCorrectLevel.M);
     qr.addData(text);
     qr.make();
 
     const modules = qr.getModuleCount();
-    const quietZone = 4;
-    const canvasSize = 220;
-    const cell = canvasSize / (modules + quietZone * 2);
-    const canvas = document.createElement('canvas');
-    canvas.width = canvasSize;
-    canvas.height = canvasSize;
-    canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'QR code de la commande');
+    const quiet = 4;
+    const cell = Math.max(6, Math.ceil(880 / (modules + quiet * 2)));
+    const size = (modules + quiet * 2) * cell;
 
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'QR code');
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas is not supported by this browser');
-    ctx.fillStyle = '#fff6e7';
-    ctx.fillRect(0, 0, canvasSize, canvasSize);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, size, size);
     ctx.fillStyle = '#171013';
-
-    for (let row = 0; row < modules; row++) {
-      for (let col = 0; col < modules; col++) {
-        if (!qr.isDark(row, col)) continue;
-        const x1 = Math.round((col + quietZone) * cell);
-        const y1 = Math.round((row + quietZone) * cell);
-        const x2 = Math.round((col + quietZone + 1) * cell);
-        const y2 = Math.round((row + quietZone + 1) * cell);
-        ctx.fillRect(x1, y1, x2 - x1, y2 - y1);
+    for (let r = 0; r < modules; r++) {
+      for (let c = 0; c < modules; c++) {
+        if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
       }
     }
-
     box.innerHTML = '';
     box.appendChild(canvas);
     return canvas;
   }
 
+  // The ticket for staff is always written in French (the kitchen's working language),
+  // whatever language the guest is browsing in. Shorter text = easier-to-scan QR.
   function buildOrderPayload(items, totalPrice) {
     const lines = [
-      'IKATNA - LE PALAIS GOURMAND',
+      `IKATNA · ${CONFIG.restaurant.toUpperCase()}`,
       `COMMANDE | TABLE: ${state.table || 'NON PRECISEE'}`,
-      `DATE: ${new Date().toLocaleString('fr-MA')}`,
-      '--------------------------------'
+      `DATE: ${new Date().toLocaleString('fr-MA', { dateStyle: 'short', timeStyle: 'short' })}`,
+      '------------------------------'
     ];
-    items.forEach(({ item, qty, sub }) => {
-      const name = state.lang === 'ar' ? item.nameAr : (state.lang === 'en' ? item.nameEn : item.nameFr);
-      lines.push(`${qty} x ${name} = ${sub} DH`);
-    });
-    lines.push('--------------------------------', `TOTAL: ${totalPrice} DH`, 'Merci !');
+    items.forEach(({ item, qty, sub }) => lines.push(`${qty} x ${item.nameFr} = ${sub} DH`));
+    lines.push('------------------------------', `TOTAL: ${totalPrice} DH`, `Langue client: ${state.lang.toUpperCase()}`);
     return lines.join('\n');
   }
 
-  async function openQrModal() {
+  function openQrModal() {
     const { totalQty, totalPrice, items } = getCartSummary();
     if (totalQty === 0) return;
+    if (!state.table) { openModal('tableModal'); $('tableInput').focus(); return; }
 
-    const modal = document.getElementById('qrModal');
-    const box = document.getElementById('qrcode');
-    const status = document.getElementById('qrStatus');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    box.innerHTML = '<span class="text-xs font-semibold text-slate-500">QR</span>';
+    const box = $('qrcode');
+    const status = $('qrStatus');
+    openModal('qrModal');
+    box.innerHTML = '<span class="text-xs font-semibold text-[#958d80]">QR…</span>';
     status.textContent = t().qrLoading;
 
     state.lastOrderPayload = buildOrderPayload(items, totalPrice);
-    document.getElementById('qrList').innerHTML = items.map(({ item, qty, sub }) => {
-      const name = state.lang === 'ar' ? item.nameAr : (state.lang === 'en' ? item.nameEn : item.nameFr);
-      return `<li class="flex justify-between items-center gap-3 py-0.5">
-        <span><strong>${qty}x</strong> ${name}</span>
-        <span class="shrink-0 text-amber-300 font-bold">${sub} ${CONFIG.currencyCode}</span>
-      </li>`;
-    }).join('');
-    document.getElementById('qrTotal').textContent = `${totalPrice} ${CONFIG.currencyCode}`;
+    $('qrList').innerHTML = items.map(({ item, qty, sub }) => `
+      <li class="flex items-center justify-between gap-3 py-0.5">
+        <span><strong dir="ltr">${qty}×</strong> ${esc(pick(item, 'name'))}</span>
+        <span class="shrink-0 font-bold text-[#94662b]" dir="ltr">${money(sub)}</span>
+      </li>`).join('');
+    $('qrTotal').textContent = money(totalPrice);
 
     try {
       renderOfflineQr(box, toQrByteString(state.lastOrderPayload));
       status.textContent = t().qrReady;
     } catch (err) {
       console.error('QR generation failed:', err);
-      box.innerHTML = `<div class="max-w-[220px] px-4 text-center text-xs font-semibold text-red-700">${t().qrError}</div>`;
+      box.innerHTML = `<div class="max-w-[220px] px-4 text-center text-xs font-semibold text-[#a8323e]">${esc(t().qrError)}</div>`;
       status.textContent = '';
     }
   }
 
   function downloadQr() {
-    const box = document.getElementById('qrcode');
-    const canvas = box.querySelector('canvas');
-    const img = box.querySelector('img');
+    const canvas = $('qrcode').querySelector('canvas');
     let dataUrl = '';
-    try {
-      if (canvas) dataUrl = canvas.toDataURL('image/png');
-      else if (img && img.src) dataUrl = img.src;
-    } catch (err) { console.error('QR download failed:', err); }
-    if (!dataUrl) {
-      document.getElementById('qrStatus').textContent = t().qrError;
-      return;
-    }
+    try { if (canvas) dataUrl = canvas.toDataURL('image/png'); } catch (err) { console.error('QR download failed:', err); }
+    if (!dataUrl) { $('qrStatus').textContent = t().qrError; return; }
     const link = document.createElement('a');
     link.href = dataUrl;
     link.download = `commande-table-${state.table || 'sans-table'}.png`;
@@ -2557,63 +2334,72 @@ module.exports = QRCode;
     } catch (_) {
       const helper = document.createElement('textarea');
       helper.value = state.lastOrderPayload;
-      helper.style.position = 'fixed';
-      helper.style.opacity = '0';
+      helper.style.cssText = 'position:fixed;opacity:0';
       document.body.appendChild(helper);
       helper.select();
-      document.execCommand('copy');
+      try { document.execCommand('copy'); } catch (_) {}
       helper.remove();
     }
-    document.getElementById('qrStatus').textContent = t().copied;
+    $('qrStatus').textContent = t().copied;
   }
 
+  /* ---------- Boot ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('#langSwitch button, #modalLangSwitch button').forEach(b => {
       b.onclick = () => applyLanguage(b.getAttribute('data-lang'));
     });
 
-    document.getElementById('tabBtnMenu').onclick = () => switchTab('menu');
-    document.getElementById('tabBtnReview').onclick = () => switchTab('review');
-    document.getElementById('waBtn').addEventListener('click', sendFeedbackWhatsApp);
-    document.getElementById('clearCartBtn').onclick = clearCart;
+    $('tabBtnMenu').onclick = () => switchTab('menu');
+    $('tabBtnReview').onclick = () => switchTab('review');
+    $('waBtn').onclick = sendFeedbackWhatsApp;
+    $('reviewAgainBtn').onclick = () => showReviewLocked(false);
+    $('clearCartBtn').onclick = clearCart;
 
-    document.getElementById('tableEditBtn').onclick = () => {
-      document.getElementById('tableModal').classList.remove('hidden');
-      document.getElementById('tableModal').classList.add('flex');
+    $('menuRoot').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-act]');
+      if (btn) modifyQty(btn.dataset.id, btn.dataset.act === 'add' ? 1 : -1);
+    });
+
+    $('tableEditBtn').onclick = () => {
+      $('tableInput').value = state.table;
+      openModal('tableModal');
+      $('tableInput').focus();
     };
-    document.getElementById('tableOkBtn').onclick = () => {
-      const val = document.getElementById('tableInput').value.trim().replace(/[^a-zA-Z0-9-]/g, '').slice(0, 6);
-      if (val) {
-        state.table = val;
-        try { localStorage.setItem('ikatna_table', val); } catch (_) {}
-        updateTableUI();
-        document.getElementById('tableModal').classList.add('hidden');
-      } else {
-        document.getElementById('tableInput').focus();
-        document.getElementById('tableInput').placeholder = state.lang === 'ar' ? 'أدخل رقم الطاولة' : (state.lang === 'en' ? 'Enter table number' : 'Saisir le numéro');
+    $('tableForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = cleanTable($('tableInput').value);
+      if (!val) {
+        $('tableInput').placeholder = t().tablePlaceholderErr;
+        $('tableInput').focus();
+        return;
       }
-    };
-    document.getElementById('qrBtn').onclick = openQrModal;
-    document.getElementById('qrDownloadBtn').onclick = downloadQr;
-    document.getElementById('qrCopyBtn').onclick = copyOrder;
-    document.getElementById('qrClose').onclick = () => document.getElementById('qrModal').classList.add('hidden');
-    document.getElementById('qrModal').addEventListener('click', (event) => {
-      if (event.target.id === 'qrModal') document.getElementById('qrModal').classList.add('hidden');
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') document.getElementById('qrModal').classList.add('hidden');
+      setTable(val);
+      closeModal('tableModal');
     });
 
-    window.__ikatna = { add: (id, delta) => modifyQty(id, delta) };
+    $('qrBtn').onclick = openQrModal;
+    $('qrDownloadBtn').onclick = downloadQr;
+    $('qrCopyBtn').onclick = copyOrder;
+    $('qrClose').onclick = () => closeModal('qrModal');
+    $('qrModal').addEventListener('click', e => { if (e.target.id === 'qrModal') closeModal('qrModal'); });
+    $('tableModal').addEventListener('click', e => { if (e.target.id === 'tableModal' && state.table) closeModal('tableModal'); });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      closeModal('qrModal');
+      if (state.table) closeModal('tableModal');
+    });
 
+    loadCart();
     initTable();
     initReview();
-    applyLanguage('fr');
+    const savedLang = store.get('localStorage', 'ikatna_lang');
+    applyLanguage(I18N[savedLang] ? savedLang : 'fr');
   });
 })();
 </script>
 
 <!-- THIRD-PARTY LICENSES
+
 
                                  Apache License
                            Version 2.0, January 2004
