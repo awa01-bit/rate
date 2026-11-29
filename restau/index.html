@@ -1601,16 +1601,6 @@ module.exports = QRCode;
     <div id="stars" class="mt-5 flex justify-center gap-2" dir="ltr" role="radiogroup"></div>
     <p id="ratingLabel" class="mt-2.5 h-4 text-center text-xs font-semibold text-[#a36e27]"></p>
 
-    <section id="positive" class="box-positive mt-4 hidden rounded-2xl p-4 text-center">
-      <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#d9ead2] text-xl">🎉</div>
-      <h4 data-i18n="posTitle" class="text-sm font-bold text-[#315f43]">Merci infiniment pour votre visite !</h4>
-      <p data-i18n="posText" class="mt-1 text-[11px] text-[#586d5c]">Nous sommes ravis que vous ayez apprécié. Pourriez-vous laisser un avis sur Google Maps ?</p>
-      <a id="mapsBtn" href="https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID" target="_blank" rel="noopener noreferrer"
-         class="btn-gold mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs">
-        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
-        <span data-i18n="mapsBtn">Laisser un avis sur Google Maps</span>
-      </a>
-    </section>
 
     <section id="negative" class="box-negative mt-4 hidden rounded-2xl p-4">
       <h4 data-i18n="negTitle" class="text-xs font-bold text-[#842631]">Nous sommes désolés pour ce désagrément</h4>
@@ -1624,13 +1614,24 @@ module.exports = QRCode;
         <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
         <span data-i18n="waBtn">Envoyer au responsable via WhatsApp</span>
       </button>
+      <p data-i18n="privacyNote" class="mt-2 text-center text-[10px] text-[#78675f]">🔒 Votre message part uniquement au responsable sur WhatsApp. Aucune donnée n’est enregistrée.</p>
+    </section>
+    <section id="positive" class="box-positive mt-4 hidden rounded-2xl p-4 text-center">
+      <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#d9ead2] text-xl">🎉</div>
+      <h4 data-i18n="posTitle" class="text-sm font-bold text-[#315f43]">Merci infiniment pour votre visite !</h4>
+      <p data-i18n="posText" class="mt-1 text-[11px] text-[#586d5c]">Vous pouvez aussi laisser votre avis honnête sur Google Maps — il aide les autres clients à nous découvrir.</p>
+      <a id="mapsBtn" href="https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID" target="_blank" rel="noopener noreferrer"
+         class="btn-gold mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+        <span data-i18n="mapsBtn">Laisser un avis sur Google Maps</span>
+      </a>
     </section>
   </div>
 </main>
 
 <!-- FOOTER · Powered by Ikatna -->
 <footer class="mx-auto max-w-md px-4 pb-32 pt-6 text-center">
-  <a class="ik-badge" href="#" aria-label="Powered by Ikatna" onclick="return false;">
+  <a class="ik-badge" href="../" aria-label="Powered by Ikatna">
     <svg class="ik-mark" viewBox="0 0 3 3" aria-hidden="true">
       <rect x="0" y="0" width="1" height="1" fill="#e6c35c"/>
       <rect x="2" y="0" width="1" height="1" fill="#f1e2b4"/>
@@ -1813,7 +1814,8 @@ module.exports = QRCode;
       reviewSub: 'Votre avis nous aide à vous offrir le meilleur.',
       waiterLabel: 'Nom du serveur (optionnel)',
       posTitle: 'Merci infiniment pour votre visite ! 🙏',
-      posText: 'Nous sommes ravis que vous ayez apprécié. Pourriez-vous laisser un avis sur Google Maps ?',
+      posText: 'Vous pouvez aussi laisser votre avis honnête sur Google Maps — il aide les autres clients à nous découvrir.',
+      privacyNote: '🔒 Votre message part uniquement au responsable sur WhatsApp. Aucune donnée n’est enregistrée.',
       mapsBtn: 'Laisser un avis sur Google Maps',
       negTitle: 'Nous sommes désolés pour ce désagrément',
       chipsLabel: 'Quel a été le problème ?',
@@ -1858,7 +1860,8 @@ module.exports = QRCode;
       reviewSub: 'رأيك يهمنا لتحسين خدمتنا دائماً.',
       waiterLabel: 'اسم النادل (اختياري)',
       posTitle: 'شكراً لك على زيارتك! 🙏',
-      posText: 'يسعدنا جداً أن تجربتك نالت إعجابك. هل تمنحنا دقيقة لترك تقييم على خرائط جوجل؟',
+      posText: 'يمكنك أيضاً ترك رأيك الصريح على خرائط Google، فهو يساعد زبائن آخرين على اكتشافنا.',
+      privacyNote: '🔒 رسالتك تصل للمسؤول فقط عبر واتساب. لا يتم حفظ أي بيانات.',
       mapsBtn: 'تقييم على Google Maps',
       negTitle: 'نعتذر بشدة عن أي تقصير',
       chipsLabel: 'ما الذي لم يكن على ما يرام؟',
@@ -1903,7 +1906,8 @@ module.exports = QRCode;
       reviewSub: 'Your feedback helps us serve you better every day.',
       waiterLabel: 'Waiter name (optional)',
       posTitle: 'Thank you so much for visiting! 🙏',
-      posText: 'We are delighted you enjoyed your time. Would you share a review on Google Maps?',
+      posText: 'You can also leave your honest review on Google Maps — it helps other guests find us.',
+      privacyNote: '🔒 Your message goes only to the manager on WhatsApp. No data is stored.',
       mapsBtn: 'Review on Google Maps',
       negTitle: 'We sincerely apologise',
       chipsLabel: 'What went wrong?',
@@ -2164,7 +2168,7 @@ module.exports = QRCode;
   function setRating(n) {
     state.rating = n;
     paintStars();
-    $('positive').classList.toggle('hidden', n < 4);
+    $('positive').classList.toggle('hidden', n < 1);  // Google invite for EVERY rating (no review gating)
     $('negative').classList.toggle('hidden', n > 3);
   }
 
