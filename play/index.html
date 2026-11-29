@@ -14,7 +14,7 @@
     })();
   </script>
   <title>Kids Playground</title>
-  <meta name="description" content="Indoor kids playground — prices, birthday parties, reviews & invites." />
+  <meta name="description" content="Indoor kids playground — prices, birthday parties, feedback & invites." />
 
   <!-- Google Fonts: Cairo (Arabic) + Inter (Latin) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,11 +36,6 @@
     body{background:var(--bg);color:var(--ink);font-family:'Inter','Cairo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
     html[lang="ar"] body{font-family:'Cairo','Inter',system-ui,sans-serif}
 
-    /* ---------- Decorative background ---------- */
-    .bg-dots{background-image:radial-gradient(#F3E8DA 1.2px,transparent 1.2px);background-size:22px 22px}
-    .blob{position:fixed;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none}
-
-
     /* ---------- Mockup-style home ---------- */
     .cloud{position:absolute;fill:#fff;filter:drop-shadow(0 6px 10px rgba(14,165,233,.12));pointer-events:none;z-index:0}
     .langbar{display:flex;align-items:center;gap:2px;font-family:'Inter',sans-serif}
@@ -55,7 +50,7 @@
     .subword{font-family:'Baloo 2','Cairo',sans-serif;font-weight:800;font-size:17px;letter-spacing:.14em;color:#1E3A8A;text-transform:uppercase;margin-top:2px}
     html[lang="ar"] .subword{letter-spacing:0;font-family:'Cairo'}
     .treatcard{border-radius:22px;background:linear-gradient(100deg,#FFF8DC 0%,#FFEFB8 60%,#FFE39A 100%);border:1.5px solid #FDE68A;box-shadow:0 10px 24px -12px rgba(245,158,11,.55),inset 0 2px 0 rgba(255,255,255,.7)}
-    .g-badge{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 4px 10px -3px rgba(0,0,0,.18)}
+    .g-badge{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 4px 10px -3px rgba(0,0,0,.18);font-size:24px}
     .treat-art{position:relative;width:48px;height:52px;flex-shrink:0}
     .treat-art .ta1{position:absolute;font-size:34px;bottom:0;inset-inline-start:0;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
     .treat-art .ta2{position:absolute;font-size:22px;top:-4px;inset-inline-end:-2px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.15));animation:float 4s ease-in-out infinite}
@@ -86,31 +81,15 @@
 
     /* ---------- Cards ---------- */
     .card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 1px 2px rgba(30,41,59,.04),0 8px 24px -8px rgba(249,115,22,.12)}
-    .action{position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s}
-    .action:active{transform:scale(.96)}
-    @media (hover:hover){.action:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(30,41,59,.05),0 18px 36px -12px rgba(14,165,233,.28)}}
-    .action .icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
-    .action .corner{position:absolute;inset-inline-end:-26px;bottom:-26px;width:96px;height:96px;border-radius:50%;opacity:.13}
-    .action .arrow{transition:transform .2s}
-    [dir="rtl"] .action .arrow{transform:scaleX(-1)}
 
-    /* ---------- Treat strip ---------- */
-    .treat{background:linear-gradient(110deg,#FFF7ED 0%,#FFEDD5 45%,#E0F2FE 100%);border:1.5px dashed #FDBA74}
+    /* ---------- Shine ---------- */
     .shine{position:relative;overflow:hidden}
     .shine::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:shine 3.6s infinite}
     @keyframes shine{0%{left:-60%}55%,100%{left:130%}}
 
-    /* ---------- Floating balloons ---------- */
-    .balloon{position:absolute;width:34px;height:42px;border-radius:50% 50% 48% 48%;animation:float 6s ease-in-out infinite}
-    .balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:34px;background:rgba(30,41,59,.25)}
-    .balloon::before{content:"";position:absolute;left:28%;top:18%;width:8px;height:12px;border-radius:50%;background:rgba(255,255,255,.55)}
     @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
     .wiggle{animation:wiggle 2.8s ease-in-out infinite;display:inline-block;transform-origin:50% 80%}
     @keyframes wiggle{0%,100%{transform:rotate(0)}10%{transform:rotate(-10deg)}20%{transform:rotate(8deg)}30%{transform:rotate(0)}}
-
-    /* ---------- Language pills ---------- */
-    .pill{min-width:40px;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.04em;color:var(--muted);transition:all .2s;font-family:'Inter',sans-serif}
-    .pill[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 4px 12px -4px rgba(30,41,59,.5)}
 
     /* ---------- Buttons ---------- */
     .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 18px;border-radius:18px;font-weight:800;font-size:16px;transition:transform .15s,filter .2s,box-shadow .2s;text-align:center}
@@ -148,20 +127,13 @@
     .pulse-dot{width:9px;height:9px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 1.6s infinite}
     @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 
-    /* ---------- Locked voucher code ---------- */
+    /* ---------- Hidden voucher code (tap to reveal) ---------- */
     .v-lock{position:relative}
     .v-secret{transition:filter .5s}
     .v-lock.locked .v-secret{filter:blur(10px);user-select:none;-webkit-user-select:none;pointer-events:none}
     .v-cover{position:absolute;inset:-8px;display:grid;place-items:center;border-radius:16px;border:0;background:rgba(255,255,255,.08);cursor:pointer}
     .v-pill{display:inline-flex;align-items:center;gap:6px;max-width:92%;text-align:center;justify-content:center;background:#fff;color:#0F172A;font-weight:900;font-size:14px;padding:10px 16px;border-radius:999px;box-shadow:0 6px 0 rgba(15,23,42,.25),0 10px 20px -6px rgba(0,0,0,.35);animation:bob 1.6s ease-in-out infinite}
-    .v-pill.dim{background:rgba(15,23,42,.55);color:#fff;font-size:12.5px;box-shadow:none;animation:none;backdrop-filter:blur(2px)}
     @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-
-    /* ---------- Bonus ladder ---------- */
-    .tier{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:96px}
-    .tier-bar{width:100%;height:var(--h);border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#7DD3FC,#0EA5E9);display:flex;justify-content:center;padding-top:6px;color:#fff;font-weight:900;font-size:13px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.1)}
-    .tier.top .tier-bar{background:linear-gradient(180deg,#FDBA74,#F97316);box-shadow:inset 0 -4px 0 rgba(0,0,0,.1),0 6px 14px -6px rgba(249,115,22,.7)}
-    .tier-n{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
 
     /* ---------- Chips & inputs ---------- */
     .chip{padding:9px 14px;border-radius:999px;border:1.5px solid #E2E8F0;background:#fff;font-weight:700;font-size:14px;transition:all .15s}
@@ -172,8 +144,6 @@
     /* ---------- Packages ---------- */
     .pkg{transition:border-color .2s,transform .2s,box-shadow .2s;cursor:pointer}
     .pkg[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(249,115,22,.18),0 14px 30px -14px rgba(249,115,22,.5)}
-    .ribbon{position:absolute;top:14px;inset-inline-end:-34px;transform:rotate(45deg);background:var(--accent);color:#fff;font-size:10px;font-weight:900;padding:4px 40px;letter-spacing:.06em}
-    [dir="rtl"] .ribbon{transform:rotate(-45deg)}
 
     /* ---------- Confetti ---------- */
     .confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:60;pointer-events:none;border-radius:2px;animation:drop linear forwards}
@@ -183,13 +153,12 @@
     #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:70;transition:all .3s;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);white-space:nowrap}
     #toast.show{transform:translate(-50%,0);opacity:1}
 
-
-
     /* ---------- "Powered by Ikatna" cartoon badge ---------- */
-    .ik-badge{position:relative;display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border-radius:999px;user-select:none;-webkit-user-select:none;cursor:default;
+    .ik-badge{position:relative;display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border-radius:999px;user-select:none;-webkit-user-select:none;
       background:linear-gradient(180deg,#3D5E4B 0%,#2F4839 55%,#273C30 100%);border:2px solid #14201A;
       box-shadow:0 3px 0 #14201A,0 10px 16px -8px rgba(20,32,26,.55),inset 0 1.5px 0 rgba(255,255,255,.16);
-      transform:rotate(-2deg);overflow:hidden}
+      transform:rotate(-2deg);overflow:hidden;transition:transform .2s}
+    .ik-badge:hover{transform:rotate(0) scale(1.04)}
     .ik-badge::before{content:"";position:absolute;top:3px;left:14px;width:46%;height:4px;border-radius:99px;background:rgba(255,255,255,.13)}
     .ik-badge::after{content:"";position:absolute;top:3px;right:10px;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.18)}
     .ik-mark svg{height:12px;width:12px;display:block;animation:ikspin 4s cubic-bezier(.6,0,.3,1.5) infinite}
@@ -246,6 +215,7 @@
     html[data-theme="dark"] .wa-chat{background-color:#0B141A!important;background-image:none!important}
     html[data-theme="dark"] .bg-\[\#DCF8C6\]{background-color:#005C4B}
     html[data-theme="dark"] .bg-\[\#DCF8C6\] p{color:#E9EDEF}
+    html[data-theme="dark"] .google-btn{background:#fff;color:#1E293B;border-color:#fff}
 
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   </style>
@@ -291,9 +261,7 @@
 
     <!-- ================= TREAT BANNER ================= -->
     <button id="treatStrip" class="treatcard shine relative z-10 mt-4 flex w-full items-center gap-2.5 p-3 text-start" data-open="rate">
-      <span class="g-badge">
-        <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-      </span>
+      <span class="g-badge" aria-hidden="true">⭐</span>
       <span class="min-w-0 flex-1 text-center">
         <span class="block text-[16px] font-black text-slate-800" id="treatLine1"></span>
         <span class="block text-[18px] font-black leading-tight tracking-tight" style="text-wrap:balance;color:var(--accent)" id="treatTitle"></span>
@@ -307,12 +275,12 @@
 
     <!-- ================= FOOTER ================= -->
     <footer class="relative z-10 mt-8 flex justify-center" dir="ltr">
-      <div id="poweredBy" class="ik-badge" role="img" aria-label="Powered by Ikatna">
+      <a id="poweredBy" href="../" class="ik-badge" aria-label="Powered by Ikatna">
         <span id="ikMark" class="ik-mark"></span>
         <span class="ik-pw">POWERED BY</span>
         <span class="ik-div"></span>
         <span id="ikWord" class="ik-word"></span>
-      </div>
+      </a>
     </footer>
 
     <!-- Clouds (bottom) -->
@@ -342,6 +310,11 @@
    CONFIG — edit everything about the venue here. No other code changes
    are needed. Text fields can be a plain string (same for all languages)
    or an object { ar, fr, en, es } for per-language text.
+
+   GOOGLE RULES: the free-play treat is a thank-you for rating the visit
+   on THIS page — every rating (1 to 5 stars) gets it. It is never tied to
+   a Google review, and every parent is invited to Google, not only the
+   happy ones. Keep it that way so the venue's Google listing stays safe.
    ===================================================================== */
 const CONFIG = {
   // ---- Branding ------------------------------------------------------
@@ -357,7 +330,6 @@ const CONFIG = {
   logoImage: "",            // e.g. "logo.png" or "https://…/logo.png"
 
   // ---- Theme: "auto" (follow the phone's setting) | "light" | "dark" ---
-  // A parent's own choice from the 🌙 button is remembered and wins.
   defaultTheme: "auto",
 
   // ---- Colors --------------------------------------------------------
@@ -366,25 +338,16 @@ const CONFIG = {
   // ---- Language: "ar" | "fr" | "en" | "es" ---------------------------
   defaultLanguage: "ar",
 
-  // ---- Instant cashier treat (for 5-star reviews) ---------------------
-  // Bonus is per KID and grows with the number of family members who
-  // review (each on their own phone). Bonuses never stack beyond the table:
-  // e.g. 5 reviews = +20 min (not 5 × 5). One bonus per kid, per visit.
+  // ---- Thank-you treat (for rating the visit, any number of stars) ----
+  // One treat per kid, per visit.
   treat: {
     emoji: "⏱️",
-    tiers: [                       // reviews for the same kid -> free minutes
-      { reviews: 1, minutes: 5 },
-      { reviews: 2, minutes: 8 },
-      { reviews: 3, minutes: 12 },
-      { reviews: 4, minutes: 15 },
-      { reviews: 5, minutes: 20 }  // last row = maximum
-    ],
-    // {max} = top minutes, {min} = minutes for one review
-    title: {
-      ar: "حتى +{max} دقيقة لعب مجاناً",
-      fr: "Jusqu'à +{max} min de jeu offertes",
-      en: "Up to +{max} Min Free Play",
-      es: "Hasta +{max} min de juego gratis"
+    minutes: 10,
+    title: {                // {min} = minutes above
+      ar: "+{min} دقائق لعب مجاناً",
+      fr: "+{min} min de jeu offertes",
+      en: "+{min} Min Free Play",
+      es: "+{min} min de juego gratis"
     }
   },
 
@@ -394,6 +357,7 @@ const CONFIG = {
   address: { ar: "شارع الحرية، وسط المدينة", fr: "Rue de la Liberté, Centre-ville", en: "Liberty St., City Center", es: "Calle Libertad, Centro" },
   whatsappNumber: "212600000000",   // international format, digits only (no +, no spaces)
   phoneNumber:    "+212600000000",
+  ikatnaUrl:      "../",            // where the "Powered by Ikatna" badge links to
 
   // ---- Opening hours & entry ----------------------------------------
   ageRange: { ar: "من 1 إلى 12 سنة", fr: "De 1 à 12 ans", en: "Ages 1 – 12", es: "De 1 a 12 años" },
@@ -457,10 +421,10 @@ const CONFIG = {
   // Placeholders: {name} {treat} {maps} {package} {date} {kids} {stars} {topics} {details}
   messages: {
     invite: {
-      ar: "مرحبا يا أهالي 👋\nاكتشفنا مكان رائع للأطفال: *{name}* 🎠\nنظيف وآمن وفيه ألعاب كثيرة!\n🎁 هدية: {treat} عند تقييم 5 نجوم.\n📍 الموقع: {maps}",
-      fr: "Coucou les parents 👋\nOn a découvert un super endroit pour les enfants : *{name}* 🎠\nPropre, sûr et plein de jeux !\n🎁 Bonus : {treat} pour un avis 5 étoiles.\n📍 Localisation : {maps}",
-      en: "Hi parents 👋\nWe found an amazing place for the kids: *{name}* 🎠\nClean, safe and full of fun!\n🎁 Bonus: {treat} for a 5-star review.\n📍 Location: {maps}",
-      es: "¡Hola familias! 👋\nDescubrimos un lugar genial para los niños: *{name}* 🎠\n¡Limpio, seguro y muy divertido!\n🎁 Regalo: {treat} por una reseña de 5 estrellas.\n📍 Ubicación: {maps}"
+      ar: "مرحبا يا أهالي 👋\nاكتشفنا مكان رائع للأطفال: *{name}* 🎠\nنظيف وآمن وفيه ألعاب كثيرة!\n🎁 هدية شكر عند الصندوق: {treat}\n📍 الموقع: {maps}",
+      fr: "Coucou les parents 👋\nOn a découvert un super endroit pour les enfants : *{name}* 🎠\nPropre, sûr et plein de jeux !\n🎁 Cadeau de remerciement à la caisse : {treat}\n📍 Localisation : {maps}",
+      en: "Hi parents 👋\nWe found an amazing place for the kids: *{name}* 🎠\nClean, safe and full of fun!\n🎁 Thank-you treat at the counter: {treat}\n📍 Location: {maps}",
+      es: "¡Hola familias! 👋\nDescubrimos un lugar genial para los niños: *{name}* 🎠\n¡Limpio, seguro y muy divertido!\n🎁 Regalo de agradecimiento en caja: {treat}\n📍 Ubicación: {maps}"
     },
     birthday: {
       ar: "السلام عليكم 🎂\nأرغب في حجز عيد ميلاد في *{name}*.\n📦 الباقة: {package}\n📅 التاريخ: {date}\n👧 عدد الأطفال: {kids}\nشكرًا!",
@@ -474,9 +438,7 @@ const CONFIG = {
       en: "Private alert for management ⚠️ – {name}\n⭐ Rating: {stars}/5\n📌 Topic: {topics}\n📝 Details: {details}",
       es: "Aviso privado para la gerencia ⚠️ – {name}\n⭐ Valoración: {stars}/5\n📌 Tema: {topics}\n📝 Detalles: {details}"
     }
-  },
-
-  // (Footer "powered by Ikatna" badge is decorative, not a link)
+  }
 };
 
 /* =====================================================================
@@ -484,26 +446,23 @@ const CONFIG = {
    ===================================================================== */
 const I18N = {
   ar: {
-    treatLine1: "5★ على Google =", treatLine3: "+{min} د لكل تقييم · مكافأة واحدة لكل طفل",
-    step1: "الخطوة 1: اكتب تقييمك على Google", tiersTitle: "كيف تُحسب المكافأة؟", minWord: "د",
-    tiersNote: "كل فرد من العائلة يقيّم من هاتفه، والكاشير يجمع القسائم لنفس الطفل. المكافآت لا تتراكم: {maxN} تقييمات = +{max} دقيقة كحد أقصى.",
-    oneKid: "مكافأة واحدة فقط لكل طفل في كل زيارة", kidLabel: "اسم الطفل", kidPh: "مثال: آدم", voucherKid: "الطفل",
-    locked: "اكتب تقييمك على Google أولًا لفتح الرمز", reveal: "اضغط لإظهار الرمز", step2: "الخطوة 2: اعرض القسيمة على الكاشير", inviteTileSub: "شارك موقعنا والهدية!",
-    treatLabel: "هدية فورية", treatSteps: ["قيّمنا ⭐", "اعرض الشاشة 📱", "استلم هديتك 🎁"],
-    gridTitle: "ماذا تريد أن تفعل؟",
+    treatLine1: "قيّم زيارتك =", treatLine3: "هدية شكر · واحدة لكل طفل في كل زيارة",
+    oneKid: "هدية واحدة فقط لكل طفل في كل زيارة", kidLabel: "اسم الطفل", kidPh: "مثال: آدم", voucherKid: "الطفل",
+    reveal: "اضغط لإظهار الرمز", inviteTileSub: "شارك موقعنا والهدية!",
     rate: "قيّمنا واربح", rateSub: "هدية فورية", party: "أعياد الميلاد", partySub: "باقات الحفلات",
     invite: "ادعُ الأهالي", inviteSub: "شارك على واتساب", prices: "الأسعار والقوانين", pricesSub: "الدخول والسلامة",
-    findUs: "تعال زورنا", openMaps: "الخريطة", callUs: "اتصل بنا",
-    rateQ: "كيف كانت زيارتكم اليوم؟", tapStars: "اضغط على النجوم للتقييم",
+    callUs: "اتصل بنا",
+    rateQ: "كيف كانت زيارتكم اليوم؟", tapStars: "اضغط على النجوم للتقييم", allGet: "كل تقييم يحصل على الهدية 🎁",
     starWords: ["", "سيئة 😞", "مقبولة 😐", "جيدة 🙂", "رائعة 😃", "ممتازة! 🤩"],
-    happyTitle: "شكرًا جزيلًا! 💛", happyText: "ساعدنا بتقييم صغير على Google ثم اعرض هذه القسيمة على الكاشير.",
+    happyTitle: "شكرًا جزيلًا! 💛", happyText: "إليك هدية الشكر — اعرضها على الكاشير.",
+    googleTitle: "هل تريد مساعدة عائلات أخرى؟", googleSub: "يمكنك أيضاً مشاركة رأيك الصريح على Google. هذا اختياري ولا يغيّر هديتك.",
     googleBtn: "اكتب تقييمك على Google", voucherTitle: "قسيمة هدية", showCounter: "اعرض هذه الشاشة على الكاشير",
     validToday: "صالحة اليوم فقط", liveLabel: "مباشر", code: "الرمز",
-    sadTitle: "نأسف لذلك 🙏", sadText: "أخبر الإدارة مباشرة وبشكل خاص، وسنصلح الأمر بسرعة.",
+    sadTitle: "نأسف لذلك 🙏", sadText: "هديتك جاهزة رغم ذلك — وأخبر الإدارة بشكل خاص، وسنصلح الأمر بسرعة.",
     topicsLabel: "ما الموضوع؟", topics: ["السلامة", "النظافة", "الموظفون", "الألعاب", "أخرى"],
     detailsPh: "اكتب التفاصيل (اختياري)…", alertBtn: "أرسل تنبيهًا خاصًا للإدارة", privateNote: "🔒 رسالتك تصل للمدير فقط",
     partyIntro: "احتفلوا بيوم مميز! اختر باقة واحجز عبر واتساب في ثوانٍ.",
-    kids: "طفل", duration: "المدة", upTo: "حتى", popular: "الأكثر طلبًا",
+    kids: "طفل", upTo: "حتى", popular: "الأكثر طلبًا",
     dateLabel: "التاريخ المفضل", kidsLabel: "عدد الأطفال", bookBtn: "احجز عبر واتساب", toConfirm: "سيتم تحديده",
     inviteIntro: "شارك هذه الرسالة في مجموعات الأهل والعائلة 💬", shareWa: "أرسل عبر واتساب", copyBtn: "انسخ النص", shareMore: "مشاركة أخرى",
     copied: "تم النسخ ✅",
@@ -511,26 +470,23 @@ const I18N = {
     bestValue: "أفضل قيمة"
   },
   fr: {
-    treatLine1: "5★ sur Google =", treatLine3: "+{min} min par avis · 1 bonus par enfant",
-    step1: "Étape 1 : laissez votre avis Google", tiersTitle: "Comment marche le bonus ?", minWord: "min",
-    tiersNote: "Chaque membre de la famille note depuis son téléphone ; la caisse compte les bons pour le même enfant. Les bonus ne s'additionnent pas : {maxN} avis = +{max} min maximum.",
-    oneKid: "Un seul bonus par enfant et par visite", kidLabel: "Prénom de l'enfant", kidPh: "ex. Adam", voucherKid: "Enfant",
-    locked: "Laissez d'abord votre avis Google pour débloquer le code", reveal: "Touchez pour afficher le code", step2: "Étape 2 : montrez le bon à la caisse", inviteTileSub: "Partagez notre adresse & le cadeau !",
-    treatLabel: "Cadeau immédiat", treatSteps: ["Notez-nous ⭐", "Montrez l'écran 📱", "Récupérez 🎁"],
-    gridTitle: "Que souhaitez-vous faire ?",
+    treatLine1: "Notez votre visite =", treatLine3: "Cadeau de remerciement · 1 par enfant et par visite",
+    oneKid: "Un seul cadeau par enfant et par visite", kidLabel: "Prénom de l'enfant", kidPh: "ex. Adam", voucherKid: "Enfant",
+    reveal: "Touchez pour afficher le code", inviteTileSub: "Partagez notre adresse & le cadeau !",
     rate: "Notez & gagnez", rateSub: "Cadeau immédiat", party: "Anniversaires", partySub: "Formules fêtes",
     invite: "Inviter des parents", inviteSub: "Partager sur WhatsApp", prices: "Tarifs & règles", pricesSub: "Entrée & sécurité",
-    findUs: "Venez nous voir", openMaps: "Carte", callUs: "Appeler",
-    rateQ: "Comment s'est passée votre visite ?", tapStars: "Touchez les étoiles pour noter",
+    callUs: "Appeler",
+    rateQ: "Comment s'est passée votre visite ?", tapStars: "Touchez les étoiles pour noter", allGet: "Toutes les notes reçoivent le cadeau 🎁",
     starWords: ["", "Mauvaise 😞", "Moyenne 😐", "Bien 🙂", "Super 😃", "Excellente ! 🤩"],
-    happyTitle: "Merci beaucoup ! 💛", happyText: "Aidez-nous avec un petit avis Google, puis montrez ce bon à la caisse.",
+    happyTitle: "Merci beaucoup ! 💛", happyText: "Voici votre cadeau de remerciement — montrez-le à la caisse.",
+    googleTitle: "Envie d’aider d’autres familles ?", googleSub: "Vous pouvez aussi donner votre avis honnête sur Google. C’est facultatif et ne change rien à votre cadeau.",
     googleBtn: "Laisser un avis Google", voucherTitle: "Bon cadeau", showCounter: "Montrez cet écran à la caisse",
     validToday: "Valable aujourd'hui uniquement", liveLabel: "En direct", code: "Code",
-    sadTitle: "Nous en sommes désolés 🙏", sadText: "Prévenez la direction en privé, nous corrigerons cela rapidement.",
+    sadTitle: "Nous en sommes désolés 🙏", sadText: "Votre cadeau est quand même là — et prévenez la direction en privé, nous corrigerons cela vite.",
     topicsLabel: "De quoi s'agit-il ?", topics: ["Sécurité", "Propreté", "Personnel", "Jeux", "Autre"],
     detailsPh: "Ajoutez des détails (facultatif)…", alertBtn: "Alerter la direction en privé", privateNote: "🔒 Seul le gérant reçoit votre message",
     partyIntro: "Offrez-lui une journée inoubliable ! Choisissez une formule et réservez sur WhatsApp.",
-    kids: "enfants", duration: "Durée", upTo: "Jusqu'à", popular: "Populaire",
+    kids: "enfants", upTo: "Jusqu'à", popular: "Populaire",
     dateLabel: "Date souhaitée", kidsLabel: "Nombre d'enfants", bookBtn: "Réserver via WhatsApp", toConfirm: "À confirmer",
     inviteIntro: "Partagez ce message dans vos groupes de parents et de famille 💬", shareWa: "Envoyer sur WhatsApp", copyBtn: "Copier le texte", shareMore: "Autre partage",
     copied: "Copié ✅",
@@ -538,26 +494,23 @@ const I18N = {
     bestValue: "Meilleur prix"
   },
   en: {
-    treatLine1: "5★ on Google =", treatLine3: "+{min} min per review · 1 bonus per kid",
-    step1: "Step 1: Leave your Google review", tiersTitle: "How the bonus works", minWord: "min",
-    tiersNote: "Each family member reviews from their own phone; the cashier counts the vouchers for the same kid. Bonuses don't add up: {maxN} reviews = +{max} min max.",
-    oneKid: "Only one bonus per kid, per visit", kidLabel: "Child's first name", kidPh: "e.g. Adam", voucherKid: "Kid",
-    locked: "Leave your Google review first to unlock the code", reveal: "Tap to reveal the code", step2: "Step 2: Show this voucher at the counter", inviteTileSub: "Share our location & treat!",
-    treatLabel: "Instant treat", treatSteps: ["Rate us ⭐", "Show screen 📱", "Get treat 🎁"],
-    gridTitle: "What would you like to do?",
+    treatLine1: "Rate your visit =", treatLine3: "Thank-you gift · 1 per kid, per visit",
+    oneKid: "Only one treat per kid, per visit", kidLabel: "Child's first name", kidPh: "e.g. Adam", voucherKid: "Kid",
+    reveal: "Tap to reveal the code", inviteTileSub: "Share our location & treat!",
     rate: "Rate &<br>Free Treat", rateSub: "Instant reward", party: "Birthday &<br>Parties", partySub: "Party packages",
     invite: "Invite Parents", inviteSub: "Share on WhatsApp", prices: "Prices &<br>Rules", pricesSub: "Entry & safety",
-    findUs: "Come visit us", openMaps: "Map", callUs: "Call",
-    rateQ: "How was your visit today?", tapStars: "Tap the stars to rate",
+    callUs: "Call",
+    rateQ: "How was your visit today?", tapStars: "Tap the stars to rate", allGet: "Every rating gets the treat 🎁",
     starWords: ["", "Bad 😞", "Okay 😐", "Good 🙂", "Great 😃", "Amazing! 🤩"],
-    happyTitle: "Thank you so much! 💛", happyText: "Help us with a quick Google review, then show this voucher at the counter.",
+    happyTitle: "Thank you so much! 💛", happyText: "Here's your thank-you treat — show it at the counter.",
+    googleTitle: "Want to help other families?", googleSub: "You can also share your honest opinion on Google. It's optional and doesn't change your treat.",
     googleBtn: "Leave a Google review", voucherTitle: "Treat voucher", showCounter: "Show this screen at the counter",
     validToday: "Valid today only", liveLabel: "Live", code: "Code",
-    sadTitle: "We're sorry about that 🙏", sadText: "Tell management privately and we'll fix it right away.",
+    sadTitle: "We're sorry about that 🙏", sadText: "Your treat is still yours — and tell management privately, we'll fix it right away.",
     topicsLabel: "What's it about?", topics: ["Safety", "Cleanliness", "Staff", "Play equipment", "Other"],
     detailsPh: "Add details (optional)…", alertBtn: "Alert management privately", privateNote: "🔒 Only the manager receives your message",
     partyIntro: "Make their day unforgettable! Pick a package and book on WhatsApp in seconds.",
-    kids: "kids", duration: "Duration", upTo: "Up to", popular: "Popular",
+    kids: "kids", upTo: "Up to", popular: "Popular",
     dateLabel: "Preferred date", kidsLabel: "Number of kids", bookBtn: "Book via WhatsApp", toConfirm: "To be confirmed",
     inviteIntro: "Share this message with your parent & family groups 💬", shareWa: "Send on WhatsApp", copyBtn: "Copy text", shareMore: "More sharing",
     copied: "Copied ✅",
@@ -565,26 +518,23 @@ const I18N = {
     bestValue: "Best value"
   },
   es: {
-    treatLine1: "5★ en Google =", treatLine3: "+{min} min por reseña · 1 bonus por niño",
-    step1: "Paso 1: deja tu reseña en Google", tiersTitle: "¿Cómo funciona el bonus?", minWord: "min",
-    tiersNote: "Cada familiar valora desde su móvil; en caja se cuentan los vales del mismo niño. Los bonus no se suman: {maxN} reseñas = +{max} min como máximo.",
-    oneKid: "Solo un bonus por niño y visita", kidLabel: "Nombre del niño", kidPh: "ej. Adam", voucherKid: "Niño",
-    locked: "Deja primero tu reseña en Google para desbloquear el código", reveal: "Toca para ver el código", step2: "Paso 2: enseña el vale en caja", inviteTileSub: "¡Comparte nuestra ubicación y regalo!",
-    treatLabel: "Regalo al instante", treatSteps: ["Valóranos ⭐", "Enseña la pantalla 📱", "Recoge 🎁"],
-    gridTitle: "¿Qué te gustaría hacer?",
+    treatLine1: "Valora tu visita =", treatLine3: "Regalo de agradecimiento · 1 por niño y visita",
+    oneKid: "Solo un regalo por niño y visita", kidLabel: "Nombre del niño", kidPh: "ej. Adam", voucherKid: "Niño",
+    reveal: "Toca para ver el código", inviteTileSub: "¡Comparte nuestra ubicación y regalo!",
     rate: "Valora y gana", rateSub: "Regalo inmediato", party: "Cumpleaños", partySub: "Packs de fiesta",
     invite: "Invitar familias", inviteSub: "Compartir por WhatsApp", prices: "Precios y normas", pricesSub: "Entrada y seguridad",
-    findUs: "Ven a visitarnos", openMaps: "Mapa", callUs: "Llamar",
-    rateQ: "¿Qué tal vuestra visita hoy?", tapStars: "Toca las estrellas para valorar",
+    callUs: "Llamar",
+    rateQ: "¿Qué tal vuestra visita hoy?", tapStars: "Toca las estrellas para valorar", allGet: "Todas las valoraciones reciben el regalo 🎁",
     starWords: ["", "Mala 😞", "Regular 😐", "Buena 🙂", "Genial 😃", "¡Increíble! 🤩"],
-    happyTitle: "¡Muchísimas gracias! 💛", happyText: "Ayúdanos con una reseña en Google y enseña este vale en caja.",
+    happyTitle: "¡Muchísimas gracias! 💛", happyText: "Aquí tienes tu regalo de agradecimiento — enséñalo en caja.",
+    googleTitle: "¿Quieres ayudar a otras familias?", googleSub: "También puedes dejar tu opinión sincera en Google. Es opcional y no cambia tu regalo.",
     googleBtn: "Dejar reseña en Google", voucherTitle: "Vale regalo", showCounter: "Enseña esta pantalla en caja",
     validToday: "Válido solo hoy", liveLabel: "En vivo", code: "Código",
-    sadTitle: "Lo sentimos mucho 🙏", sadText: "Avisa a la gerencia en privado y lo solucionaremos enseguida.",
+    sadTitle: "Lo sentimos mucho 🙏", sadText: "Tu regalo sigue siendo tuyo — y avisa a la gerencia en privado, lo solucionaremos enseguida.",
     topicsLabel: "¿De qué se trata?", topics: ["Seguridad", "Limpieza", "Personal", "Juegos", "Otro"],
     detailsPh: "Añade detalles (opcional)…", alertBtn: "Avisar a la gerencia en privado", privateNote: "🔒 Solo el encargado recibe tu mensaje",
     partyIntro: "¡Haz su día inolvidable! Elige un pack y reserva por WhatsApp en segundos.",
-    kids: "niños", duration: "Duración", upTo: "Hasta", popular: "Popular",
+    kids: "niños", upTo: "Hasta", popular: "Popular",
     dateLabel: "Fecha preferida", kidsLabel: "Número de niños", bookBtn: "Reservar por WhatsApp", toConfirm: "Por confirmar",
     inviteIntro: "Comparte este mensaje en tus grupos de padres y familia 💬", shareWa: "Enviar por WhatsApp", copyBtn: "Copiar texto", shareMore: "Más opciones",
     copied: "Copiado ✅",
@@ -600,25 +550,23 @@ const LANGS = ["ar", "fr", "en", "es"];
 const $ = (s, r = document) => r.querySelector(s);
 const state = { lang: CONFIG.defaultLanguage, modal: null, stars: 0, topics: new Set(), pkg: 1, clock: null, kid: "", revealed: false };
 
-const t = k => I18N[state.lang][k];
+const t = k => I18N[state.lang][k] ?? I18N.en[k] ?? k;
 const L = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[state.lang] ?? v.en ?? Object.values(v)[0]) : v;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fill = (tpl, data) => tpl.replace(/\{(\w+)\}/g, (_, k) => data[k] ?? "");
 const waLink = (text, number = CONFIG.whatsappNumber) => `https://wa.me/${number ? String(number).replace(/\D/g, "") : ""}?text=${encodeURIComponent(text)}`;
-const money = p => state.lang === "ar" ? `${p} ${CONFIG.currency}` : `${p} ${CONFIG.currency}`;
+const money = p => `${p} ${CONFIG.currency}`;
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 };
 
-/* Reward helpers */
-const tiers = () => CONFIG.treat.tiers;
-const maxTier = () => tiers()[tiers().length - 1];
-const treatVars = () => ({ max: maxTier().minutes, min: tiers()[0].minutes, maxN: maxTier().reviews });
-const treatTitle = () => fill(L(CONFIG.treat.title), treatVars());
-const todayKey = () => "pg_rev_" + new Date().toISOString().slice(0, 10);
+/* Treat helpers */
+const treatTitle = () => fill(L(CONFIG.treat.title), { min: CONFIG.treat.minutes });
+const LOW_MAX = 3;  // ratings at or below this also show the private "alert management" form
 
 const WA_ICON = `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.6 15.7 2.1 14 2.1 12.2 2.1 6.7 6.6 2.3 12 2.3c2.6 0 5.1 1 7 2.9 1.9 1.9 2.9 4.3 2.9 7 0 5.4-4.4 9.6-9.9 9.6m8.4-18C18.2 1.6 15.2.4 12 .4 5.5.4.2 5.6.2 12.1c0 2.1.5 4.1 1.6 5.9L.1 24l6.2-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.8-5.2 11.8-11.7 0-3.1-1.2-6.1-3.4-8.3"/></svg>`;
+const G_ICON = `<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
 
 const ACTIONS = [
   { id: "rate",   emoji: "⭐", bg: "#FEF3C7", c1: "#FFE066", c2: "#F7B500", dark: true, key: "rate",
@@ -642,7 +590,7 @@ function wordmark(text) {
   const colors = ["#F97316", "#0EA5E9", "#22C55E", "#EC4899", "#FACC15", "#8B5CF6", "#EF4444"];
   let i = 0;
   // Arabic letters must stay joined -> colour per word; Latin -> colour per letter
-  if (/[\u0600-\u06FF]/.test(text))
+  if (/[؀-ۿ]/.test(text))
     return text.split(" ").map(w => `<span style="color:${colors[i++ % colors.length]}">${esc(w)}</span>`).join(" ");
   return [...text].map(ch => ch === " " ? " " : `<span style="color:${colors[i++ % colors.length]}">${esc(ch)}</span>`).join("");
 }
@@ -665,7 +613,7 @@ function renderPage() {
 
   $("#treatLine1").textContent = t("treatLine1");
   $("#treatTitle").textContent = treatTitle();
-  $("#treatLine3").innerHTML = fill(t("treatLine3"), treatVars()).split(" · ").map((x, i) => `<span class="whitespace-nowrap">${i ? "· " : ""}${esc(x)}</span>`).join(" ");
+  $("#treatLine3").innerHTML = t("treatLine3").split(" · ").map((x, i) => `<span class="whitespace-nowrap">${i ? "· " : ""}${esc(x)}</span>`).join(" ");
 
   $("#grid").innerHTML = ACTIONS.map((a, i) => `
     <button class="tile fade-in ${a.dark ? "dark" : ""}" style="--c1:${a.c1};--c2:${a.c2};animation-delay:${i * 70}ms" data-open="${a.id}">
@@ -708,12 +656,13 @@ function renderModal() {
   $("#sheetTitle").innerHTML = `<span class="grid h-9 w-9 place-items-center rounded-xl text-lg" style="background:${a.bg}">${a.emoji}</span><span>${t(a.key).replace(/<br>/g, " ")}</span>`;
   clearInterval(state.clock);
   ({ rate: viewRate, party: viewParty, invite: viewInvite, prices: viewPrices })[state.modal]();
-  $("#sheetBody").scrollTop = 0;
 }
 
 /* ---------------- 1. Rate & Treat ---------------- */
 function viewRate() {
   const s = state.stars;
+  const low = s > 0 && s <= LOW_MAX;
+  const open = state.revealed;
   let html = `
     <div class="card p-5 text-center fade-in">
       <p class="text-lg font-black">${t("rateQ")}</p>
@@ -721,41 +670,27 @@ function viewRate() {
         ${[1, 2, 3, 4, 5].map(n => `<button class="star ${n <= s ? "on" : ""}" data-star="${n}" role="radio" aria-checked="${n === s}" aria-label="${n}">⭐</button>`).join("")}
       </div>
       <p class="mt-2 h-6 text-sm font-extrabold ${s ? "text-slate-700" : "text-slate-400"}">${s ? t("starWords")[s] : t("tapStars")}</p>
+      ${s ? "" : `<p class="mt-1 text-xs font-bold text-slate-500">${t("allGet")}</p>`}
     </div>`;
 
-  if (s >= 4) {
-    const reviewed = store.get(todayKey()) === "1";
-    const open = reviewed && state.revealed;
-    const v = treatVars();
+  if (s > 0) {
     html += `
     <div class="mt-4 fade-in">
-      <p class="text-center text-lg font-black">${t("happyTitle")}</p>
-      <p class="mt-1 text-center text-sm font-semibold text-slate-500">${t("happyText")}</p>
+      <p class="text-center text-lg font-black">${low ? t("sadTitle") : t("happyTitle")}</p>
+      <p class="mt-1 text-center text-sm font-semibold text-slate-500">${low ? t("sadText") : t("happyText")}</p>
 
-      <p class="mt-4 mb-2 text-xs font-black uppercase tracking-wide text-slate-400">${t("step1")}</p>
-      <a href="${esc(CONFIG.googleReviewUrl)}" target="_blank" rel="noopener" data-review="1" class="btn bg-white border border-[#E2E8F0] text-slate-800 shadow-sm">
-        <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-        ${t("googleBtn")} ${reviewed ? '<span class="text-[var(--green)]" style="color:#22C55E">✓</span>' : ""}
-      </a>
-
-      <!-- Bonus ladder -->
+      ${low ? `
       <div class="card mt-4 p-4">
-        <p class="text-sm font-black">🎯 ${t("tiersTitle")}</p>
-        <div class="mt-3 grid gap-1.5" style="grid-template-columns:repeat(${tiers().length},minmax(0,1fr))" dir="ltr">
-          ${tiers().map((x, i) => {
-            const top = i === tiers().length - 1;
-            return `<div class="tier ${top ? "top" : ""}" style="--h:${Math.round(34 + 36 * x.minutes / v.max)}px">
-              <span class="tier-bar"><span>+${x.minutes}</span></span>
-              <span class="tier-n">⭐×${x.reviews}</span>
-            </div>`;
-          }).join("")}
+        <p class="mb-2 text-sm font-black">${t("topicsLabel")}</p>
+        <div class="flex flex-wrap gap-2">
+          ${t("topics").map((tp, i) => `<button class="chip" data-topic="${i}" aria-pressed="${state.topics.has(i)}">${["🛡️", "🧼", "🙋", "🛝", "💬"][i]} ${tp}</button>`).join("")}
         </div>
-        <p class="mt-3 text-[12.5px] font-semibold leading-relaxed text-slate-500">${fill(t("tiersNote"), v)}</p>
-        <p class="mt-2 flex items-center gap-2 rounded-xl bg-[#FFEDD5] px-3 py-2 text-[12.5px] font-extrabold text-[#C2410C]">🧒 ${t("oneKid")}</p>
-      </div>
+        <textarea id="fbDetails" rows="3" class="field mt-3 resize-none" placeholder="${t("detailsPh")}"></textarea>
+        <a id="fbSend" target="_blank" rel="noopener" class="btn btn-wa mt-4">${WA_ICON}${t("alertBtn")}</a>
+        <p class="mt-2 text-center text-xs font-semibold text-slate-400">${t("privateNote")}</p>
+      </div>` : ""}
 
-      <p class="mt-5 mb-2 text-xs font-black uppercase tracking-wide text-slate-400">${t("step2")}</p>
-      <label class="block"><span class="mb-1 block text-xs font-black text-slate-500">🧒 ${t("kidLabel")}</span>
+      <label class="mt-5 block"><span class="mb-1 block text-xs font-black text-slate-500">🧒 ${t("kidLabel")}</span>
         <input id="kidName" class="field" maxlength="24" autocomplete="off" placeholder="${t("kidPh")}" value="${esc(state.kid)}"></label>
 
       <div class="voucher mt-4 p-5 shadow-xl">
@@ -783,37 +718,28 @@ function viewRate() {
               <p id="vDate" class="text-[11px] font-bold text-white/80"></p>
             </div>
           </div>
-          ${open ? "" : reviewed
-            ? `<button class="v-cover" data-reveal="1"><span class="v-pill">👆 ${t("reveal")}</span></button>`
-            : `<div class="v-cover"><span class="v-pill dim">🔒 ${t("locked")}</span></div>`}
+          ${open ? "" : `<button class="v-cover" data-reveal="1"><span class="v-pill">👆 ${t("reveal")}</span></button>`}
         </div>
       </div>
       <div class="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-[#FFEDD5] p-3 text-sm font-extrabold text-[#C2410C]">
         <span class="text-lg">📱</span> ${t("showCounter")}
       </div>
-      <p class="mt-2 text-center text-xs font-semibold text-slate-400">${t("validToday")}</p>
-    </div>`;
-  } else if (s > 0) {
-    html += `
-    <div class="mt-4 fade-in">
-      <p class="text-center text-lg font-black">${t("sadTitle")}</p>
-      <p class="mt-1 text-center text-sm font-semibold text-slate-500">${t("sadText")}</p>
-      <p class="mt-4 mb-2 text-sm font-black">${t("topicsLabel")}</p>
-      <div class="flex flex-wrap gap-2">
-        ${t("topics").map((tp, i) => `<button class="chip" data-topic="${i}" aria-pressed="${state.topics.has(i)}">${["🛡️", "🧼", "🙋", "🛝", "💬"][i]} ${tp}</button>`).join("")}
+      <p class="mt-2 text-center text-xs font-semibold text-slate-400">${t("validToday")} · ${t("oneKid")}</p>
+
+      <div class="card mt-5 p-4">
+        <p class="text-sm font-black">${t("googleTitle")}</p>
+        <p class="mt-1 text-[12.5px] font-semibold leading-relaxed text-slate-500">${t("googleSub")}</p>
+        <a href="${esc(CONFIG.googleReviewUrl)}" target="_blank" rel="noopener" class="google-btn btn mt-3 bg-white border border-[#E2E8F0] text-slate-800 shadow-sm">${G_ICON}${t("googleBtn")}</a>
       </div>
-      <textarea id="fbDetails" rows="3" class="field mt-3 resize-none" placeholder="${t("detailsPh")}"></textarea>
-      <a id="fbSend" target="_blank" rel="noopener" class="btn btn-wa mt-4">${WA_ICON}${t("alertBtn")}</a>
-      <p class="mt-2 text-center text-xs font-semibold text-slate-400">${t("privateNote")}</p>
     </div>`;
   }
   $("#sheetBody").innerHTML = html;
 
-  if (s >= 4) {
+  if (s > 0) {
     tickClock(); state.clock = setInterval(tickClock, 1000);
     $("#kidName").addEventListener("input", e => { state.kid = e.target.value.trim(); $("#vKid").textContent = state.kid || "—"; });
   }
-  if (s > 0 && s < 4) { updateFeedbackLink(); $("#fbDetails").addEventListener("input", updateFeedbackLink); }
+  if (low) { updateFeedbackLink(); $("#fbDetails").addEventListener("input", updateFeedbackLink); }
 }
 function voucherCode() {
   const d = new Date();
@@ -828,10 +754,11 @@ function tickClock() {
   d.textContent = now.toLocaleDateString(loc, { weekday: "short", day: "numeric", month: "short" });
 }
 function updateFeedbackLink() {
+  const btn = $("#fbSend"); if (!btn) return;
   const topics = [...state.topics].map(i => t("topics")[i]).join(", ") || "—";
   const details = ($("#fbDetails")?.value || "").trim() || "—";
   const msg = fill(L(CONFIG.messages.feedback), { name: L(CONFIG.name), stars: state.stars, topics, details });
-  $("#fbSend").href = waLink(msg);
+  btn.href = waLink(msg);
 }
 
 /* ---------------- 2. Birthday & Parties ---------------- */
@@ -890,7 +817,6 @@ function viewInvite() {
   $("#sheetBody").innerHTML = `
     <div class="fade-in">
       <p class="text-sm font-semibold text-slate-500">${t("inviteIntro")}</p>
-      <!-- WhatsApp-style chat preview -->
       <div class="wa-chat mt-3 rounded-3xl p-4" style="background:#ECE5DD url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%221.5%22 fill=%22%23d9cfc4%22/%3E%3C/svg%3E')">
         <div class="ms-auto max-w-[92%] rounded-2xl rounded-se-md bg-[#DCF8C6] p-3 shadow-sm">
           <p class="whitespace-pre-line break-words text-[14px] font-medium leading-relaxed text-slate-800">${esc(msg).replace(/\*(.+?)\*/g, "<b>$1</b>")}</p>
@@ -983,14 +909,9 @@ function toast(msg) {
 
 /* ---------------- Events (delegated) ---------------- */
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-lang],[data-open],[data-star],[data-topic],[data-pkg],[data-review],[data-reveal]");
+  const el = e.target.closest("[data-lang],[data-open],[data-star],[data-topic],[data-pkg],[data-reveal]");
   if (!el) return;
-  if (el.dataset.review) {           // parent tapped "Leave a Google review" -> unlock (link still opens)
-    store.set(todayKey(), "1");
-    setTimeout(() => { if (state.modal === "rate") viewRate(); }, 400);
-    return;
-  }
-  if (el.dataset.reveal) { state.revealed = true; viewRate(); confetti(); return; }
+  if (el.dataset.reveal) { state.revealed = true; viewRate(); confetti(); if (navigator.vibrate) navigator.vibrate([20, 40, 20]); return; }
   if (el.dataset.lang) { state.lang = el.dataset.lang; store.set("pg_lang", state.lang); renderPage(); }
   else if (el.dataset.open) openModal(el.dataset.open);
   else if (el.dataset.star) {
@@ -1035,10 +956,6 @@ window.addEventListener("popstate", () => closeModal(true)); // Android back but
   });
 })();
 
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && state.modal === "rate" && state.stars >= 4) viewRate();
-});
-
 /* ---------------- Night mode ---------------- */
 function setTheme(theme, save) {
   document.documentElement.setAttribute("data-theme", theme);
@@ -1078,9 +995,9 @@ function renderIkatna() {
     }));
   });
   $("#ikWord").innerHTML = `<svg viewBox="0 0 35.5 7.5" aria-hidden="true">${shadow}${fillR}</svg>`;
-  // Pixel "X" mark (3x3 checker)
   const M = [[0, 0, GOLD], [2, 0, "#F0D88E"], [1, 1, "#F6E7BA"], [0, 2, "#EBCB6E"], [2, 2, CREAM]];
   $("#ikMark").innerHTML = `<svg viewBox="0 0 3 3" aria-hidden="true">${M.map(([x, y, c]) => `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`).join("")}</svg>`;
+  $("#poweredBy").href = CONFIG.ikatnaUrl || "../";
 }
 
 /* ---------------- Init ---------------- */
