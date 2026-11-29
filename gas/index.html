@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0B1120" />
 <title>Station · powered by IKATNA</title>
-<meta name="description" content="Rate us, claim your perk, invite friends, and find our services, hours and location." />
+<meta name="description" content="Rate your visit, claim your thank-you perk, invite friends, and find our services, hours and location." />
 
 <!-- Fonts: Cairo (Arabic) + Inter (Latin) -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +42,6 @@
   /* ---------- Surfaces ---------- */
   .glass{background:linear-gradient(180deg,rgba(19,28,46,.90),rgba(19,28,46,.84));border:1px solid var(--line);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);}
   .glass-strong{background:rgba(11,17,32,.78);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 30px -12px rgba(0,0,0,.7);}
-  /* Safety net: any text sitting over the bright background keeps a soft dark halo */
   header, main, footer, section{text-shadow:0 1px 2px rgba(0,0,0,.55);}
   .btn-accent,.accent-bg,.btn-wa,.voucher,.lang-pill[aria-pressed="true"]{text-shadow:none;}
   .accent-text{color:var(--accent);}
@@ -83,6 +82,7 @@
   .btn-accent{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 26px -10px color-mix(in srgb,var(--accent) 80%,transparent);}
   .btn-wa{background:var(--wa);color:#05230F;box-shadow:0 10px 26px -12px rgba(37,211,102,.75);}
   .btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);}
+  .btn-google{background:#fff;color:#1F2937;}
 
   /* Stars */
   .star{width:3rem;height:3rem;display:grid;place-items:center;border-radius:.9rem;transition:transform .15s;color:#334155;}
@@ -114,12 +114,13 @@
     background:linear-gradient(135deg,#FCD34D 0%,var(--accent) 45%,#D97706 100%);box-shadow:0 18px 40px -16px color-mix(in srgb,var(--accent) 80%,transparent);}
   .voucher::before,.voucher::after{content:"";position:absolute;top:58%;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--card);transform:translateY(-50%);}
   .voucher::before{left:-.8rem}.voucher::after{right:-.8rem}
+  .voucher.expired{filter:grayscale(.85);opacity:.8;}
   .code-area{transition:filter .5s ease, opacity .5s ease;}
   .code-area.locked{filter:blur(7px);opacity:.75;user-select:none;pointer-events:none;}
   .code-area:not(.locked){animation:unblur .6s ease;}
   @keyframes unblur{from{filter:blur(7px);opacity:.6}to{filter:none;opacity:1}}
-  .reveal-btn{position:relative;width:100%;margin-top:.8rem;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.6rem .9rem;
-    border-radius:1rem;background:rgba(11,17,32,.88);color:#fff;font-weight:800;font-size:.9rem;line-height:1.3;text-align:center;
+  .reveal-btn{position:relative;width:100%;margin-top:.8rem;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem .9rem;
+    border-radius:1rem;background:rgba(11,17,32,.88);color:#fff;font-weight:800;font-size:.95rem;line-height:1.3;text-align:center;
     border:2px solid rgba(255,255,255,.25);box-shadow:0 10px 25px -10px rgba(0,0,0,.7);animation:nudge 2.2s ease-in-out infinite;transition:transform .15s;}
   .reveal-btn:active{transform:scale(.97);}
   @keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
@@ -165,12 +166,10 @@
       <radialGradient id="whiteGlow"><stop offset="0" stop-color="#E8F1FF" stop-opacity=".95"/><stop offset="1" stop-color="#E8F1FF" stop-opacity="0"/></radialGradient>
     </defs>
     <rect width="1200" height="900" fill="url(#sky)"/>
-    <!-- stars -->
     <g fill="#fff" opacity=".7">
       <circle cx="90" cy="70" r="1.6"/><circle cx="260" cy="130" r="1.2"/><circle cx="420" cy="60" r="1.5"/><circle cx="700" cy="100" r="1.3"/>
       <circle cx="880" cy="50" r="1.7"/><circle cx="1050" cy="120" r="1.2"/><circle cx="1150" cy="40" r="1.4"/><circle cx="560" cy="150" r="1"/>
     </g>
-    <!-- distant skyline -->
     <g fill="#0F1222" opacity=".95">
       <rect x="0" y="430" width="70" height="120"/><rect x="60" y="400" width="50" height="150"/><rect x="120" y="450" width="90" height="100"/>
       <rect x="930" y="410" width="60" height="140"/><rect x="990" y="440" width="80" height="110"/><rect x="1070" y="395" width="55" height="155"/><rect x="1125" y="455" width="75" height="95"/>
@@ -179,57 +178,39 @@
       <rect x="72" y="420" width="6" height="8"/><rect x="88" y="445" width="6" height="8"/><rect x="140" y="470" width="6" height="8"/>
       <rect x="945" y="430" width="6" height="8"/><rect x="1085" y="420" width="6" height="8"/><rect x="1010" y="465" width="6" height="8"/><rect x="1150" y="480" width="6" height="8"/>
     </g>
-    <!-- ground -->
     <rect y="550" width="1200" height="350" fill="url(#ground)"/>
-    <!-- road lines -->
     <g fill="#F5D38A" opacity=".35"><rect x="0" y="820" width="140" height="8"/><rect x="230" y="820" width="140" height="8"/><rect x="460" y="820" width="140" height="8"/><rect x="690" y="820" width="140" height="8"/><rect x="920" y="820" width="140" height="8"/></g>
-
-    <!-- light cones from canopy -->
     <polygon points="300,342 360,342 420,700 180,700" fill="url(#cone)"/>
     <polygon points="570,342 630,342 720,700 480,700" fill="url(#cone)"/>
     <polygon points="840,342 900,342 1020,700 760,700" fill="url(#cone)"/>
-    <!-- light pool on ground -->
     <ellipse cx="600" cy="660" rx="520" ry="80" fill="#FFE7B0" opacity=".14"/>
-
-    <!-- pillars -->
     <g fill="#2A3245"><rect x="300" y="340" width="22" height="300"/><rect x="590" y="340" width="22" height="300"/><rect x="880" y="340" width="22" height="300"/></g>
-    <!-- canopy -->
     <rect x="200" y="270" width="800" height="72" rx="6" fill="#1C2333"/>
     <rect x="200" y="270" width="800" height="16" fill="#F59E0B"/>
     <rect x="200" y="330" width="800" height="12" fill="#0E1320"/>
     <rect x="520" y="292" width="160" height="30" rx="6" fill="#0B1120"/>
     <rect x="534" y="300" width="132" height="14" rx="4" fill="#F59E0B" opacity=".9"/>
-    <!-- canopy lamps -->
     <g><circle cx="330" cy="344" r="46" fill="url(#lamp)"/><circle cx="600" cy="344" r="46" fill="url(#lamp)"/><circle cx="870" cy="344" r="46" fill="url(#lamp)"/>
        <circle cx="465" cy="344" r="34" fill="url(#lamp)"/><circle cx="735" cy="344" r="34" fill="url(#lamp)"/></g>
-
-    <!-- pumps -->
     <g>
       <rect x="400" y="520" width="70" height="125" rx="10" fill="#E5E7EB"/><rect x="400" y="520" width="70" height="26" rx="8" fill="#F59E0B"/><rect x="412" y="556" width="46" height="26" rx="4" fill="#0B1120"/><rect x="416" y="561" width="38" height="8" fill="#4ADE80" opacity=".8"/>
       <rect x="730" y="520" width="70" height="125" rx="10" fill="#E5E7EB"/><rect x="730" y="520" width="70" height="26" rx="8" fill="#F59E0B"/><rect x="742" y="556" width="46" height="26" rx="4" fill="#0B1120"/><rect x="746" y="561" width="38" height="8" fill="#4ADE80" opacity=".8"/>
       <rect x="390" y="640" width="90" height="14" rx="4" fill="#3B4459"/><rect x="720" y="640" width="90" height="14" rx="4" fill="#3B4459"/>
     </g>
-
-    <!-- price sign pylon -->
     <rect x="80" y="300" width="18" height="350" fill="#1F2637"/>
     <rect x="30" y="200" width="118" height="200" rx="12" fill="#121827" stroke="#F59E0B" stroke-width="5"/>
     <circle cx="89" cy="240" r="22" fill="#F59E0B"/>
     <g fill="#FF5A36"><rect x="48" y="282" width="82" height="20" rx="3"/><rect x="48" y="314" width="82" height="20" rx="3"/><rect x="48" y="346" width="82" height="20" rx="3"/></g>
     <circle cx="89" cy="300" r="120" fill="url(#amberGlow)" opacity=".35"/>
-
-    <!-- shop on the right -->
     <rect x="1010" y="440" width="190" height="210" fill="#141A29"/>
     <rect x="1030" y="480" width="150" height="120" rx="6" fill="#FFE3A3" opacity=".75"/>
     <rect x="1010" y="430" width="190" height="20" fill="#F59E0B"/>
-
-    <!-- car -->
     <g>
       <path d="M520 640 q10-48 60-56 l60-30 q30-12 70-12 h70 q36 0 62 22 l40 22 q40 6 52 30 v26 q0 14-14 14 H534 q-14 0-14-16z" fill="#0A0E18"/>
       <path d="M640 558 h140 l34 30 H604z" fill="#2B3A55" opacity=".8"/>
       <circle cx="590" cy="668" r="26" fill="#05070C"/><circle cx="820" cy="668" r="26" fill="#05070C"/>
       <circle cx="905" cy="628" r="40" fill="url(#whiteGlow)"/><circle cx="530" cy="626" r="32" fill="url(#redGlow)"/>
     </g>
-    <!-- ground reflections -->
     <ellipse cx="905" cy="720" rx="90" ry="14" fill="#E8F1FF" opacity=".12"/>
     <ellipse cx="530" cy="715" rx="60" ry="10" fill="#FF3B3B" opacity=".15"/>
     <ellipse cx="89" cy="690" rx="80" ry="12" fill="#F59E0B" opacity=".15"/>
@@ -275,7 +256,7 @@
       <div id="perkBadge" class="grid h-11 min-w-11 flex-none place-items-center rounded-xl accent-bg px-1.5 text-[15px] font-extrabold" dir="ltr"></div>
       <div class="min-w-0 flex-1">
         <p id="perkTitle" class="text-[11px] font-bold uppercase tracking-wider accent-text"></p>
-        <p id="perkName" class="truncate text-[15px] font-bold"></p>
+        <p id="perkName" class="text-[15px] font-bold"></p>
       </div>
     </div>
     <ol id="perkSteps" class="mt-3 grid grid-cols-3 gap-2 text-center text-[11px] leading-tight text-slate-300"></ol>
@@ -305,8 +286,8 @@
   <footer class="mt-auto pt-10 text-center">
     <p class="inline-block rounded-full bg-black/40 px-3 py-1 text-[11px] text-slate-300" data-t="footer_thanks"></p>
     <!-- "Powered by IKATNA" badge (embedded image, no external file) -->
-    <a href="#" class="mx-auto mt-3 block w-max opacity-90 transition-opacity hover:opacity-100" dir="ltr" aria-label="Powered by IKATNA">
-      <img src="data:image/webp;base64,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" alt="Powered by IKATNA" width="164" height="22"
+    <a id="ikatnaLink" href="../" class="mx-auto mt-3 block w-max opacity-90 transition-opacity hover:opacity-100" dir="ltr" aria-label="Powered by IKATNA">
+      <img src="data:image/png;base64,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" alt="Powered by IKATNA" width="165" height="22"
         class="block h-[22px] w-auto rounded-[6px] shadow-[0_4px_14px_-4px_rgba(0,0,0,.7)]" />
     </a>
   </footer>
@@ -331,7 +312,12 @@
 <script>
 /* =====================================================================
    CONFIG — Edit everything about the station here. Nothing else needs
-   to change. Text fields that need translation use { ar, fr, en }.
+   to change. Text fields that need translation use { ar, fr, en, es }.
+
+   GOOGLE RULES: the discount is a thank-you for rating the visit on THIS
+   page — every rating (1 to 5 stars) gets it. It is never tied to a
+   Google review, and every customer is invited to Google, not only the
+   happy ones. Keep it that way so the station's Google listing stays safe.
    ===================================================================== */
 const CONFIG = {
   // --- Branding ---------------------------------------------------------
@@ -339,22 +325,23 @@ const CONFIG = {
   subtitle:    { ar: "وقود · غسيل · قهوة", fr: "Carburant · Lavage · Café", en: "Fuel · Wash · Coffee", es: "Combustible · Lavado · Café" },
   logo: {
     emoji: "⛽",          // shown when imageUrl is empty
-    imageUrl: ""          // e.g. "./logo.png" (relative paths work in /station-demo/)
+    imageUrl: ""          // e.g. "./logo.png"
   },
-  accentColor: "#F59E0B", // main brand accent (amber by default)
+  accentColor: "#F59E0B",
 
-  // Optional real photo for the blurred background. Leave "" to use the
-  // built-in illustrated night gas-station scene (zero external requests).
+  // Optional real photo for the blurred background ("" = built-in illustration)
   backgroundImage: "",    // e.g. "./station.jpg"
+
+  // Where the "Powered by IKATNA" badge links to ("../" = IKATNA landing page at the site root)
+  ikatnaUrl: "../",
 
   // --- Language ---------------------------------------------------------
   defaultLanguage: "fr",  // "ar" | "fr" | "en" | "es"  (visitor's choice is remembered)
 
-  // --- Cashier perk -----------------------------------------------------
-  // Discount perk: shown as "-10%" badge + text below.
+  // --- Cashier perk (thank-you for rating the visit) ---------------------
   // Placeholders in perk text: {pct} {min} {cur}
-  discountPercent: 10,     // e.g. 10 → "-10%"
-  minPurchase: 20,         // minimum basket to unlock the discount
+  discountPercent: 10,
+  minPurchase: 20,
   currency: { ar: "درهم", fr: "DH", en: "DH", es: "DH" },
   perk: {
     ar: "خصم {pct}% على مجموع المشتريات (من {min} {cur})",
@@ -362,14 +349,14 @@ const CONFIG = {
     en: "-{pct}% off your total purchase (from {min} {cur})",
     es: "-{pct}% en el total de tu compra (desde {min} {cur})"
   },
-  perkMinStars: 4,               // stars needed to unlock the voucher
-  voucherValidityMinutes: 30,    // voucher countdown shown on screen
+  lowRatingMax: 3,               // ratings at or below this also show the "tell the manager" box
+  voucherValidityMinutes: 30,
 
   // --- Links & contact --------------------------------------------------
   googleReviewUrl: "https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID",
   googleMapsUrl:   "https://maps.app.goo.gl/YOUR_MAPS_LINK",
-  managerWhatsApp: "212600000000",   // international format, digits only (no +, no spaces)
-  phone:           "+212522000000",  // used for tel: link
+  managerWhatsApp: "212600000000",   // international format, digits only
+  phone:           "+212522000000",
   address: {
     ar: "طريق الرباط، الكلم 12، الدار البيضاء",
     fr: "Route de Rabat, Km 12, Casablanca",
@@ -380,10 +367,10 @@ const CONFIG = {
   // --- WhatsApp templates -----------------------------------------------
   // Placeholders: {station} {maps} {perk} {stars} {comment}
   shareMessage: {
-    ar: "⛽ جرّب {station}! خدمة ممتازة ووقود نظيف.\n🎁 قيّمها بـ 5 نجوم واحصل على {perk} عند الصندوق.\n📍 الموقع: {maps}",
-    fr: "⛽ Essaie {station} ! Service top et carburant de qualité.\n🎁 Laisse 5 étoiles et reçois {perk} à la caisse.\n📍 Itinéraire : {maps}",
-    en: "⛽ Try {station}! Great service and quality fuel.\n🎁 Leave a 5-star review and get {perk} at the cashier.\n📍 Directions: {maps}",
-    es: "⛽ ¡Prueba {station}! Gran servicio y combustible de calidad.\n🎁 Deja una reseña de 5 estrellas y obtén {perk} en caja.\n📍 Cómo llegar: {maps}"
+    ar: "⛽ جرّب {station}! خدمة ممتازة ووقود نظيف.\n🎁 عرض الشكر عند الصندوق: {perk}\n📍 الموقع: {maps}",
+    fr: "⛽ Essaie {station} ! Service top et carburant de qualité.\n🎁 Offre de remerciement en caisse : {perk}\n📍 Itinéraire : {maps}",
+    en: "⛽ Try {station}! Great service and quality fuel.\n🎁 Thank-you offer at the cashier: {perk}\n📍 Directions: {maps}",
+    es: "⛽ ¡Prueba {station}! Gran servicio y combustible de calidad.\n🎁 Oferta de agradecimiento en caja: {perk}\n📍 Cómo llegar: {maps}"
   },
   feedbackMessage: {
     ar: "مرحباً، أنا زبون في {station}. تقييمي: {stars}/5.\nملاحظتي: {comment}",
@@ -421,26 +408,27 @@ const CONFIG = {
 const I18N = {
   en: {
     open_badge: "Open now · Fast service",
-    hero_title: "Fuel up. Rate us. <span class='accent-text'>Save instantly.</span>",
-    hero_text: "Takes 30 seconds. Your review helps other drivers find us — and we say thanks right away.",
-    perk_title: "Instant cashier discount",
-    perk_steps: ["Rate us 5★", "Show the voucher", "Get your discount"],
-    card_rate: "Rate & Claim Perk", card_rate_sub: "Review us, get a discount",
+    hero_title: "Fuel up. Tell us how we did. <span class='accent-text'>Save instantly.</span>",
+    hero_text: "Takes 30 seconds. Rate your visit and get a thank-you discount at the cashier.",
+    perk_title: "Thank-you discount at the cashier",
+    perk_steps: ["Rate your visit", "Show the voucher", "Get your discount"],
+    card_rate: "Rate & Claim Perk", card_rate_sub: "Your feedback, your discount",
     card_invite: "Invite a Friend", card_invite_sub: "Share on WhatsApp",
     card_services: "Services & Hours", card_services_sub: "Fuel, wash, coffee",
     card_contact: "Maps & Contact", card_contact_sub: "Directions & call",
     footer_thanks: "Thank you for choosing us. Drive safe!",
-    rate_title: "How was your visit?", rate_sub: "Tap a star — be honest, we read everything.",
+    rate_title: "How was your visit?", rate_sub: "Tap a star — be honest, every rating gets the discount.",
     rate_labels: ["", "Very bad", "Not good", "Okay", "Good", "Excellent!"],
-    happy_title: "Thank you! 🎉", happy_sub: "One last step: share it on Google.",
-    btn_google: "Write my Google review", google_hint: "Opens Google Maps — paste or write a few words, then come back.",
+    happy_title: "Thank you! 🎉", happy_sub: "Here's your thank-you discount.",
+    sad_title: "Thanks for being honest 🙏", sad_sub: "Here's your discount — and tell the manager what went wrong, we'll fix it fast.",
+    google_title: "Want to help other drivers?", google_sub: "You can also share your honest opinion on Google. It's optional and doesn't change your discount.",
+    btn_google: "Write a Google review", google_hint: "Opens Google Maps in a new tab.",
     voucher_label: "Show this screen to the cashier", voucher_valid: "Valid for", voucher_code: "Code",
-    reveal_btn: "Yes, I left my Google review — I'm ready for my -{pct}%. Tap here", voucher_note: "One discount per visit · Live screen — no screenshots",
-    sad_title: "We're sorry 😔", sad_sub: "Tell the manager directly — we'll fix it fast.",
+    reveal_btn: "Show my -{pct}% code", voucher_note: "One discount per visit · Live screen — no screenshots",
+    expired: "Expired — ask the cashier",
     fb_placeholder: "What went wrong? (pump, service, cleanliness…)",
     btn_wa_manager: "Send to manager on WhatsApp", btn_call_manager: "Call the station",
-    sad_private: "Your message goes privately to management, not public.",
-    change_rating: "Change rating",
+    sad_private: "This message goes privately to management.",
     invite_title: "Invite a friend", invite_sub: "Share with friends & WhatsApp groups.",
     preview: "Message preview", btn_wa_share: "Share on WhatsApp", btn_copy: "Copy message", btn_more: "More apps…", copied: "Copied ✓",
     services_title: "Services & hours", services_sub: "Everything available at our station.",
@@ -451,26 +439,27 @@ const I18N = {
   },
   fr: {
     open_badge: "Ouvert · Service rapide",
-    hero_title: "Faites le plein. Notez-nous. <span class='accent-text'>Économisez.</span>",
-    hero_text: "30 secondes suffisent. Votre avis aide d’autres conducteurs à nous trouver — et on vous remercie tout de suite.",
-    perk_title: "Remise immédiate en caisse",
-    perk_steps: ["Notez-nous 5★", "Montrez le bon", "Profitez de la remise"],
+    hero_title: "Faites le plein. Donnez votre avis. <span class='accent-text'>Économisez.</span>",
+    hero_text: "30 secondes suffisent. Notez votre visite et recevez une remise de remerciement en caisse.",
+    perk_title: "Remise de remerciement en caisse",
+    perk_steps: ["Notez votre visite", "Montrez le bon", "Profitez de la remise"],
     card_rate: "Noter & Gagner", card_rate_sub: "Votre avis, votre remise",
     card_invite: "Inviter un ami", card_invite_sub: "Partager sur WhatsApp",
     card_services: "Services & Horaires", card_services_sub: "Carburant, lavage, café",
     card_contact: "Plan & Contact", card_contact_sub: "Itinéraire & appel",
     footer_thanks: "Merci de votre confiance. Bonne route !",
-    rate_title: "Comment s’est passée votre visite ?", rate_sub: "Touchez une étoile — soyez honnête, on lit tout.",
+    rate_title: "Comment s’est passée votre visite ?", rate_sub: "Touchez une étoile — soyez honnête, toutes les notes donnent droit à la remise.",
     rate_labels: ["", "Très mauvais", "Pas bien", "Correct", "Bien", "Excellent !"],
-    happy_title: "Merci ! 🎉", happy_sub: "Dernière étape : partagez-le sur Google.",
-    btn_google: "Écrire mon avis Google", google_hint: "Ouvre Google Maps — écrivez quelques mots puis revenez ici.",
+    happy_title: "Merci ! 🎉", happy_sub: "Voici votre remise de remerciement.",
+    sad_title: "Merci pour votre franchise 🙏", sad_sub: "Voici votre remise — et dites au gérant ce qui n’allait pas, on règle ça vite.",
+    google_title: "Envie d’aider d’autres conducteurs ?", google_sub: "Vous pouvez aussi donner votre avis honnête sur Google. C’est facultatif et ne change rien à votre remise.",
+    btn_google: "Écrire un avis Google", google_hint: "Ouvre Google Maps dans un nouvel onglet.",
     voucher_label: "Montrez cet écran à la caisse", voucher_valid: "Valable", voucher_code: "Code",
-    reveal_btn: "Oui, j'ai laissé mon avis Google — je veux ma remise de -{pct}%. Cliquez ici", voucher_note: "Une remise par visite · Écran en direct — pas de capture",
-    sad_title: "Nous sommes désolés 😔", sad_sub: "Écrivez directement au gérant — on règle ça vite.",
+    reveal_btn: "Afficher mon code -{pct}%", voucher_note: "Une remise par visite · Écran en direct — pas de capture",
+    expired: "Expiré — demandez à la caisse",
     fb_placeholder: "Qu’est-ce qui n’allait pas ? (pompe, service, propreté…)",
     btn_wa_manager: "Envoyer au gérant sur WhatsApp", btn_call_manager: "Appeler la station",
-    sad_private: "Votre message va en privé à la direction, pas en public.",
-    change_rating: "Changer la note",
+    sad_private: "Ce message va en privé à la direction.",
     invite_title: "Inviter un ami", invite_sub: "Partagez avec vos amis et groupes WhatsApp.",
     preview: "Aperçu du message", btn_wa_share: "Partager sur WhatsApp", btn_copy: "Copier le message", btn_more: "Autres apps…", copied: "Copié ✓",
     services_title: "Services & horaires", services_sub: "Tout ce que propose notre station.",
@@ -481,26 +470,27 @@ const I18N = {
   },
   es: {
     open_badge: "Abierto · Servicio rápido",
-    hero_title: "Llena el tanque. Valóranos. <span class='accent-text'>Ahorra al instante.</span>",
-    hero_text: "Solo 30 segundos. Tu reseña ayuda a otros conductores a encontrarnos — y te lo agradecemos al momento.",
-    perk_title: "Descuento inmediato en caja",
-    perk_steps: ["Valóranos 5★", "Muestra el cupón", "Obtén tu descuento"],
-    card_rate: "Valorar y Ganar", card_rate_sub: "Tu reseña, tu descuento",
+    hero_title: "Llena el tanque. Danos tu opinión. <span class='accent-text'>Ahorra al instante.</span>",
+    hero_text: "Solo 30 segundos. Valora tu visita y recibe un descuento de agradecimiento en caja.",
+    perk_title: "Descuento de agradecimiento en caja",
+    perk_steps: ["Valora tu visita", "Muestra el cupón", "Obtén tu descuento"],
+    card_rate: "Valorar y Ganar", card_rate_sub: "Tu opinión, tu descuento",
     card_invite: "Invitar a un amigo", card_invite_sub: "Compartir por WhatsApp",
     card_services: "Servicios y Horario", card_services_sub: "Combustible, lavado, café",
     card_contact: "Mapa y Contacto", card_contact_sub: "Cómo llegar y llamar",
     footer_thanks: "Gracias por elegirnos. ¡Buen viaje!",
-    rate_title: "¿Qué tal tu visita?", rate_sub: "Toca una estrella — sé sincero, lo leemos todo.",
+    rate_title: "¿Qué tal tu visita?", rate_sub: "Toca una estrella — sé sincero, todas las valoraciones reciben el descuento.",
     rate_labels: ["", "Muy mal", "No muy bien", "Correcto", "Bien", "¡Excelente!"],
-    happy_title: "¡Gracias! 🎉", happy_sub: "Último paso: compártelo en Google.",
-    btn_google: "Escribir mi reseña en Google", google_hint: "Se abre Google Maps — escribe unas palabras y vuelve aquí.",
+    happy_title: "¡Gracias! 🎉", happy_sub: "Aquí tienes tu descuento de agradecimiento.",
+    sad_title: "Gracias por tu sinceridad 🙏", sad_sub: "Aquí tienes tu descuento — y cuéntale al encargado qué falló, lo solucionamos rápido.",
+    google_title: "¿Quieres ayudar a otros conductores?", google_sub: "También puedes dejar tu opinión sincera en Google. Es opcional y no cambia tu descuento.",
+    btn_google: "Escribir una reseña en Google", google_hint: "Abre Google Maps en una pestaña nueva.",
     voucher_label: "Muestra esta pantalla en caja", voucher_valid: "Válido", voucher_code: "Código",
-    reveal_btn: "Sí, dejé mi reseña en Google — quiero mi -{pct}%. Toca aquí", voucher_note: "Un descuento por visita · Pantalla en vivo — sin capturas",
-    sad_title: "Lo sentimos 😔", sad_sub: "Escribe directamente al encargado — lo solucionamos rápido.",
+    reveal_btn: "Mostrar mi código -{pct}%", voucher_note: "Un descuento por visita · Pantalla en vivo — sin capturas",
+    expired: "Caducado — pregunta en caja",
     fb_placeholder: "¿Qué salió mal? (surtidor, servicio, limpieza…)",
     btn_wa_manager: "Enviar al encargado por WhatsApp", btn_call_manager: "Llamar a la estación",
-    sad_private: "Tu mensaje llega en privado a la dirección, no es público.",
-    change_rating: "Cambiar valoración",
+    sad_private: "Este mensaje llega en privado a la dirección.",
     invite_title: "Invitar a un amigo", invite_sub: "Comparte con amigos y grupos de WhatsApp.",
     preview: "Vista previa del mensaje", btn_wa_share: "Compartir en WhatsApp", btn_copy: "Copiar mensaje", btn_more: "Más apps…", copied: "Copiado ✓",
     services_title: "Servicios y horario", services_sub: "Todo lo que ofrece nuestra estación.",
@@ -511,26 +501,27 @@ const I18N = {
   },
   ar: {
     open_badge: "مفتوح الآن · خدمة سريعة",
-    hero_title: "املأ خزانك. قيّمنا. <span class='accent-text'>ووفّر فوراً.</span>",
-    hero_text: "يستغرق 30 ثانية فقط. تقييمك يساعد سائقين آخرين على إيجادنا — ونشكرك فوراً.",
-    perk_title: "خصم فوري عند الصندوق",
-    perk_steps: ["قيّمنا 5★", "أظهر القسيمة", "احصل على الخصم"],
+    hero_title: "املأ خزانك. أخبرنا برأيك. <span class='accent-text'>ووفّر فوراً.</span>",
+    hero_text: "30 ثانية فقط. قيّم زيارتك واحصل على خصم شكر عند الصندوق.",
+    perk_title: "خصم شكر عند الصندوق",
+    perk_steps: ["قيّم زيارتك", "أظهر القسيمة", "احصل على الخصم"],
     card_rate: "قيّم واربح", card_rate_sub: "رأيك مقابل خصم",
     card_invite: "ادعُ صديقاً", card_invite_sub: "شارك عبر واتساب",
     card_services: "الخدمات والأوقات", card_services_sub: "وقود، غسيل، قهوة",
     card_contact: "الخريطة والاتصال", card_contact_sub: "الاتجاهات والاتصال",
     footer_thanks: "شكراً لاختياركم لنا. قيادة آمنة!",
-    rate_title: "كيف كانت زيارتك؟", rate_sub: "اضغط على نجمة — كن صريحاً، نقرأ كل شيء.",
+    rate_title: "كيف كانت زيارتك؟", rate_sub: "اضغط على نجمة — كن صريحاً، كل تقييم يحصل على الخصم.",
     rate_labels: ["", "سيئ جداً", "غير جيد", "مقبول", "جيد", "ممتاز!"],
-    happy_title: "شكراً لك! 🎉", happy_sub: "خطوة أخيرة: شارك رأيك على Google.",
-    btn_google: "اكتب تقييمي على Google", google_hint: "سيفتح خرائط Google — اكتب بضع كلمات ثم عد إلى هنا.",
+    happy_title: "شكراً لك! 🎉", happy_sub: "إليك خصم الشكر الخاص بك.",
+    sad_title: "شكراً على صراحتك 🙏", sad_sub: "إليك خصمك — وأخبر المدير بما لم يعجبك، سنحل المشكلة بسرعة.",
+    google_title: "هل تريد مساعدة سائقين آخرين؟", google_sub: "يمكنك أيضاً مشاركة رأيك الصريح على Google. هذا اختياري ولا يغيّر خصمك.",
+    btn_google: "اكتب تقييماً على Google", google_hint: "يفتح خرائط Google في نافذة جديدة.",
     voucher_label: "أظهر هذه الشاشة للصندوق", voucher_valid: "صالحة لمدة", voucher_code: "الرمز",
-    reveal_btn: "نعم، قيّمت على Google وأنا جاهز لخصم {pct}%. اضغط هنا", voucher_note: "خصم واحد لكل زيارة · شاشة مباشرة — بدون لقطة شاشة",
-    sad_title: "نعتذر منك 😔", sad_sub: "راسل المدير مباشرة — سنحل المشكلة بسرعة.",
+    reveal_btn: "أظهر رمز خصم {pct}%", voucher_note: "خصم واحد لكل زيارة · شاشة مباشرة — بدون لقطة شاشة",
+    expired: "انتهت الصلاحية — اسأل الصندوق",
     fb_placeholder: "ما الذي لم يعجبك؟ (المضخة، الخدمة، النظافة…)",
     btn_wa_manager: "أرسل للمدير عبر واتساب", btn_call_manager: "اتصل بالمحطة",
-    sad_private: "رسالتك تصل للإدارة بشكل خاص، وليست علنية.",
-    change_rating: "تغيير التقييم",
+    sad_private: "هذه الرسالة تصل للإدارة بشكل خاص.",
     invite_title: "ادعُ صديقاً", invite_sub: "شارك مع أصدقائك ومجموعات واتساب.",
     preview: "معاينة الرسالة", btn_wa_share: "شارك عبر واتساب", btn_copy: "انسخ الرسالة", btn_more: "تطبيقات أخرى…", copied: "تم النسخ ✓",
     services_title: "الخدمات والأوقات", services_sub: "كل ما توفره محطتنا.",
@@ -553,10 +544,8 @@ const ICONS = {
   phone: '<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/>',
   copy:  '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>',
   google:'<path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4" stroke="none"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0012 22z" fill="#34A853" stroke="none"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 000 9.2z" fill="#FBBC05" stroke="none"/><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 003.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1z" fill="#EA4335" stroke="none"/>',
-  ext:   '<path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   drop:  '<path d="M12 2.7s6 6.6 6 11.3a6 6 0 01-12 0c0-4.7 6-11.3 6-11.3z"/>',
-  back:  '<path d="M15 18l-6-6 6-6"/>',
   more:  '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
 };
 const WA_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zm8.4-18.2A11.8 11.8 0 001.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0024 12c0-3.2-1.2-6.1-3.6-8.4z"/></svg>';
@@ -569,7 +558,7 @@ function icon(name, size = 22, extra = "") {
    STATE & HELPERS
    ===================================================================== */
 const SUPPORTED = ["ar", "fr", "en", "es"];
-const state = { lang: CONFIG.defaultLanguage, rating: 0, comment: "", modal: null, timer: null };
+const state = { lang: CONFIG.defaultLanguage, rating: 0, comment: "", modal: null, timer: null, revealed: false, voucherStart: 0 };
 const $ = (s, r = document) => r.querySelector(s);
 const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) ?? I18N.en[k] ?? k;
 const L = (obj) => (obj && typeof obj === "object") ? (obj[state.lang] ?? obj.en ?? Object.values(obj)[0]) : (obj ?? "");
@@ -589,9 +578,7 @@ function shareText() {
   return fill(L(CONFIG.shareMessage), { station: L(CONFIG.stationName), maps: CONFIG.googleMapsUrl, perk: perkText() });
 }
 function feedbackText() {
-  return fill(L(CONFIG.feedbackMessage), {
-    station: L(CONFIG.stationName), stars: state.rating, comment: state.comment.trim() || "—"
-  });
+  return fill(L(CONFIG.feedbackMessage), { station: L(CONFIG.stationName), stars: state.rating, comment: state.comment.trim() || "—" });
 }
 function toast(msg) {
   const el = $("#toast"); el.textContent = msg; el.classList.add("show");
@@ -613,6 +600,7 @@ function voucherCode() {
   for (let i = 0; i < 4; i++) { out += abc[h % abc.length]; h = Math.floor(h / abc.length) + 7919 * (i + 1); }
   return "IK-" + out;
 }
+const voucherLeft = () => state.voucherStart ? Math.max(0, state.voucherStart + CONFIG.voucherValidityMinutes * 60000 - Date.now()) : CONFIG.voucherValidityMinutes * 60000;
 
 /* =====================================================================
    STATIC RENDER (branding + labels)
@@ -627,6 +615,7 @@ function applyBranding() {
     const p = $("#bgPhoto"); p.style.backgroundImage = `url("${CONFIG.backgroundImage}")`; p.style.display = "block";
     $("#bgSvg").style.display = "none";
   }
+  $("#ikatnaLink").href = CONFIG.ikatnaUrl || "../";
   document.querySelectorAll("[data-icon]").forEach(el => {
     const n = el.dataset.icon; el.innerHTML = icon(n, n === "x" ? 18 : 24, n === "star" ? 'fill="currentColor"' : "");
   });
@@ -649,7 +638,6 @@ function setLang(lang) {
   $("#heroText").textContent = t("hero_text");
   $("#perkTitle").textContent = t("perk_title");
   $("#perkName").textContent = perkText();
-  $("#perkName").classList.remove("truncate");
   $("#perkBadge").textContent = `-${CONFIG.discountPercent}%`;
   $("#perkSteps").innerHTML = t("perk_steps").map((s, i) => `
     <li class="rounded-xl bg-white/[.04] px-1.5 py-2 border border-white/5">
@@ -657,7 +645,7 @@ function setLang(lang) {
     </li>`).join("");
   $("#sheetClose").setAttribute("aria-label", t("close"));
 
-  if (state.modal) renderModal(state.modal, false); // re-render open modal in new language
+  if (state.modal) renderModal(state.modal, false);
 }
 
 /* =====================================================================
@@ -667,24 +655,31 @@ const VIEWS = {
   /* ---------- 1. Rate & claim ---------- */
   rate() {
     const r = state.rating;
+    const low = r > 0 && r <= CONFIG.lowRatingMax;
     const stars = [1, 2, 3, 4, 5].map(n => `
       <button class="star ${n <= r ? "on" : ""}" data-star="${n}" aria-label="${n}/5">${icon("star", 36, 'fill="currentColor" stroke="none"')}</button>`).join("");
     let html = `
       <div class="rounded-2xl border border-white/5 bg-white/[.03] p-4 text-center">
         <div class="flex justify-center gap-1" dir="ltr" role="radiogroup">${stars}</div>
-        <p class="mt-2 h-5 text-sm font-semibold ${r >= CONFIG.perkMinStars ? "accent-text" : "text-slate-300"}">${r ? esc(t("rate_labels")[r]) : ""}</p>
+        <p class="mt-2 h-5 text-sm font-semibold ${r > CONFIG.lowRatingMax ? "accent-text" : "text-slate-300"}">${r ? esc(t("rate_labels")[r]) : ""}</p>
       </div>`;
 
-    if (r >= CONFIG.perkMinStars) {
+    if (r > 0) {
+      const expired = state.revealed && voucherLeft() === 0;
       html += `
       <div class="fade-in mt-5 space-y-4">
-        <div><p class="text-lg font-extrabold">${t("happy_title")}</p><p class="text-sm text-slate-400">${t("happy_sub")}</p></div>
-        <a href="${esc(CONFIG.googleReviewUrl)}" target="_blank" rel="noopener" class="btn btn-accent text-[1.02rem] py-4">
-          <span class="grid h-7 w-7 place-items-center rounded-full bg-white">${icon("google", 18)}</span>${t("btn_google")}
-        </a>
-        <p class="-mt-2 text-center text-[11.5px] text-slate-500">${t("google_hint")}</p>
+        <div><p class="text-lg font-extrabold">${low ? t("sad_title") : t("happy_title")}</p><p class="text-sm text-slate-400">${low ? t("sad_sub") : t("happy_sub")}</p></div>
 
-        <div class="voucher">
+        ${low ? `
+        <div class="space-y-3">
+          <textarea id="fb" rows="3" maxlength="500" placeholder="${esc(t("fb_placeholder"))}"
+            class="w-full rounded-2xl border border-white/10 bg-[#0E1626] p-3.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-[color:var(--accent)]">${esc(state.comment)}</textarea>
+          <a id="fbWa" href="${waLink(feedbackText(), CONFIG.managerWhatsApp)}" target="_blank" rel="noopener" class="btn btn-wa">${WA_ICON}${t("btn_wa_manager")}</a>
+          <a href="tel:${esc(CONFIG.phone)}" class="btn btn-ghost">${icon("phone", 18)}${t("btn_call_manager")}</a>
+          <p class="text-center text-[11.5px] text-slate-500">🔒 ${t("sad_private")}</p>
+        </div>` : ""}
+
+        <div class="voucher ${expired ? "expired" : ""}">
           <div class="shine"></div>
           <div class="relative">
             <div class="flex items-center justify-between">
@@ -693,7 +688,7 @@ const VIEWS = {
             </div>
             <p class="mt-1 text-[3.2rem] font-extrabold leading-none tracking-tight" dir="ltr">-${CONFIG.discountPercent}%</p>
             <p class="mt-1 text-[15px] font-bold leading-snug">${esc(perkText())}</p>
-            <p class="text-sm font-semibold opacity-80">${esc(L(CONFIG.stationName))} · ${"★".repeat(r)}</p>
+            <p class="text-sm font-semibold opacity-80">${esc(L(CONFIG.stationName))}</p>
             <div class="cut"></div>
             <div class="relative">
               <div class="code-area ${state.revealed ? "" : "locked"}">
@@ -702,26 +697,24 @@ const VIEWS = {
                   <div class="text-end"><p class="text-[10px] font-bold uppercase tracking-wider opacity-70">${t("voucher_valid")}</p><p id="countdown" class="font-mono text-xl font-extrabold" dir="ltr">${String(CONFIG.voucherValidityMinutes).padStart(2, "0")}:00</p></div>
                 </div>
                 <p id="liveClock" class="mt-3 text-center font-mono text-[11px] font-bold opacity-70" dir="ltr">--</p>
+                <p id="expiredMsg" class="mt-1 text-center text-sm font-extrabold" ${expired ? "" : "hidden"}>${t("expired")}</p>
               </div>
               ${state.revealed ? "" : `
               <button id="revealBtn" class="reveal-btn">
-                <span class="text-lg">✅</span>
+                <span class="text-lg">🎁</span>
                 <span>${esc(fill(t("reveal_btn"), { pct: CONFIG.discountPercent }))}</span>
               </button>`}
             </div>
           </div>
         </div>
         <p class="text-center text-[11px] text-slate-500">${t("voucher_note")}</p>
-      </div>`;
-    } else if (r > 0) {
-      html += `
-      <div class="fade-in mt-5 space-y-3">
-        <div><p class="text-lg font-extrabold">${t("sad_title")}</p><p class="text-sm text-slate-400">${t("sad_sub")}</p></div>
-        <textarea id="fb" rows="3" maxlength="500" placeholder="${esc(t("fb_placeholder"))}"
-          class="w-full rounded-2xl border border-white/10 bg-[#0E1626] p-3.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-[color:var(--accent)]">${esc(state.comment)}</textarea>
-        <a id="fbWa" href="${waLink(feedbackText(), CONFIG.managerWhatsApp)}" target="_blank" rel="noopener" class="btn btn-wa">${WA_ICON}${t("btn_wa_manager")}</a>
-        <a href="tel:${esc(CONFIG.phone)}" class="btn btn-ghost">${icon("phone", 18)}${t("btn_call_manager")}</a>
-        <p class="flex items-center justify-center gap-1.5 text-center text-[11.5px] text-slate-500">🔒 ${t("sad_private")}</p>
+
+        <div class="rounded-2xl border border-white/10 bg-white/[.03] p-4">
+          <p class="font-bold">${t("google_title")}</p>
+          <p class="mt-1 text-[13px] leading-relaxed text-slate-400">${t("google_sub")}</p>
+          <a href="${esc(CONFIG.googleReviewUrl)}" target="_blank" rel="noopener" class="btn btn-google mt-3">${icon("google", 20)}${t("btn_google")}</a>
+          <p class="mt-2 text-center text-[11px] text-slate-500">${t("google_hint")}</p>
+        </div>
       </div>`;
     }
     return { title: t("rate_title"), sub: t("rate_sub"), html };
@@ -777,7 +770,7 @@ const VIEWS = {
       title: t("contact_title"), sub: t("contact_sub"),
       html: `
       <div class="space-y-3 stagger">
-        <div class="row">${'<span class="grid h-10 w-10 flex-none place-items-center rounded-xl accent-soft">' + icon("pin", 20) + "</span>"}
+        <div class="row"><span class="grid h-10 w-10 flex-none place-items-center rounded-xl accent-soft">${icon("pin", 20)}</span>
           <div class="min-w-0"><p class="font-bold">${esc(L(CONFIG.stationName))}</p><p class="text-[13px] text-slate-400">${esc(L(CONFIG.address))}</p></div></div>
         <a href="${esc(CONFIG.googleMapsUrl)}" target="_blank" rel="noopener" class="btn btn-accent py-4">${icon("pin", 20)}${t("btn_maps")}</a>
         <div class="grid grid-cols-2 gap-2">
@@ -832,13 +825,17 @@ function bindModal(name) {
 
 function startVoucherTimer() {
   if (!state.voucherStart) state.voucherStart = Date.now();
-  const end = state.voucherStart + CONFIG.voucherValidityMinutes * 60000;
   const tick = () => {
-    const left = Math.max(0, end - Date.now());
+    const left = voucherLeft();
     const m = String(Math.floor(left / 60000)).padStart(2, "0"), s = String(Math.floor(left / 1000) % 60).padStart(2, "0");
     const cd = $("#countdown"), lc = $("#liveClock");
     if (cd) cd.textContent = `${m}:${s}`;
     if (lc) lc.textContent = new Date().toLocaleString(state.lang === "ar" ? "fr-FR" : state.lang, { dateStyle: "medium", timeStyle: "medium" });
+    if (left === 0) {
+      clearInterval(state.timer);
+      const v = $("#sheetBody .voucher"); v && v.classList.add("expired");
+      const em = $("#expiredMsg"); em && (em.hidden = false);
+    }
   };
   tick(); state.timer = setInterval(tick, 1000);
 }
